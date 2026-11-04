@@ -27,3 +27,6 @@ Thumbs.db
 
 # Local config
 appsettings.Local.json
+
+# Transfer archives
+*.tgz

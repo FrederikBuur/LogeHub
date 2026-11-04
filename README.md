@@ -28,3 +28,14 @@ dotnet test        # integration tests need Docker running
 ```
 
 Calling the API needs a Supabase access token (log in via the frontend, or copy one from the Supabase dashboard) in an `Authorization: Bearer <token>` header. Call `PUT /api/me` once after the first login to register as a member.
+
+## Run the frontend locally
+
+```bash
+cd src/Web
+npm install
+cp .env.example .env.local     # public values only; already created for you
+npm run dev                    # http://localhost:5173
+```
+
+Run the API at the same time (`dotnet run --project src/Api`). After changing any API request or response shape, rebuild the API, run `npm run generate:api` to regenerate `src/api/schema.d.ts`, and commit both.
