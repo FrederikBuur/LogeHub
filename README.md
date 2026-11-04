@@ -1,0 +1,30 @@
+# LogeHub
+
+Private hub for our lodge: themed events, seasons, memories and rules. See `AGENTS.md` for the rules and `docs/implementation-plan.md` for the plan.
+
+## Prerequisites
+
+- .NET SDK 10
+- Docker Desktop (local Postgres and integration tests)
+- Node.js 22+ (frontend, coming in a later milestone)
+
+## Run the API locally
+
+```bash
+docker compose up -d                                   # local Postgres on 5432
+dotnet tool restore                                    # dotnet-ef
+dotnet user-secrets --project src/Api set "ConnectionStrings:LogeHub" \
+  "Host=localhost;Port=5432;Database=logehub;Username=logehub;Password=logehub-local"
+dotnet run --project src/Api                           # Swagger UI at http://localhost:5080/swagger
+```
+
+The database schema is created by migrations, which are applied by CI in production. Locally, apply them with `dotnet ef database update --project src/Infrastructure --startup-project src/Api` once the first migration exists.
+
+## Build and test
+
+```bash
+dotnet build
+dotnet test        # integration tests need Docker running
+```
+
+Calling the API needs a Supabase access token (log in via the frontend, or copy one from the Supabase dashboard) in an `Authorization: Bearer <token>` header. Call `PUT /api/me` once after the first login to register as a member.
