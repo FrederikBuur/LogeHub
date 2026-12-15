@@ -18,7 +18,7 @@ dotnet user-secrets --project src/Api set "ConnectionStrings:LogeHub" \
 dotnet run --project src/Api                           # Swagger UI at http://localhost:5080/swagger
 ```
 
-The database schema is created by migrations, which are applied by CI in production. Locally, apply them with `dotnet ef database update --project src/Infrastructure --startup-project src/Api` once the first migration exists.
+The database schema is created by migrations: CI applies them in production; locally run `dotnet ef database update --project src/Infrastructure --startup-project src/Api`.
 
 ## Build and test
 
@@ -39,3 +39,7 @@ npm run dev                    # http://localhost:5173
 ```
 
 Run the API at the same time (`dotnet run --project src/Api`). After changing any API request or response shape, rebuild the API, run `npm run generate:api` to regenerate `src/api/schema.d.ts`, and commit both.
+
+## Deploy
+
+Pushing to `main` builds, tests and deploys everything (see `.github/workflows/ci-cd.yml`). One-time Azure and GitHub setup is described in `infra/README.md`.
