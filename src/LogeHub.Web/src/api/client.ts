@@ -1,5 +1,11 @@
 import { supabase } from '../lib/supabase'
 
+/**
+ * The API's base URL. Empty locally, so calls stay relative and go through the Vite proxy;
+ * the Container App's URL in production.
+ */
+const apiUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
+
 /** An error response from the API, with the machine-readable codes it returned. */
 export class ApiError extends Error {
   readonly status: number
@@ -27,7 +33,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     headers.set('Content-Type', 'application/json')
   }
 
-  const response = await fetch(path, { ...init, headers })
+  const response = await fetch(`${apiUrl}${path}`, { ...init, headers })
   if (!response.ok) {
     const problem = await response.json().catch(() => ({}))
     throw new ApiError(response.status, problem.code, problem.errors ?? {})
