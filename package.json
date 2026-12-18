@@ -1,0 +1,13 @@
+{
+  "name": "logehub",
+  "private": true,
+  "description": "Repository-level tooling. Pins the Supabase CLI used for local development.",
+  "scripts": {
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:status": "supabase status"
+  },
+  "devDependencies": {
+    "supabase": "^3.7.0"
+  }
+}
