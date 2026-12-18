@@ -1,4 +1,6 @@
+using LogeHub.Api.Features.Health;
 using LogeHub.Api.Features.Me;
+using LogeHub.Api.Shared.Http;
 using LogeHub.Api.Shared.Auth;
 using LogeHub.Api.Shared.Data;
 using LogeHub.Api.Shared.DevInvites;
@@ -12,6 +14,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddSupabaseAuthentication();
 builder.Services.AddAuthorization();
 builder.Services.AddProblemDetails();
+builder.Services.AddLogeHubCors(builder.Configuration);
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<CurrentMember>();
 builder.Services.AddScoped<MemberRepository>();
@@ -26,11 +29,13 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
 await app.MigrateDatabaseAsync();
 
+app.MapHealthEndpoints();
 app.MapMeEndpoints();
 
 app.Run();
