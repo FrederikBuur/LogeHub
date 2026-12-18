@@ -38,7 +38,8 @@ The users are always the same 6 people. Build for that scale: simple over scalab
 
 ## Architecture
 - The frontend signs in through `supabase-js` (magic link) and calls the backend API with the Supabase JWT as `Authorization: Bearer <token>`.
-- The backend validates the JWT (Supabase JWKS/issuer) and looks the user up in the `members` table. **Only the 6 members have access.** A valid Supabase user who is not a member gets `403`.
+- **Membership is invite only.** Public sign-up is disabled in Supabase; being invited is what makes someone a member. Same flow locally and in production.
+- The backend validates the JWT (Supabase JWKS/issuer) and looks the user up in the `members` table by Supabase user id, creating the row on first use if the user was invited. A valid Supabase user who was not invited gets `403`.
 - All business logic and data access go through the backend. The frontend talks to Supabase only for sign-in, never for data.
 - The database schema is managed by EF Core migrations from the backend. Do not make manual changes in the Supabase dashboard, and do not use Supabase CLI migrations (`supabase/migrations`); the CLI is only used to run Supabase locally.
 
@@ -80,7 +81,7 @@ dotnet test
 cd src/LogeHub.Web && npm install && npm run dev
 ```
 
-## Members (seed data)
+## Members
 Frederik Buur, Frederik Bæk, Frederik Bøye, Frederik Larsen, Martin Jensen, Andreas Kahlke.
 Four of them are called Frederik, so always show full names in the UI.
-The repository is public: member emails are never committed. They come from configuration (see `docs/features/foundation.md`).
+The repository is public: member emails are never committed and there is no member seed data. Members are invited in Supabase (locally, the emails to invite come from user-secrets) and enter their full name on first sign-in. See `docs/features/foundation.md`.

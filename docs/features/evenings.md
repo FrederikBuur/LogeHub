@@ -13,18 +13,13 @@ The core of LogeHub: a shared overview of the lodge's evenings with when they ar
 - As a member, I want to delete an evening that was created by mistake.
 
 ## Prerequisite: Foundation
-This feature requires the following to be in place (see `BACKLOG.md`):
-- Magic link sign-in through Supabase.
-- A `members` table with the 6 members (seed data), linked to the Supabase user by email.
-- The API rejects users who are not signed in (401) and users who are not members (403).
+This feature requires the following to be in place (see [foundation.md](foundation.md)):
+- Magic link sign-in through Supabase, invite only.
+- A `members` table, created on a member's first sign-in and linked to the Supabase user id. Members enter their full name on first sign-in.
+- The API rejects users who are not signed in (401), users who were not invited (403) and members who have not entered a name yet (403 `name_required`).
 
 ## Data model
-**Member**
-| Field | Type | Notes |
-|---|---|---|
-| Id | uuid | PK |
-| Name | text | Full name, required |
-| Email | text | Unique, used to match the Supabase user |
+**Member:** defined in [foundation.md](foundation.md).
 
 **Evening**
 | Field | Type | Notes |
@@ -39,7 +34,7 @@ This feature requires the following to be in place (see `BACKLOG.md`):
 ## API
 | Method | Route | Description |
 |---|---|---|
-| GET | `/api/members` | List of members (for choosing a host) |
+| GET | `/api/members` | List of members who have entered a name (for choosing a host) |
 | GET | `/api/evenings` | All evenings, ordered by date |
 | GET | `/api/evenings/{id}` | One evening |
 | POST | `/api/evenings` | Create an evening |
@@ -54,7 +49,7 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 - **Home / Evenings:** the next evening highlighted at the top ("Næste aften"), followed by upcoming evenings ("Kommende", ascending by date) and past evenings ("Tidligere", descending by date). Each evening shows date, theme and host.
 - **Evening page:** date, theme, host and the buttons "Rediger" (edit) and "Slet" (delete). Deleting requires confirmation.
 - **Create / edit:** a form with date (date picker), host (dropdown with full names) and theme ("Dato", "Vært", "Tema"). Error messages are shown next to the fields.
-- **Sign-in:** an email field and the button "Send login-link". Users who are not members see a friendly message saying the site is only for Logen.
+- **Sign-in:** defined in [foundation.md](foundation.md). After sign-in, members land on Home / Evenings.
 
 Dates are displayed in Danish, e.g. "lørdag 14. marts 2026". Mobile-friendly, since the site is mostly used on phones.
 

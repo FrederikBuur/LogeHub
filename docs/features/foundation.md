@@ -20,49 +20,62 @@ The work is split in two parts. **Part 1** is built first; **Part 2** follows on
 **Member**
 | Field | Type | Notes |
 |---|---|---|
-| Id | uuid | PK |
-| Name | text | Full name, required |
-| Email | text | Unique, used to match the Supabase user (case-insensitive) |
+| Id | uuid | PK, the Supabase user id (`sub` in the token) |
+| Name | text | Full name. Empty until the member enters it on first sign-in |
+| Email | text | From the token, for display and reference |
+| CreatedAt | timestamptz | Set by the backend |
 
-- The table is created by an EF Core migration.
-- The repository is public, so member emails are **never committed**. The members (name + email) come from configuration (user-secrets locally, Azure configuration in production).
-- On startup the API seeds the members from configuration: it adds missing members and updates the name of existing ones, matched by email. It never deletes members.
+- The table is created by an EF Core migration. There is no member seed data in the repository.
+- The repository is public, so member emails are **never committed**.
+
+### Membership: invite only (same flow everywhere)
+- **Being invited in Supabase is what makes someone a member.** Public sign-up is disabled in Supabase, both locally (`supabase/config.toml`) and in the hosted project.
+- **Production:** members are invited from the Supabase dashboard.
+- **Locally:** the emails to invite are kept in user-secrets. In the Development environment only, the API invites any of them that do not exist yet in local Supabase on startup (Supabase admin API). The invite emails land in the local mail viewer.
+- The frontend requests magic links without creating users, so an email that was not invited gets no link.
 
 ### Authentication and member check
 - The frontend signs in with a magic link through `supabase-js` and sends the Supabase access token as `Authorization: Bearer <token>`.
 - The API validates the token's signature, issuer, audience and expiry against the Supabase project (local or hosted, from configuration).
-- The API matches the token's email to a member.
+- On a member's first API call, the API creates their member row, but only if the Supabase user was invited (`auth.users.invited_at` is set). This is a second line of defense in case sign-up is ever enabled by mistake.
   - No or invalid token → `401`.
-  - Valid token, but the email is not a member → `403`.
+  - Valid token, but the user was not invited → `403`.
 - Every endpoint under `/api` requires a member, except where a spec says otherwise.
+- Endpoints other than `/api/me` also require that the member has entered a name; otherwise `403` with the error code `name_required`.
 
 ### API
 | Method | Route | Description |
 |---|---|---|
-| GET | `/api/me` | The signed-in member (id, name, email) |
+| GET | `/api/me` | The signed-in member (id, name, email). `name` is empty until it has been entered |
+| PUT | `/api/me` | Set the member's name. Only allowed while the name is empty |
+
+Validation for `PUT /api/me`: name is required, trimmed, at most 100 characters. Invalid input returns `400` with errors per field (validation problem details). If the name is already set → `409`.
 
 ### Pages
 UI text is in Danish; the Danish strings to use are shown in quotes.
 
-- **Sign-in:** an email field and the button "Send login-link". After sending: "Tjek din mail for et login-link".
-- **Not a member:** a friendly message that the site is only for Logen ("LogeHub er kun for Logen"), and a sign-out button ("Log ud").
-- **Home (placeholder):** "Hej <full name>" and a sign-out button. Evenings replaces this page.
+- **Sign-in:** an email field and the button "Send login-link". After sending: "Tjek din mail for et login-link". If the email was not invited: "LogeHub er kun for Logen".
+- **Enter your name (first sign-in):** "Hvad hedder du?" with a field for full name ("Fulde navn") and the button "Gem". Shown when the member has no name yet; other pages cannot be reached until it is filled in.
+- **Home (placeholder):** "Hej <full name>" and a sign-out button ("Log ud"). Evenings replaces this page.
 - Pages other than sign-in require sign-in and redirect to sign-in otherwise.
 - Mobile-friendly.
 
 ### Local development
-- The Supabase CLI runs Postgres + Auth in Docker. Magic link emails are caught by its local mail viewer, so no real emails are sent.
+- The Supabase CLI runs Postgres + Auth in Docker. Magic link and invite emails are caught by its local mail viewer, so no real emails are sent.
 - The API applies EF Core migrations to the local database.
-- `README.md` describes how to start everything locally.
+- `README.md` describes how to start everything locally, including which user-secrets to set.
 - Secrets and keys live in user-secrets / `.env.local`, never in the repository.
 
 ### Acceptance criteria
 - [ ] `dotnet build` and `dotnet test` pass from the repository root.
 - [ ] `npm run dev` starts the web app, and it talks to the local API and local Supabase.
-- [ ] A member can sign in with a magic link and sees "Hej <full name>".
-- [ ] A user who is not a member sees the "not a member" message, and `/api/me` returns `403`.
-- [ ] Integration tests (Testcontainers) cover `/api/me`: member → 200, no or invalid token → 401, non-member → 403.
-- [ ] Integration tests cover the member seeding from configuration (adds new members, updates names, deletes nothing).
+- [ ] Locally, the emails in user-secrets are invited automatically, and the invites show up in the local mail viewer.
+- [ ] An invited member can sign in with a magic link, is asked for their full name the first time, and then sees "Hej <full name>".
+- [ ] An email that was not invited gets no magic link and sees "LogeHub er kun for Logen".
+- [ ] Integration tests (Testcontainers) cover:
+  - `GET /api/me`: invited user → 200 (and the member row is created), no or invalid token → 401, valid token for a user who was not invited → 403.
+  - `PUT /api/me`: happy path, validation (400), name already set (409).
+  - `name_required`: a member without a name gets 403 on an endpoint that requires a name.
 - [ ] No member emails are committed to the repository.
 - [ ] `README.md` explains how to run it locally.
 
@@ -71,11 +84,12 @@ Specified in more detail before Part 2 starts. Expected contents:
 - Dockerfile for the API.
 - Bicep for the Azure resources (API as a container, frontend as a Static Web App).
 - GitHub Actions: build and test on every push and pull request, deploy from `main`.
-- Hosted Supabase project configured with the production URL for magic link redirects.
+- Hosted Supabase project configured with the production URL for magic link redirects, and public sign-up disabled.
 
 ## Out of scope
 - Evenings and `/api/members` (see `evenings.md`).
-- Members editing their own name or email.
+- Changing the name after it has been entered, and changing email.
+- Inviting or removing members from within LogeHub. This is done in Supabase.
 - Roles or admin rights. All members have the same rights.
 - Sign-in methods other than magic link.
 - Frontend tests. Backend integration tests are enough for now.
