@@ -150,6 +150,8 @@ After that, `infra/main.bicep` (Container Apps environment, Container App, Stati
 ### Known limitations
 - **Cold start:** when the API has scaled to zero, the first request takes a few seconds.
 - **Supabase free tier:** projects are paused after a period without activity. The keep-alive workflow is meant to prevent that; if it still happens, the project must be restored in the Supabase dashboard.
+- **Scheduled workflows:** GitHub disables scheduled workflows in public repositories after 60 days without commits (with an email warning first). Then keep-alive must be re-enabled under Actions.
+- **First deploy:** the image on `ghcr.io` starts out private and must be made public once by hand before Azure can pull it.
 
 ### Out of scope (Part 2)
 - Custom domain.

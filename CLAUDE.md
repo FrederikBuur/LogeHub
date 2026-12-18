@@ -82,7 +82,9 @@ dotnet run --project src/LogeHub.Api        # API on http://localhost:5080
 cd src/LogeHub.Web && npm run dev           # web on http://localhost:5173
 dotnet test                                 # integration tests (Docker)
 dotnet ef migrations add <Name> --project src/LogeHub.Api --output-dir Shared/Data/Migrations
+docker build -f src/LogeHub.Api/Dockerfile .  # API image, as built by the deploy workflow
 ```
+Deployment: every push to `main` that passes CI is deployed by `.github/workflows/deploy.yml`. Infrastructure is in `infra/` (Bicep); never change Azure resources by hand. One-time setup: `README.md`, "Deployment".
 
 ## Members
 Frederik Buur, Frederik Bæk, Frederik Bøye, Frederik Larsen, Martin Jensen, Andreas Kahlke.

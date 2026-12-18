@@ -73,6 +73,54 @@ dotnet ef migrations add <Name> --project src/LogeHub.Api --output-dir Shared/Da
 ```
 `dotnet tool restore` installs `dotnet-ef` the first time.
 
+## Deployment
+Production runs on free tiers only: the API on Azure Container Apps, the web app on Azure Static Web Apps, and the database and sign-in on Supabase. Every push to `main` that passes CI is deployed by `.github/workflows/deploy.yml`. Details: [docs/features/foundation.md](docs/features/foundation.md), Part 2.
+
+### One-time setup
+Requires the Azure CLI (or Azure Cloud Shell) and Owner rights on the subscription.
+
+**1. Register the Azure resource providers** (once per subscription):
+```bash
+az login
+az provider register --namespace Microsoft.App
+az provider register --namespace Microsoft.Web
+az provider register --namespace Microsoft.ManagedIdentity
+```
+
+**2. Run the bootstrap.** It creates `rg-logehub-prod` (North Europe), the identity GitHub Actions signs in as, and a budget alert:
+```bash
+az deployment sub create --location northeurope --template-file infra/bootstrap.bicep \
+  --parameters budgetAlertEmails='["you@example.com"]'
+```
+Note the `azureClientId` output. `az account show` gives the subscription and tenant ids.
+
+**3. Set GitHub variables and secrets** (repository → Settings → Secrets and variables → Actions):
+
+| Type | Name | Value |
+|---|---|---|
+| Variable | `AZURE_CLIENT_ID` | `azureClientId` from the bootstrap |
+| Variable | `AZURE_TENANT_ID` | `tenantId` from `az account show` |
+| Variable | `AZURE_SUBSCRIPTION_ID` | `id` from `az account show` |
+| Variable | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| Variable | `SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys |
+| Secret | `DB_CONNECTION_STRING` | The **session pooler** connection (Supabase → Connect), in Npgsql format: `Host=<pooler host>;Port=5432;Database=postgres;Username=postgres.<project-ref>;Password=<db password>;SSL Mode=Require` |
+
+Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
+
+**4. First deploy.** Run the Deploy workflow (Actions → Deploy → Run workflow), or push to `main`. Then:
+- Make the image public: GitHub → your profile → Packages → `logehub/api` → Package settings → Change visibility → Public. Azure pulls it without credentials, so the first deploy fails until this is done; run Deploy again afterwards.
+- The workflow summary shows the web and API URLs.
+
+**5. Configure Supabase** (dashboard):
+- Authentication → Sign In / Providers: user sign-ups disabled.
+- Authentication → URL Configuration: Site URL and redirect URL set to the web URL.
+- Authentication → Emails → SMTP Settings: Gmail SMTP (`smtp.gmail.com`, port 587, the Gmail address as user and sender, a Google app password).
+- Authentication → Users → Invite user: invite the members.
+
+### Notes
+- The API scales to zero; the first request after a quiet period takes a few seconds.
+- `keep-alive.yml` calls `/health` daily so Supabase does not pause the free project. GitHub disables scheduled workflows in public repositories after 60 days without commits; GitHub sends an email first, and the workflow can be re-enabled under Actions.
+
 ## Documentation
 - `CLAUDE.md`: instructions for AI-driven development of the project
 - `BACKLOG.md`: upcoming features and their status
