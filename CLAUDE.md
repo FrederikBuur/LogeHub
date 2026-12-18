@@ -29,25 +29,27 @@ The users are always the same 6 people. Build for that scale: simple over scalab
 |---|---|
 | Backend | .NET 10, ASP.NET Core Minimal APIs |
 | Frontend | React + TypeScript, Vite (SPA) |
-| Database | Supabase (PostgreSQL) |
+| Database | Supabase (PostgreSQL), EF Core (Npgsql) for data access and migrations |
 | Auth | Supabase Auth, magic link (email) |
 | Testing | xUnit + Testcontainers (PostgreSQL) for the backend |
 | Infra | Docker, Azure Bicep |
 | Hosting | Supabase (auth + db), Azure (API as a container, frontend as a Static Web App) |
+| Local dev | Supabase CLI runs Postgres + Auth locally in Docker |
 
 ## Architecture
 - The frontend signs in through `supabase-js` (magic link) and calls the backend API with the Supabase JWT as `Authorization: Bearer <token>`.
 - The backend validates the JWT (Supabase JWKS/issuer) and looks the user up in the `members` table. **Only the 6 members have access.** A valid Supabase user who is not a member gets `403`.
 - All business logic and data access go through the backend. The frontend talks to Supabase only for sign-in, never for data.
-- The database schema is managed by migrations from the backend. Do not make manual changes in the Supabase dashboard.
+- The database schema is managed by EF Core migrations from the backend. Do not make manual changes in the Supabase dashboard, and do not use Supabase CLI migrations (`supabase/migrations`); the CLI is only used to run Supabase locally.
 
 ## Folder structure (planned)
 ```
 src/
-  LogeHub.Api/          # Minimal API, endpoints grouped by feature
-  LogeHub.Web/                      # Vite + React + TS
+  LogeHub.Api/              # Minimal API, endpoints grouped by feature
+  LogeHub.Web/              # Vite + React + TS
 tests/
   LogeHub.Api.Tests/        # Integration tests with Testcontainers
+supabase/                   # Supabase CLI config for local dev (no migrations)
 infra/                      # Bicep files
 docs/
   features/                 # One spec per feature
@@ -63,7 +65,7 @@ docs/
 ## Conventions
 - **Dates:** stored in UTC, displayed in Danish time (Europe/Copenhagen) and Danish format.
 - **Backend:** Minimal API endpoints in a `MapGroup` per feature, records for DTOs, validation at the API boundary, `TypedResults`.
-- **Frontend:** function components and hooks; typed API calls collected in one place (`src/web/src/api/`).
+- **Frontend:** function components and hooks; typed API calls collected in one place (`src/LogeHub.Web/src/api/`).
 - **Secrets:** never in the repository. Use user-secrets / `.env.local` locally and Azure configuration in production.
 - Keep it simple: no extra abstractions, libraries or patterns without a concrete reason. Record decisions in `docs/decisions.md` once that file exists.
 
@@ -75,9 +77,10 @@ docs/
 ```
 dotnet build
 dotnet test
-cd src/web && npm install && npm run dev
+cd src/LogeHub.Web && npm install && npm run dev
 ```
 
 ## Members (seed data)
 Frederik Buur, Frederik Bæk, Frederik Bøye, Frederik Larsen, Martin Jensen, Andreas Kahlke.
 Four of them are called Frederik, so always show full names in the UI.
+The repository is public: member emails are never committed. They come from configuration (see `docs/features/foundation.md`).

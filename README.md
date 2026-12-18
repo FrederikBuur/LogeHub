@@ -15,14 +15,14 @@ LogeHub keeps track of the evenings in one place: who is hosting, when, and the 
 ## Tech
 - **Backend:** .NET 10, ASP.NET Core Minimal APIs
 - **Frontend:** React + TypeScript (Vite); the UI is in Danish
-- **Database and sign-in:** Supabase (PostgreSQL + magic link)
+- **Database and sign-in:** Supabase (PostgreSQL + magic link), EF Core for data access and migrations
 - **Hosting:** Azure (API in a container, frontend as a Static Web App), infrastructure in Bicep
 - **Testing:** xUnit + Testcontainers
 
 ## Getting started locally
 > To be updated once the project is scaffolded.
 
-Requirements: .NET 10 SDK, Node.js (LTS), Docker.
+Requirements: .NET 10 SDK, Node.js (LTS), Docker, Supabase CLI.
 
 ```bash
 # Backend
@@ -30,7 +30,7 @@ dotnet build
 dotnet test
 
 # Frontend
-cd src/web
+cd src/LogeHub.Web
 npm install
 npm run dev
 ```
