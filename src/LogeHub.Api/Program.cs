@@ -1,6 +1,7 @@
 using LogeHub.Api.Features.Me;
 using LogeHub.Api.Shared.Auth;
 using LogeHub.Api.Shared.Data;
+using LogeHub.Api.Shared.DevInvites;
 using LogeHub.Api.Shared.Members;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +15,12 @@ builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<CurrentMember>();
 builder.Services.AddScoped<MemberRepository>();
+
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddHttpClient();
+    builder.Services.AddHostedService<DevInviter>();
+}
 
 var app = builder.Build();
 
