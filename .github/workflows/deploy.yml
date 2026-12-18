@@ -1,0 +1,124 @@
+name: Deploy
+
+# Runs after CI has passed on main. Setup and the required GitHub variables and secrets
+# are described in README.md, "Deployment".
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: rg-logehub-prod
+
+jobs:
+  deploy:
+    name: Deploy to production
+    # Skipped until the one-time setup is done (AZURE_CLIENT_ID is set).
+    if: >
+      vars.AZURE_CLIENT_ID != '' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC sign-in to Azure
+      packages: write # push the API image to ghcr.io
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The commit CI tested, not whatever main points to now.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: src/LogeHub.Web/package-lock.json
+
+      - name: Set image name (ghcr.io needs lower case)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/api:$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Sign in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: src/LogeHub.Api/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE }}
+
+      - name: Sign in to Azure (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy infrastructure and API
+        env:
+          DB_CONNECTION_STRING: ${{ secrets.DB_CONNECTION_STRING }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+        run: |
+          outputs=$(az deployment group create \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "logehub-${GITHUB_RUN_NUMBER}" \
+            --template-file infra/main.bicep \
+            --parameters containerImage="$IMAGE" supabaseUrl="$SUPABASE_URL" dbConnectionString="$DB_CONNECTION_STRING" \
+            --query properties.outputs --output json)
+          {
+            echo "API_URL=$(echo "$outputs" | jq -r .apiUrl.value)"
+            echo "SWA_NAME=$(echo "$outputs" | jq -r .staticWebAppName.value)"
+            echo "WEB_URL=$(echo "$outputs" | jq -r .webUrl.value)"
+          } >> "$GITHUB_ENV"
+
+      - name: Build web app
+        working-directory: src/LogeHub.Web
+        env:
+          VITE_API_URL: ${{ env.API_URL }}
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Get Static Web Apps deployment token
+        id: swa
+        run: |
+          token=$(az staticwebapp secrets list --name "$SWA_NAME" --resource-group "$RESOURCE_GROUP" --query properties.apiKey --output tsv)
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+
+      - name: Upload web app
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.swa.outputs.token }}
+          action: upload
+          app_location: src/LogeHub.Web/dist
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Check API health
+        run: curl --fail --silent --show-error --retry 6 --retry-delay 10 --retry-all-errors --max-time 60 "$API_URL/health"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Deployed"
+            echo "- Web: $WEB_URL"
+            echo "- API: $API_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
