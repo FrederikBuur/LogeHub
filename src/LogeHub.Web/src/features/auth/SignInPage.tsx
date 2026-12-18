@@ -1,10 +1,18 @@
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../../lib/supabase'
 
-type Status = 'idle' | 'sending' | 'sent' | 'not-invited' | 'error'
+type Status = 'idle' | 'sending' | 'sent' | 'not-invited' | 'invite-pending' | 'error'
 
-/** Supabase error codes when the email does not belong to an invited user (sign-up is disabled). */
-const notInvitedCodes = ['otp_disabled', 'signup_disabled', 'user_not_found']
+/**
+ * Supabase error codes when sign-up is disabled (verified against local Supabase):
+ * - `otp_disabled`: the email is unknown, i.e. not invited.
+ * - `signup_disabled`: the email is invited, but the invite has not been accepted yet.
+ */
+const errorStatus: Record<string, Status> = {
+  otp_disabled: 'not-invited',
+  user_not_found: 'not-invited',
+  signup_disabled: 'invite-pending',
+}
 
 export function SignInPage() {
   const [email, setEmail] = useState('')
@@ -21,10 +29,8 @@ export function SignInPage() {
 
     if (!error) {
       setStatus('sent')
-    } else if (error.code && notInvitedCodes.includes(error.code)) {
-      setStatus('not-invited')
     } else {
-      setStatus('error')
+      setStatus((error.code && errorStatus[error.code]) || 'error')
     }
   }
 
@@ -55,6 +61,9 @@ export function SignInPage() {
         </button>
       </form>
       {status === 'not-invited' && <p className="error">LogeHub er kun for Logen.</p>}
+      {status === 'invite-pending' && (
+        <p className="error">Du er inviteret, men skal først bruge linket i din invitationsmail.</p>
+      )}
       {status === 'error' && <p className="error">Noget gik galt. Prøv igen.</p>}
     </main>
   )
