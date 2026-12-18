@@ -60,7 +60,7 @@ export function SignInPage() {
           Send login-link
         </button>
       </form>
-      {status === 'not-invited' && <p className="error">LogeHub er kun for Logen.</p>}
+      {status === 'not-invited' && <p className="error">Logen er kun for Logen.</p>}
       {status === 'invite-pending' && (
         <p className="error">Du er inviteret, men skal først bruge linket i din invitationsmail.</p>
       )}

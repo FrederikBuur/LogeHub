@@ -55,7 +55,7 @@ export default function App() {
     case 'not-invited':
       return (
         <main className="page">
-          <p>LogeHub er kun for Logen.</p>
+          <p>Logen er kun for Logen.</p>
           <button type="button" onClick={signOut}>
             Log ud
           </button>

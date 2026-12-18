@@ -54,7 +54,7 @@ Validation for `PUT /api/me`: name is required, trimmed, at most 100 characters.
 ### Pages
 UI text is in Danish; the Danish strings to use are shown in quotes.
 
-- **Sign-in:** an email field and the button "Send login-link". After sending: "Tjek din mail for et login-link". If the email was not invited: "LogeHub er kun for Logen". If the email was invited but the invite has not been accepted yet (Supabase does not send magic links until then): "Du er inviteret, men skal først bruge linket i din invitationsmail".
+- **Sign-in:** an email field and the button "Send login-link". After sending: "Tjek din mail for et login-link". If the email was not invited: "Logen er kun for Logen". If the email was invited but the invite has not been accepted yet (Supabase does not send magic links until then): "Du er inviteret, men skal først bruge linket i din invitationsmail".
 - **Enter your name (first sign-in):** "Hvad hedder du?" with a field for full name ("Fulde navn") and the button "Gem". Shown when the member has no name yet; other pages cannot be reached until it is filled in.
 - **Home (placeholder):** "Hej <full name>" and a sign-out button ("Log ud"). Evenings replaces this page.
 - Pages other than sign-in require sign-in and redirect to sign-in otherwise.
@@ -71,7 +71,7 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 - [x] `npm run dev` starts the web app, and it talks to the local API and local Supabase.
 - [x] Locally, the emails in user-secrets are invited automatically, and the invites show up in the local mail viewer.
 - [x] An invited member can sign in with a magic link, is asked for their full name the first time, and then sees "Hej <full name>".
-- [x] An email that was not invited gets no magic link and sees "LogeHub er kun for Logen".
+- [x] An email that was not invited gets no magic link and sees "Logen er kun for Logen".
 - [x] Integration tests (Testcontainers) cover:
   - `GET /api/me`: invited user → 200 (and the member row is created), no or invalid token → 401, valid token for a user who was not invited → 403.
   - `PUT /api/me`: happy path, validation (400), name already set (409).
