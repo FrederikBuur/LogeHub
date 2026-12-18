@@ -1,2 +1,5 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LogeHub.Api/LogeHub.Api.csproj" />
+  </Folder>
 </Solution>

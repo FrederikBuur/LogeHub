@@ -1,0 +1,29 @@
+using LogeHub.Api.Features.Me;
+using LogeHub.Api.Shared.Auth;
+using LogeHub.Api.Shared.Data;
+using LogeHub.Api.Shared.Members;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Database")));
+builder.Services.AddSupabaseAuthentication();
+builder.Services.AddAuthorization();
+builder.Services.AddProblemDetails();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<CurrentMember>();
+builder.Services.AddScoped<MemberRepository>();
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.UseAuthentication();
+app.UseAuthorization();
+
+await app.MigrateDatabaseAsync();
+
+app.MapMeEndpoints();
+
+app.Run();
