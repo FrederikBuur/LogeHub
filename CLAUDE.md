@@ -74,11 +74,14 @@ docs/
 - Every API feature has integration tests against a real PostgreSQL via Testcontainers. Docker must be running.
 - Cover at least: happy path, validation and access (not signed in → 401, not a member → 403).
 
-## Commands (update once the project is scaffolded)
+## Commands
+See `README.md` for first-time setup (user-secrets, `.env.local`).
 ```
-dotnet build
-dotnet test
-cd src/LogeHub.Web && npm install && npm run dev
+npm run supabase:start                      # local Supabase (Docker)
+dotnet run --project src/LogeHub.Api        # API on http://localhost:5080
+cd src/LogeHub.Web && npm run dev           # web on http://localhost:5173
+dotnet test                                 # integration tests (Docker)
+dotnet ef migrations add <Name> --project src/LogeHub.Api --output-dir Shared/Data/Migrations
 ```
 
 ## Members

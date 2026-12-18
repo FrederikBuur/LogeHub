@@ -7,7 +7,7 @@ The base that every other feature builds on: a running solution (API, web, tests
 
 The work is split in two parts. **Part 1** is built first; **Part 2** follows once Part 1 is done.
 
-## Part 1: Local skeleton, sign-in and member check
+## Part 1: Local skeleton, sign-in and member check ✅
 
 ### Solution
 - `global.json` pins the .NET 10 SDK.
@@ -67,17 +67,17 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 - Secrets and keys live in user-secrets / `.env.local`, never in the repository.
 
 ### Acceptance criteria
-- [ ] `dotnet build` and `dotnet test` pass from the repository root.
-- [ ] `npm run dev` starts the web app, and it talks to the local API and local Supabase.
-- [ ] Locally, the emails in user-secrets are invited automatically, and the invites show up in the local mail viewer.
-- [ ] An invited member can sign in with a magic link, is asked for their full name the first time, and then sees "Hej <full name>".
-- [ ] An email that was not invited gets no magic link and sees "LogeHub er kun for Logen".
-- [ ] Integration tests (Testcontainers) cover:
+- [x] `dotnet build` and `dotnet test` pass from the repository root.
+- [x] `npm run dev` starts the web app, and it talks to the local API and local Supabase.
+- [x] Locally, the emails in user-secrets are invited automatically, and the invites show up in the local mail viewer.
+- [x] An invited member can sign in with a magic link, is asked for their full name the first time, and then sees "Hej <full name>".
+- [x] An email that was not invited gets no magic link and sees "LogeHub er kun for Logen".
+- [x] Integration tests (Testcontainers) cover:
   - `GET /api/me`: invited user → 200 (and the member row is created), no or invalid token → 401, valid token for a user who was not invited → 403.
   - `PUT /api/me`: happy path, validation (400), name already set (409).
   - `name_required`: a member without a name gets 403 on an endpoint that requires a name.
-- [ ] No member emails are committed to the repository.
-- [ ] `README.md` explains how to run it locally.
+- [x] No member emails are committed to the repository.
+- [x] `README.md` explains how to run it locally.
 
 ## Part 2: Deployment to Azure
 Specified in more detail before Part 2 starts. Expected contents:

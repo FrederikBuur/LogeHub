@@ -5,7 +5,7 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 
 ## 🔨 In progress
 - **Foundation:** project skeleton (API, web, tests), Supabase magic link sign-in, member check and deployment to Azure.
-  Part 1 (local skeleton, sign-in, member check) first, then Part 2 (deployment to Azure). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
+  Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is next. Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 
 ## 📋 Next
 1. **Evenings:** list, detail page, create and edit evenings (date, host, theme). Spec: [docs/features/evenings.md](docs/features/evenings.md)
