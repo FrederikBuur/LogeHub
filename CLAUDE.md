@@ -1,1 +1,83 @@
-@AGENTS.md
+# CLAUDE.md – LogeHub
+
+## What is LogeHub?
+A private website for "Logen" (the lodge): a group of 6 friends who take turns hosting an evening with food, drinks and games a few times a year. The host picks a theme in advance. The site is the lodge's shared hub for these evenings.
+
+The users are always the same 6 people. Build for that scale: simple over scalable.
+
+## Workflow (important)
+- **One feature at a time.** Features are picked from `BACKLOG.md` and specified in `docs/features/<feature>.md` before any code is written.
+- Before writing code: read the feature spec, write a short plan (files, endpoints, data model changes) and get it approved.
+- Build only what the spec describes. Do not build anything listed under "Out of scope". New ideas go into `BACKLOG.md`.
+- A feature is done when its acceptance criteria are met, tests pass and `BACKLOG.md` is updated.
+- Small, focused commits.
+
+## How Claude should work
+- **Be concise and clear** in questions, status updates and responses.
+- **Never assume.** If anything is unclear, ask before acting.
+- **Be critical of instructions.** If an instruction seems wrong, risky or at odds with the spec or these rules, say so before following it.
+- **Plan first, always.** Before adding, editing or deleting anything, propose a plan and wait for the user's approval.
+- **No new packages or libraries without asking.** Explain why it is needed and why it cannot be done with what the project already uses.
+
+## Language
+- **Everything in the repository is in English**: code, identifiers, comments, commit messages, API routes, documentation and specs.
+- **Only text displayed in the frontend is Danish**: labels, buttons, headings, error messages, dates.
+- Keep Danish UI strings in the frontend; the API returns data and machine-readable errors, not Danish sentences.
+
+## Tech stack
+| Layer | Choice |
+|---|---|
+| Backend | .NET 10, ASP.NET Core Minimal APIs |
+| Frontend | React + TypeScript, Vite (SPA) |
+| Database | Supabase (PostgreSQL) |
+| Auth | Supabase Auth, magic link (email) |
+| Testing | xUnit + Testcontainers (PostgreSQL) for the backend |
+| Infra | Docker, Azure Bicep |
+| Hosting | Supabase (auth + db), Azure (API as a container, frontend as a Static Web App) |
+
+## Architecture
+- The frontend signs in through `supabase-js` (magic link) and calls the backend API with the Supabase JWT as `Authorization: Bearer <token>`.
+- The backend validates the JWT (Supabase JWKS/issuer) and looks the user up in the `members` table. **Only the 6 members have access.** A valid Supabase user who is not a member gets `403`.
+- All business logic and data access go through the backend. The frontend talks to Supabase only for sign-in, never for data.
+- The database schema is managed by migrations from the backend. Do not make manual changes in the Supabase dashboard.
+
+## Folder structure (planned)
+```
+src/
+  LogeHub.Api/          # Minimal API, endpoints grouped by feature
+  LogeHub.Web/                      # Vite + React + TS
+tests/
+  LogeHub.Api.Tests/        # Integration tests with Testcontainers
+infra/                      # Bicep files
+docs/
+  features/                 # One spec per feature
+```
+## Backend design: pragmatic vertical slice
+- **Organize by feature, not by technical layer.** Each feature lives in its own folder (e.g. `Features/Evenings/`) with everything it needs: endpoints, request/response records and validation.
+- **One slice per use case** (e.g. `CreateEvening`, `GetEvenings`). A slice can be a single file when that is enough.
+- **No layers for their own sake.** No separate Domain/Application/Infrastructure projects, and no generic repositories (`IRepository<T>`), specifications or unit-of-work.
+- **Data access goes through shared per-entity repositories** (e.g. `MemberRepository`, `EveningRepository`) with concrete, named query methods. Slices use these instead of querying the database directly. Add a method when a slice needs it; do not pre-build CRUD.
+- **Share cross-cutting concerns** (auth, the current member, repositories, common helpers). Other duplication between slices is fine; extract only when the same logic appears in three places.
+- **Apply SOLID pragmatically:** single responsibility per slice, and add an interface or abstraction only for a concrete reason (e.g. an external service that must be replaced in tests).
+
+## Conventions
+- **Dates:** stored in UTC, displayed in Danish time (Europe/Copenhagen) and Danish format.
+- **Backend:** Minimal API endpoints in a `MapGroup` per feature, records for DTOs, validation at the API boundary, `TypedResults`.
+- **Frontend:** function components and hooks; typed API calls collected in one place (`src/web/src/api/`).
+- **Secrets:** never in the repository. Use user-secrets / `.env.local` locally and Azure configuration in production.
+- Keep it simple: no extra abstractions, libraries or patterns without a concrete reason. Record decisions in `docs/decisions.md` once that file exists.
+
+## Testing
+- Every API feature has integration tests against a real PostgreSQL via Testcontainers. Docker must be running.
+- Cover at least: happy path, validation and access (not signed in → 401, not a member → 403).
+
+## Commands (update once the project is scaffolded)
+```
+dotnet build
+dotnet test
+cd src/web && npm install && npm run dev
+```
+
+## Members (seed data)
+Frederik Buur, Frederik Bæk, Frederik Bøye, Frederik Larsen, Martin Jensen, Andreas Kahlke.
+Four of them are called Frederik, so always show full names in the UI.
