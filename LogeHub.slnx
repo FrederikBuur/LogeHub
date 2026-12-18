@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/LogeHub.Api/LogeHub.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LogeHub.Api.Tests/LogeHub.Api.Tests.csproj" />
+  </Folder>
 </Solution>
