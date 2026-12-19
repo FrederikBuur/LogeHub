@@ -68,7 +68,7 @@ docs/
 - **Backend:** Minimal API endpoints in a `MapGroup` per feature, records for DTOs, validation at the API boundary, `TypedResults`.
 - **Frontend:** function components and hooks; typed API calls collected in one place (`src/LogeHub.Web/src/api/`).
 - **Secrets:** never in the repository. Use user-secrets / `.env.local` locally and Azure configuration in production.
-- Keep it simple: no extra abstractions, libraries or patterns without a concrete reason. Record decisions in `docs/decisions.md` once that file exists.
+- Keep it simple: no extra abstractions, libraries or patterns without a concrete reason. Record decisions in `docs/decisions.md`.
 
 ## Testing
 - Every API feature has integration tests against a real PostgreSQL via Testcontainers. Docker must be running.
