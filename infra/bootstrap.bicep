@@ -9,8 +9,8 @@ param location string = 'northeurope'
 @description('Name of the production resource group.')
 param resourceGroupName string = 'rg-logehub-prod'
 
-@description('GitHub repository allowed to deploy, as owner/name.')
-param githubRepository string = 'FrederikBuur/LogeHub'
+@description('GitHub repository allowed to deploy, as it appears in the OIDC subject claim: owner@ownerId/name@repoId. GitHub includes the immutable ids, which stay the same if the repository is renamed or recreated.')
+param githubRepository string = 'FrederikBuur@15195666/LogeHub@1446098153'
 
 @description('Email addresses that get the budget alert. Passed on the command line, never committed.')
 param budgetAlertEmails array
