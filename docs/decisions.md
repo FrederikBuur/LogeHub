@@ -1,0 +1,43 @@
+# Decisions
+
+Decisions that shape LogeHub, with the reason for each. The details live in the feature specs; this file records *what* was decided and *why*.
+
+Add a new entry when a decision is made. If a decision is reversed, mark the old entry as superseded and link to the new one, rather than deleting it.
+
+Format: **Decision** (date). Reason. Link to details, if any.
+
+## Process and code structure
+
+- **Start over with a pragmatic vertical slice** (2026-12-18). The first skeleton had separate Domain/Application/Infrastructure layers. It was removed ("no layers for their own sake"), and the backend is now organized by feature with shared per-entity repositories. See "Backend design" in [`CLAUDE.md`](../CLAUDE.md).
+- **No frontend tests for now** (2026-12-18). Backend integration tests against a real PostgreSQL cover the business logic, and the frontend is thin. See [foundation.md](features/foundation.md), "Out of scope".
+
+## Membership and auth
+
+- **Membership is invite only, through Supabase** (2026-12-18). Being invited in Supabase is what makes someone a member, with the same flow locally and in production. This replaced an earlier plan of seeding the members (name and email) from configuration: invites avoid keeping a member list in sync, and the public repository never holds member data. See [foundation.md](features/foundation.md), "Membership".
+- **The API only creates a member row for invited users** (2026-12-18). It checks `auth.users.invited_at` and returns `403 not_invited` otherwise. This is a second line of defense in case public sign-up is ever enabled by mistake.
+- **Members enter their full name on first sign-in** (2026-12-18). Since there is no seed data, the name has to come from the member. Other endpoints return `403 name_required` until it is set, so every member shown in the UI has a full name (four of them are called Frederik).
+- **Row level security on `members`, without policies** (2026-12-18). The table lives in Supabase, whose REST API could otherwise expose it. RLS without policies blocks that access, while the API connects as the table owner and is not affected.
+
+## Data
+
+- **EF Core migrations own the schema** (2026-12-18). All data access goes through the backend, so the schema lives with the backend code. Supabase CLI migrations and seed are disabled; the CLI only runs Supabase locally.
+- **Migrations run at API startup** (2026-12-18). Simple, and safe because the API runs with at most one replica, so migrations never run in parallel.
+
+## Hosting and cost
+
+- **Free tiers only, with a budget alert** (2026-12-18). It is a hobby site for six people. A budget on the resource group sends an email as soon as actual cost exceeds 0. See [foundation.md](features/foundation.md), Part 2.
+- **Azure Container Apps (Consumption, 0 to 1 replicas) for the API, Static Web Apps (Free) for the web app, ghcr.io for images** (2026-12-18). All free at this scale. Scale to zero costs a cold start of a few seconds, which is acceptable. No custom domain.
+- **Connect to Supabase through the Supavisor session pooler** (2026-12-18). Supabase's direct database connection is IPv6 only; the pooler also accepts IPv4.
+- **No Log Analytics workspace** (2026-12-18). It is billed per GB. Console logs are still visible in the portal's log stream.
+- **GitHub Actions signs in to Azure with OIDC** (2026-12-18). No Azure credentials are stored in GitHub.
+- **Infrastructure as code in Bicep** (2026-12-18). `infra/bootstrap.bicep` is run once by hand; `infra/main.bicep` is deployed by the pipeline. No manual changes in the Azure portal.
+- **Daily keep-alive call to `/health`** (2026-12-18). Supabase pauses free projects after a period without database activity, and `/health` queries the database.
+- **Gmail SMTP for Supabase Auth emails** (2026-12-18). Supabase's built-in email only delivers to members of the Supabase organization and allows 2 emails per hour, so invites and magic links would not reach the other members.
+- **Azure resources in North Europe, Static Web App in West Europe** (2026-12-18). North Europe (Ireland) is next to the Supabase project in `eu-west-1`. Static Web Apps is not offered in North Europe, and its content is served globally anyway.
+
+## Tooling
+
+- **Supabase CLI pinned as an npm dev dependency at the repository root** (2026-12-18). Everyone runs the same CLI version with `npm run supabase:start`, without a global install.
+- **`dotnet test` runs on Microsoft Testing Platform** (2026-12-18). Set in `global.json`.
+- **Pin `Microsoft.Bcl.Cryptography` to a patched version** (2026-12-18). JwtBearer pulled in 10.0.2 transitively, which has a known high severity vulnerability (GHSA-jhxf-6qff-p2jg).
+- **Remove oxlint from the web app** (2026-12-18). It came with the Vite template, was not run in any build and cannot run on machines with Windows Application Control. TypeScript still checks types in `npm run build`. Linting can be reconsidered together with CI.
