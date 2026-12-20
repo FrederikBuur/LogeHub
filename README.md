@@ -23,11 +23,13 @@ LogeHub keeps track of the evenings in one place: who is hosting, when, and the 
 Requirements: .NET 10 SDK, Node.js (LTS) and Docker (running). The Supabase CLI is installed with `npm install` in the repository root.
 
 ### 1. Start local Supabase
+Put some photos for the landing page in `supabase/photos/` first (JPEG or PNG). The folder is git-ignored: the repository is public, so photos are never committed. Without photos, the landing page says "Ingen billeder endnu."
+
 ```bash
 npm install
 npm run supabase:start
 ```
-This runs Postgres and Auth in Docker. It prints the local keys; show them again with `npm run supabase:status`.
+This runs Postgres, Auth and Storage in Docker, and uploads `supabase/photos/` to the private `photos` bucket. It prints the local keys; show them again with `npm run supabase:status`.
 
 | URL | What |
 |---|---|
@@ -103,6 +105,7 @@ Note the `azureClientId` output. `az account show` gives the subscription and te
 | Variable | `AZURE_SUBSCRIPTION_ID` | `id` from `az account show` |
 | Variable | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
 | Variable | `SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys |
+| Secret | `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys → Secret keys (`sb_secret_...`). The API uses it to sign photo URLs. |
 | Secret | `DB_CONNECTION_STRING` | The **session pooler** connection (Supabase → Connect), in Npgsql format: `Host=<pooler host>;Port=5432;Database=postgres;Username=postgres.<project-ref>;Password=<db password>;SSL Mode=Require` |
 
 Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
@@ -116,6 +119,7 @@ Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
 - Authentication → URL Configuration: Site URL and redirect URL set to the web URL.
 - Authentication → Emails → SMTP Settings: Gmail SMTP (`smtp.gmail.com`, port 587, the Gmail address as user and sender, a Google app password).
 - Authentication → Users → Invite user: invite the members.
+- Storage → New bucket: `photos`, **not** public. Upload the landing page photos to the root of the bucket.
 
 ### Notes
 - The API scales to zero; the first request after a quiet period takes a few seconds.

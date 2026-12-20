@@ -72,13 +72,14 @@ jobs:
       - name: Deploy infrastructure and API
         env:
           DB_CONNECTION_STRING: ${{ secrets.DB_CONNECTION_STRING }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
         run: |
           outputs=$(az deployment group create \
             --resource-group "$RESOURCE_GROUP" \
             --name "logehub-${GITHUB_RUN_NUMBER}" \
             --template-file infra/main.bicep \
-            --parameters containerImage="$IMAGE" supabaseUrl="$SUPABASE_URL" dbConnectionString="$DB_CONNECTION_STRING" \
+            --parameters containerImage="$IMAGE" supabaseUrl="$SUPABASE_URL" dbConnectionString="$DB_CONNECTION_STRING" supabaseSecretKey="$SUPABASE_SECRET_KEY" \
             --query properties.outputs --output json)
           {
             echo "API_URL=$(echo "$outputs" | jq -r .apiUrl.value)"
