@@ -45,8 +45,8 @@ Replaces the placeholder home page shown after sign-in. UI text is in Danish:
 - Opening a photo in full size.
 
 ## Acceptance criteria
-- [ ] A signed-in member with a name sees the landing page with heading, greeting, "Log ud" and the photo mosaic.
-- [ ] One tile changes every 4 seconds, and the same photo is never shown in two tiles at once.
-- [ ] `GET /api/photos` returns signed URLs for the photos in the private bucket, and 401 / 403 for users who are not signed in, not invited or have no name yet.
-- [ ] The photos are not in the repository, and the bucket is private.
-- [ ] Integration tests cover the happy path and access; the Supabase Storage client is tested against recorded responses.
+- [x] A signed-in member with a name sees the landing page with heading, greeting, "Log ud" and the photo mosaic.
+- [x] One tile changes every 4 seconds, and the same photo is never shown in two tiles at once.
+- [x] `GET /api/photos` returns signed URLs for the photos in the private bucket, and 401 / 403 for users who are not signed in, not invited or have no name yet.
+- [x] The photos are not in the repository, and the bucket is private.
+- [x] Integration tests cover the happy path and access; the Supabase Storage client is tested against recorded responses.
