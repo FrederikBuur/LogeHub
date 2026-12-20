@@ -1,4 +1,4 @@
-# Feature: Landing page
+# Feature: Home page
 
 **Status:** 🔨 In progress
 
@@ -46,7 +46,7 @@ Replaces the placeholder home page shown after sign-in. UI text is in Danish. Th
 - Browsing between photos in the popup.
 
 ## Acceptance criteria
-- [x] A signed-in member with a name sees the landing page with heading, greeting, "Log ud" and the cups with photos.
+- [x] A signed-in member with a name sees the home page with heading, greeting, "Log ud" and the cups with photos.
 - [x] One cup changes every 4 seconds, and the same photo is never shown in two cups at once.
 - [x] `GET /api/photos` returns signed URLs for the photos in the private bucket, and 401 / 403 for users who are not signed in, not invited or have no name yet.
 - [x] The photos are not in the repository, and the bucket is private.

@@ -5,9 +5,9 @@ primary_target: "src/LogeHub.Web/src/features/home/HomePage.tsx"
 related_targets: ["src/LogeHub.Web/src/features/home/PongTable.tsx"]
 ---
 
-# Landing page (signed-in home)
+# Home page (signed in)
 
-Scope: `src/LogeHub.Web/src/features/home/` (HomePage, PongTable, PhotoDialog, landing.css). Mode: experience. Audience and job: the six members, mostly on phones, enjoying photos from past evenings while the site is being built.
+Scope: `src/LogeHub.Web/src/features/home/` (HomePage, PongTable, PhotoDialog, home.css). Mode: experience. Audience and job: the six members, mostly on phones, enjoying photos from past evenings while the site is being built.
 
 ## Direction contract
 
