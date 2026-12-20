@@ -208,14 +208,21 @@ export function PongTable({ nearEnd }: { nearEnd: ReactNode }) {
         {message && <p className="pong-message">{message}</p>}
       </div>
 
-      <svg className="pong-banner" viewBox="0 0 400 150" aria-hidden="true">
-        <path id="pong-banner-arc" d="M 35 95 C 150 5, 250 145, 365 55" fill="none" />
-        <use href="#pong-banner-arc" className="pong-banner-shadow" />
-        <use href="#pong-banner-arc" className="pong-banner-outline" />
-        <use href="#pong-banner-arc" className="pong-banner-rim" />
-        <use href="#pong-banner-arc" className="pong-banner-band" />
+      <svg className="pong-banner" viewBox="0 0 400 120" aria-hidden="true">
+        <defs>
+          {/* A long, gently waving ribbon with straight ends. The top and bottom edges are the centre line moved up and down. */}
+          <path
+            id="pong-banner-shape"
+            d="M 15 33 C 110 58, 200 43, 280 23 C 360 3, 370 11, 385 18 L 385 72 C 370 65, 360 57, 280 77 C 200 97, 110 112, 15 87 Z"
+          />
+          <path id="pong-banner-centre" d="M 15 60 C 110 85, 200 70, 280 50 C 360 30, 370 38, 385 45" />
+        </defs>
+        <use href="#pong-banner-shape" className="pong-banner-shadow" />
+        <use href="#pong-banner-shape" className="pong-banner-outline" />
+        <use href="#pong-banner-shape" className="pong-banner-rim" />
+        <use href="#pong-banner-shape" className="pong-banner-band" />
         <text className="pong-banner-text" dominantBaseline="central">
-          <textPath href="#pong-banner-arc" startOffset="50%" textAnchor="middle">
+          <textPath href="#pong-banner-centre" startOffset="50%" textAnchor="middle">
             Logen
           </textPath>
         </text>

@@ -216,32 +216,32 @@
   overflow: visible;
 }
 
-/* Square ends: each layer reaches a bit past the one on top, so the outline closes the banner's ends. */
 .pong-banner use {
   fill: none;
-  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
 .pong-banner-shadow {
   stroke: var(--ink);
-  stroke-width: 76;
+  stroke-width: 20;
   filter: blur(3px);
   opacity: 0.85;
 }
 
+/* A black outline around a thin wood-coloured edge, like the paint on the table. */
 .pong-banner-outline {
   stroke: var(--ink);
-  stroke-width: 66;
+  stroke-width: 14;
 }
 
 .pong-banner-rim {
   stroke: var(--wood-light);
-  stroke-width: 60;
+  stroke-width: 8;
 }
 
-.pong-banner-band {
-  stroke: var(--green);
-  stroke-width: 50;
+.pong-banner .pong-banner-band {
+  fill: var(--green);
+  stroke: none;
 }
 
 .pong-banner-text {
@@ -250,7 +250,7 @@
   stroke-width: 2.5px;
   paint-order: stroke;
   font-family: 'Jost', system-ui, sans-serif;
-  font-size: 44px;
+  font-size: 40px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
