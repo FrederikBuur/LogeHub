@@ -17,10 +17,54 @@ namespace LogeHub.Api.Shared.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.16")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("LogeHub.Api.Shared.Evenings.Evening", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid>("CreatedByMemberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by_member_id");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date")
+                        .HasColumnName("date");
+
+                    b.Property<Guid>("HostMemberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("host_member_id");
+
+                    b.Property<string>("Theme")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("theme");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByMemberId");
+
+                    b.HasIndex("Date")
+                        .IsUnique();
+
+                    b.HasIndex("HostMemberId");
+
+                    b.ToTable("evenings", (string)null);
+                });
 
             modelBuilder.Entity("LogeHub.Api.Shared.Members.Member", b =>
                 {
@@ -45,6 +89,23 @@ namespace LogeHub.Api.Shared.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("members", (string)null);
+                });
+
+            modelBuilder.Entity("LogeHub.Api.Shared.Evenings.Evening", b =>
+                {
+                    b.HasOne("LogeHub.Api.Shared.Members.Member", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByMemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LogeHub.Api.Shared.Members.Member", "Host")
+                        .WithMany()
+                        .HasForeignKey("HostMemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Host");
                 });
 #pragma warning restore 612, 618
         }

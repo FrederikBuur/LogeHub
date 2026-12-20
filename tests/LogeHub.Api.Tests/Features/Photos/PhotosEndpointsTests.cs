@@ -60,19 +60,7 @@ public sealed class PhotosEndpointsTests(ApiFactory api)
         Assert.Equal("name_required", await ProblemCodeAsync(response));
     }
 
-    private async Task<HttpClient> MemberAsync(string? name)
-    {
-        var id = Guid.NewGuid();
-        await api.AddSupabaseUserAsync(id, invited: true);
-        var client = api.CreateClient().WithToken(TestTokens.For(id));
-        if (name is not null)
-        {
-            var response = await client.PutAsJsonAsync("/api/me", new { name }, _ct);
-            response.EnsureSuccessStatusCode();
-        }
-
-        return client;
-    }
+    private async Task<HttpClient> MemberAsync(string? name) => (await api.CreateMemberAsync(name, _ct)).Client;
 
     private async Task<string?> ProblemCodeAsync(HttpResponseMessage response)
     {
