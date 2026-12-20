@@ -6,7 +6,6 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 ## 🔨 In progress
 - **Foundation:** project skeleton (API, web, tests), Supabase magic link sign-in, member check and deployment to Azure.
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
-- **Landing page:** temporary "under construction" home page with a shifting mosaic of the lodge's photos from a private Supabase Storage bucket. Spec: [docs/features/landing-page.md](docs/features/landing-page.md)
 
 ## 📋 Next
 1. **Evenings:** list, detail page, create and edit evenings (date, host, theme). Spec: [docs/features/evenings.md](docs/features/evenings.md)
@@ -24,4 +23,4 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
-_Nothing yet._
+- **Landing page:** temporary "under construction" home page styled as the lodge's own beer pong table, with photos from a private Supabase Storage bucket in the cups. Spec: [docs/features/landing-page.md](docs/features/landing-page.md)
