@@ -1,6 +1,6 @@
 # Feature: Evenings
 
-**Status:** 🔨 In progress
+**Status:** ✅ Done
 
 ## Purpose
 The core of LogeHub: a shared overview of the lodge's evenings with when they are, who is hosting and the theme.
@@ -72,15 +72,15 @@ Routing is a small hand-rolled router on the History API (no new package). `stat
 Dates are displayed in Danish, e.g. "lørdag 14. marts 2026". Mobile-friendly, since the site is mostly used on phones.
 
 ## Acceptance criteria
-- [ ] A member can sign in with a magic link and land on the evenings overview.
-- [ ] A user who is not a member cannot see or change evenings (403 from the API and a message in the UI).
-- [ ] The overview shows the next evening highlighted, plus upcoming and past evenings in the correct order.
-- [ ] Every member can create, edit and delete an evening.
-- [ ] Two evenings cannot fall on the same date.
-- [ ] An evening cannot be deleted after its date has passed.
-- [ ] A missing date, host or theme is rejected with a clear error message in Danish.
-- [ ] Integration tests (Testcontainers) cover CRUD, validation, the two rules, 401, 403 and 404.
-- [ ] The site works on mobile.
+- [x] A member can sign in with a magic link and land on the evenings overview.
+- [x] A user who is not a member cannot see or change evenings (403 from the API and a message in the UI).
+- [x] The overview shows the next evening highlighted, plus upcoming and past evenings in the correct order.
+- [x] Every member can create, edit and delete an evening.
+- [x] Two evenings cannot fall on the same date.
+- [x] An evening cannot be deleted after its date has passed.
+- [x] A missing date, host or theme is rejected with a clear error message in Danish.
+- [x] Integration tests (Testcontainers) cover CRUD, validation, the two rules, 401, 403 and 404.
+- [x] The site works on mobile.
 
 ## Out of scope (later, see backlog)
 Description and invitation, RSVP, food and drinks, games, photos, notifications, host rotation, multiple hosts per evening.
