@@ -1,5 +1,6 @@
 using LogeHub.Api.Features.Health;
 using LogeHub.Api.Features.Me;
+using LogeHub.Api.Features.Photos;
 using LogeHub.Api.Shared.Http;
 using LogeHub.Api.Shared.Auth;
 using LogeHub.Api.Shared.Data;
@@ -18,10 +19,10 @@ builder.Services.AddLogeHubCors(builder.Configuration);
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<CurrentMember>();
 builder.Services.AddScoped<MemberRepository>();
+builder.Services.AddHttpClient<IPhotoStorage, SupabasePhotoStorage>();
 
 if (builder.Environment.IsDevelopment())
 {
-    builder.Services.AddHttpClient();
     builder.Services.AddHostedService<DevInviter>();
 }
 
@@ -37,5 +38,6 @@ await app.MigrateDatabaseAsync();
 
 app.MapHealthEndpoints();
 app.MapMeEndpoints();
+app.MapPhotosEndpoints();
 
 app.Run();
