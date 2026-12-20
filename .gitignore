@@ -26,6 +26,5 @@ dist/
 Thumbs.db
 
 # Local config
-supabase/photos/
 appsettings.Local.json
 .claude/settings.local.json

@@ -23,13 +23,11 @@ LogeHub keeps track of the evenings in one place: who is hosting, when, and the 
 Requirements: .NET 10 SDK, Node.js (LTS) and Docker (running). The Supabase CLI is installed with `npm install` in the repository root.
 
 ### 1. Start local Supabase
-Put some photos for the landing page in `supabase/photos/` first (JPEG or PNG). The folder is git-ignored: the repository is public, so photos are never committed. Without photos, the landing page says "Ingen billeder endnu."
-
 ```bash
 npm install
 npm run supabase:start
 ```
-This runs Postgres, Auth and Storage in Docker, and uploads `supabase/photos/` to the private `photos` bucket. It prints the local keys; show them again with `npm run supabase:status`.
+This runs Postgres, Auth and Storage in Docker, and creates the private `photos` bucket. It prints the local keys; show them again with `npm run supabase:status`.
 
 | URL | What |
 |---|---|
@@ -37,6 +35,8 @@ This runs Postgres, Auth and Storage in Docker, and uploads `supabase/photos/` t
 | http://127.0.0.1:54324 | Mailpit: all invite and login emails end up here |
 
 Sign-up is disabled: only invited users can sign in, locally as in production.
+
+Landing page photos are uploaded by hand: Studio → Storage → `photos`, and drop the photos into the root of the bucket (no subfolders). Photos are never committed, because the repository is public. Without photos, the landing page says "Ingen billeder endnu."
 
 ### 2. Configure and start the API
 ```bash

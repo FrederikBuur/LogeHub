@@ -15,7 +15,7 @@ Sign-in, the member check and the name requirement from [foundation.md](foundati
 ## Photos
 - Stored in a **private** Supabase Storage bucket named `photos`. The repository is public, so the photos are never committed.
 - Production: the bucket is created and the photos are uploaded once, by hand, in the Supabase dashboard (Storage). This is content, not schema, so it does not conflict with "EF Core migrations own the schema".
-- Local: the bucket is declared in `supabase/config.jsonc` and filled from `supabase/photos/`, which is git-ignored. See `README.md`.
+- Local: the bucket is declared in `supabase/config.jsonc`, so `supabase start` creates it empty. Photos are uploaded by hand in Studio, the same way as in production. See `README.md`.
 - Only files at the root of the bucket are shown. Supabase's `.emptyFolderPlaceholder` files and folders are skipped.
 
 ## API
