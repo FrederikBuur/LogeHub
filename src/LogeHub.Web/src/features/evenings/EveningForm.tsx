@@ -12,6 +12,8 @@ const fieldErrors: Record<Field, Record<string, string>> = {
   theme: { required: 'Skriv et tema.', max_length: 'Temaet må højst være 100 tegn.' },
 }
 
+const EVENING_NOT_FOUND = Symbol('evening not found')
+
 type Load = { status: 'loading' } | { status: 'not-found' } | { status: 'error' } | { status: 'ready' }
 
 /** Create an evening, or edit one when `id` is given. */
@@ -27,7 +29,13 @@ export function EveningForm({ id }: { id?: string }) {
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([getMembers(), id ? getEvening(id) : Promise.resolve(null)])
+    // Only the evening itself can be "not found"; a 404 from the members list is an error.
+    const evening = id
+      ? getEvening(id).catch((e) => {
+          throw e instanceof ApiError && e.status === 404 ? EVENING_NOT_FOUND : e
+        })
+      : Promise.resolve(null)
+    Promise.all([getMembers(), evening])
       .then(([members, evening]) => {
         if (cancelled) return
         setMembers(members)
@@ -40,7 +48,7 @@ export function EveningForm({ id }: { id?: string }) {
       })
       .catch((e) => {
         if (cancelled) return
-        setLoad({ status: e instanceof ApiError && e.status === 404 ? 'not-found' : 'error' })
+        setLoad({ status: e === EVENING_NOT_FOUND ? 'not-found' : 'error' })
       })
     return () => {
       cancelled = true
