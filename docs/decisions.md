@@ -25,11 +25,11 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 ## Photos
 
-- **Photos live in a private Supabase Storage bucket, never in the repository** (2026-12-20). The repository is public, and the photos are only for members. See [landing-page.md](features/landing-page.md).
+- **Photos live in a private Supabase Storage bucket, never in the repository** (2026-12-20). The repository is public, and the photos are only for members. See [home-page.md](features/home-page.md).
 - **The browser loads photos straight from Supabase through signed URLs** (2026-12-20). The API decides who gets a URL (members only) and signs it for 1 hour with the secret key, which stays in the backend. This is an exception to "the frontend talks to Supabase only for sign-in": sending every image through the API would be slower, hit the API's cold start and add code, for no gain in access control.
 - **Supabase Storage is called through its REST API with `HttpClient`, not a Supabase SDK** (2026-12-20). Two calls (list and sign) do not justify a new package. Storage sits behind `IPhotoStorage` so integration tests can replace it, since Testcontainers only runs plain PostgreSQL.
 
-- **The landing page is the lodge's beer pong table** (2026-12-20). Picked from directions the Impeccable skill rolled (`PRODUCT.md`, `.impeccable/surfaces/`). It copies the lodge's own table (wood, green edge, black band and triangle, a curved green banner) with "LOGEN" instead of "CAMP PONG". Cups crop photos to circles; the popup shows the whole photo. The geometric font Jost (SIL Open Font License), close to the table's lettering, is self-hosted as font files in `src/LogeHub.Web/src/assets/fonts/`, not installed as a package. The wood grain is an SVG noise filter in CSS, not an image.
+- **The home page is the lodge's beer pong table** (2026-12-20). Picked from directions the Impeccable skill rolled (`PRODUCT.md`, `.impeccable/surfaces/`). It copies the lodge's own table (wood, green edge, black band and triangle, a curved green banner) with "LOGEN" instead of "CAMP PONG". Cups crop photos to circles; the popup shows the whole photo. The geometric font Jost (SIL Open Font License), close to the table's lettering, is self-hosted as font files in `src/LogeHub.Web/src/assets/fonts/`, not installed as a package. The wood grain is an SVG noise filter in CSS, not an image.
 
 ## Hosting and cost
 

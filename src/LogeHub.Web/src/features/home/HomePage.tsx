@@ -1,8 +1,8 @@
 import type { Me } from '../../api/me'
-import './landing.css'
+import './home.css'
 import { PongTable } from './PongTable'
 
-/** Temporary landing page until Evenings takes over the home page. See docs/features/landing-page.md. */
+/** Temporary home page until Evenings takes it over. See docs/features/home-page.md. */
 export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
   return (
     <main className="pong-floor">

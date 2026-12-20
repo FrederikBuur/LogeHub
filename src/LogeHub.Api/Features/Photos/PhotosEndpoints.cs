@@ -17,7 +17,7 @@ public static class PhotosEndpoints
 
 public sealed record PhotosResponse(IReadOnlyList<Photo> Photos);
 
-/// <summary>The landing page's photos, with signed URLs the browser loads straight from Supabase.</summary>
+/// <summary>The home page's photos, with signed URLs the browser loads straight from Supabase.</summary>
 public static class GetPhotos
 {
     /// <summary>How long a signed URL works. The web app fetches new URLs before they expire.</summary>

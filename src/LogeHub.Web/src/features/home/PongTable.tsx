@@ -29,7 +29,7 @@ function shuffle<T>(items: T[]): T[] {
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * The landing page as the lodge's own beer pong table seen from above. Six cups in the rack each hold a photo.
+ * The home page as the lodge's own beer pong table seen from above. Six cups in the rack each hold a photo.
  * Every few seconds a ball is thrown from the near end into a cup, and that cup gets a photo that
  * is not showing yet. Clicking a cup opens its photo large.
  */

@@ -36,7 +36,7 @@ This runs Postgres, Auth and Storage in Docker, and creates the private `photos`
 
 Sign-up is disabled: only invited users can sign in, locally as in production.
 
-Landing page photos are uploaded by hand: Studio → Storage → `photos`, and drop the photos into the root of the bucket (no subfolders). Photos are never committed, because the repository is public. Without photos, the landing page says "Ingen billeder endnu."
+Home page photos are uploaded by hand: Studio → Storage → `photos`, and drop the photos into the root of the bucket (no subfolders). Photos are never committed, because the repository is public. Without photos, the home page says "Ingen billeder endnu."
 
 ### 2. Configure and start the API
 ```bash
@@ -119,7 +119,7 @@ Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
 - Authentication → URL Configuration: Site URL and redirect URL set to the web URL.
 - Authentication → Emails → SMTP Settings: Gmail SMTP (`smtp.gmail.com`, port 587, the Gmail address as user and sender, a Google app password).
 - Authentication → Users → Invite user: invite the members.
-- Storage → New bucket: `photos`, **not** public. Upload the landing page photos to the root of the bucket.
+- Storage → New bucket: `photos`, **not** public. Upload the home page photos to the root of the bucket.
 
 ### Notes
 - The API scales to zero; the first request after a quiet period takes a few seconds.

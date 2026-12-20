@@ -3,7 +3,7 @@ namespace LogeHub.Api.Features.Photos;
 public sealed record Photo(string Name, string Url);
 
 /// <summary>
-/// The photos for the landing page. An interface because it wraps an external service
+/// The photos for the home page. An interface because it wraps an external service
 /// (Supabase Storage) that integration tests replace with a fake.
 /// </summary>
 public interface IPhotoStorage
