@@ -1,0 +1,66 @@
+import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react'
+
+/**
+ * A small router on the History API: enough for a handful of pages, without a package.
+ * See docs/decisions.md.
+ */
+export type Route =
+  | { page: 'evenings' }
+  | { page: 'new-evening' }
+  | { page: 'evening'; id: string }
+  | { page: 'edit-evening'; id: string }
+  | { page: 'not-found' }
+
+export const paths = {
+  evenings: () => '/',
+  newEvening: () => '/aftener/ny',
+  evening: (id: string) => `/aftener/${id}`,
+  editEvening: (id: string) => `/aftener/${id}/rediger`,
+}
+
+export function parseRoute(pathname: string): Route {
+  const parts = pathname.split('/').filter(Boolean)
+  if (parts.length === 0) return { page: 'evenings' }
+  if (parts[0] !== 'aftener') return { page: 'not-found' }
+  if (parts.length === 2 && parts[1] === 'ny') return { page: 'new-evening' }
+  if (parts.length === 2) return { page: 'evening', id: parts[1] }
+  if (parts.length === 3 && parts[2] === 'rediger') return { page: 'edit-evening', id: parts[1] }
+  return { page: 'not-found' }
+}
+
+const NAVIGATE_EVENT = 'logehub:navigate'
+
+export function navigate(path: string, { replace = false } = {}) {
+  if (replace) window.history.replaceState(null, '', path)
+  else window.history.pushState(null, '', path)
+  window.scrollTo(0, 0)
+  window.dispatchEvent(new Event(NAVIGATE_EVENT))
+}
+
+/** The current route. Updates on links, `navigate` and the browser's back and forward buttons. */
+export function useRoute(): Route {
+  const [pathname, setPathname] = useState(window.location.pathname)
+  useEffect(() => {
+    const update = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', update)
+    window.addEventListener(NAVIGATE_EVENT, update)
+    return () => {
+      window.removeEventListener('popstate', update)
+      window.removeEventListener(NAVIGATE_EVENT, update)
+    }
+  }, [])
+  return parseRoute(pathname)
+}
+
+/** A link that changes page without reloading. Ctrl/Cmd-click still opens a new tab. */
+export function Link({ href, onClick, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    onClick?.(event)
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return
+    }
+    event.preventDefault()
+    navigate(href)
+  }
+  return <a href={href} onClick={handleClick} {...props} />
+}

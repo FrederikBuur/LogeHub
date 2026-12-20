@@ -16,7 +16,7 @@ type MeState =
 
 /**
  * Picks the screen from the sign-in state: sign-in, enter your name, or home.
- * A router comes with Evenings, which needs real URLs.
+ * Home routes between the evening pages itself (see lib/router.tsx).
  */
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
@@ -67,7 +67,7 @@ export default function App() {
       return meState.me.name === null ? (
         <NamePage onSaved={(me) => setMeState({ status: 'loaded', me })} />
       ) : (
-        <HomePage me={meState.me} onSignOut={signOut} />
+        <HomePage onSignOut={signOut} />
       )
   }
 }
