@@ -136,11 +136,24 @@ export function PhotoMosaic() {
         const currentUrl = urls.get(tile.current)
         return (
           <div className="mosaic-tile" key={i}>
-            {previousUrl && <img src={previousUrl} alt="" />}
-            {currentUrl && <img key={tile.current} className="mosaic-fade-in" src={currentUrl} alt="" />}
+            {previousUrl && <TilePhoto url={previousUrl} />}
+            {currentUrl && <TilePhoto key={tile.current} url={currentUrl} fadeIn />}
           </div>
         )
       })}
+    </div>
+  )
+}
+
+/**
+ * The whole photo in its own aspect ratio, centred in the square tile. A blurred, cropped copy of
+ * the same photo fills the space around it.
+ */
+function TilePhoto({ url, fadeIn = false }: { url: string; fadeIn?: boolean }) {
+  return (
+    <div className={fadeIn ? 'mosaic-photo mosaic-fade-in' : 'mosaic-photo'}>
+      <img className="mosaic-backdrop" src={url} alt="" aria-hidden="true" />
+      <img className="mosaic-image" src={url} alt="" />
     </div>
   )
 }
