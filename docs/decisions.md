@@ -31,6 +31,13 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **The home page is the lodge's beer pong table** (2026-12-20). Picked from directions the Impeccable skill rolled (`PRODUCT.md`, `.impeccable/surfaces/`). It copies the lodge's own table (wood, green edge, black band and triangle, a curved green banner) with "LOGEN" instead of "CAMP PONG". Cups crop photos to circles; the popup shows the whole photo. The geometric font Jost (SIL Open Font License), close to the table's lettering, is self-hosted as font files in `src/LogeHub.Web/src/assets/fonts/`, not installed as a package. The wood grain is an SVG noise filter in CSS, not an image.
 
+## Evenings
+
+- **One evening per date** (2026-12-20). The lodge only holds one evening at a time. Enforced by the API (`409 date_taken`) and a unique index. See [evenings.md](features/evenings.md).
+- **Past evenings cannot be deleted** (2026-12-20). They are the lodge's history. "Past" means before today in Danish time, so an evening can still be deleted on its own date. Past evenings can still be edited and created.
+- **A small hand-rolled router instead of a routing package** (2026-12-20). Four routes do not justify a new dependency; a few lines on the History API cover them. Azure Static Web Apps falls back to `index.html` for deep links through `staticwebapp.config.json`.
+- **The evenings live on the beer pong table** (2026-12-20). The home page's table and photos stay, and the near end shows the evening pages. The table stays mounted between pages, so the photos do not reload.
+
 ## Hosting and cost
 
 - **Free tiers only, with a budget alert** (2026-12-18). It is a hobby site for six people. A budget on the resource group sends an email as soon as actual cost exceeds 0. See [foundation.md](features/foundation.md), Part 2.
