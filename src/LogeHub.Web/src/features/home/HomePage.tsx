@@ -9,9 +9,9 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
       <PongTable
         nearEnd={
           <>
-            <h1 className="pong-title">Logen er under opbygning</h1>
+            <h1 className="pong-title">Bordet bliver stillet op</h1>
             <p className="pong-greeting">
-              Hej {me.name}! Her kommer snart aftener, temaer og alt det andet. Indtil da: billeder.
+              Hej {me.name}! Logen er under opbygning. Imens kan du kigge på beviserne fra tidligere aftener.
             </p>
             <button type="button" className="pong-sign-out" onClick={onSignOut}>
               Log ud
