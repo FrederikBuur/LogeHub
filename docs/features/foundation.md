@@ -138,14 +138,14 @@ After that, `infra/main.bicep` (Container Apps environment, Container App, Stati
   - Variables (not secret): Azure subscription id, tenant id and identity client id; Supabase URL and publishable key.
 
 ### Acceptance criteria
-- [ ] The API image is built and pushed to `ghcr.io` on push to `main`.
-- [ ] `infra/main.bicep` deploys the Container App and the Static Web App from GitHub Actions, signed in with OIDC.
-- [ ] A pull request runs the tests and the web build, and does not deploy.
-- [ ] An invited member can sign in on the production URL, enter their name and see "Hej <full name>".
-- [ ] `GET /health` on the production API returns `200`.
-- [ ] The keep-alive workflow runs on schedule and succeeds.
+- [x] The API image is built and pushed to `ghcr.io` on push to `main`.
+- [x] `infra/main.bicep` deploys the Container App and the Static Web App from GitHub Actions, signed in with OIDC.
+- [x] A pull request runs the tests and the web build, and does not deploy.
+- [x] An invited member can sign in on the production URL, enter their name and see "Hej <full name>".
+- [x] `GET /health` on the production API returns `200`.
+- [x] The keep-alive workflow runs on schedule and succeeds.
 - [ ] Azure Cost Management shows 0 cost after a week, and the budget alert is in place.
-- [ ] No secrets in the repository. `README.md` documents the one-time bootstrap and the GitHub secrets and variables.
+- [x] No secrets in the repository. `README.md` documents the one-time bootstrap and the GitHub secrets and variables.
 
 ### Known limitations
 - **Cold start:** when the API has scaled to zero, the first request takes a few seconds.
