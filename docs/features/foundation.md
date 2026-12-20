@@ -59,6 +59,7 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 - **Home (placeholder):** "Hej <full name>" and a sign-out button ("Log ud"). Evenings replaces this page.
 - Pages other than sign-in require sign-in and redirect to sign-in otherwise.
 - Mobile-friendly.
+- The look and the exact copy of these pages are in [sign-in-page.md](sign-in-page.md).
 
 ### Local development
 - The Supabase CLI runs Postgres + Auth in Docker. Magic link and invite emails are caught by its local mail viewer, so no real emails are sent.

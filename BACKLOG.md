@@ -23,4 +23,5 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Sign-in page:** sign-in, "check your mail", name and error pages on the beer pong table, with clearer errors and states. Spec: [docs/features/sign-in-page.md](docs/features/sign-in-page.md)
 - **Home page:** temporary "under construction" home page styled as the lodge's own beer pong table, with photos from a private Supabase Storage bucket in the cups. Spec: [docs/features/home-page.md](docs/features/home-page.md)

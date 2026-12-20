@@ -1,0 +1,33 @@
+# Feature: Sign-in page
+
+**Status:** ✅ Done
+
+## Purpose
+Give the sign-in pages the same look as the home page, and make signing in clear on a phone. Behaviour and the sign-in flow are unchanged from [foundation.md](foundation.md).
+
+## Scope
+The pages a member sees before the home page: sign-in, "check your mail", enter your name (first sign-in), and the signed-in dead ends "not invited" and "something went wrong". UI text is in Danish.
+
+## Look
+The lodge's beer pong table from [home-page.md](home-page.md), before the game: the same floor, table, banner and rack, but the cups are full of beer, because the photos are private and only load after sign-in. The page's text and form sit at the near end. The table is shared code in `src/LogeHub.Web/src/components/pong/`.
+
+## Pages
+- **Sign-in:** heading "Log ind", "Skriv din mail, så sender vi dig et login-link. Ingen adgangskode.", the field "E-mail" (focused on load) and the button "Send login-link", which reads "Sender…" while sending.
+  - Errors are shown under the field and announced to screen readers: empty field "Skriv din mail.", not an email "Det ligner ikke en mailadresse. Tjek den og prøv igen.", not invited "Logen er kun for Logen. Den mail er ikke inviteret.", invite not accepted yet "Du er inviteret, men skal først bruge linket i din invitationsmail.", anything else "Noget gik galt. Prøv igen."
+- **Link sent:** the ball is thrown into the front cup and stays there. Heading "Tjek din mail" (gets focus), "Vi har sendt et login-link til {email}. Åbn mailen og tryk på linket for at komme ind." and "Brug en anden mail", which returns to an empty form. With "reduce motion" there is no throw; the ball just lies in the cup.
+- **Enter your name:** heading "Hvad hedder du?", "Fire af os hedder Frederik, så skriv dit fulde navn.", the field "Fulde navn" and the button "Gem" ("Gemmer…" while saving). Errors as in foundation.md.
+- **Not invited:** heading "Logen er kun for Logen.", "Den mail, du er logget ind med, er ikke inviteret." and "Log ud".
+- **Error:** heading "Noget gik galt", "Prøv igen senere." and "Log ud".
+
+## Out of scope
+- Changes to the sign-in flow, Supabase settings or the API.
+- Resending the link (Supabase rate-limits magic links; "Brug en anden mail" and sending again covers it).
+- A loading screen while the session and member are checked.
+- Frontend tests (see foundation.md).
+
+## Acceptance criteria
+- [x] All pages above use the pong table and work on phone and desktop.
+- [x] Every error is shown next to the field, readable on the wood, and announced to screen readers.
+- [x] Sending shows "Sender…"; a sent link shows the address and a way to use another one.
+- [x] "Reduce motion" turns off the throw and the floating ball.
+- [x] The home page looks and behaves as before.
