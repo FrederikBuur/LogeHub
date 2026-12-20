@@ -30,9 +30,9 @@ Requires a signed-in member who has entered a name (401 / 403 `not_invited` / 40
 The API talks to Supabase Storage's REST API with the Supabase secret key (`Supabase:SecretKey`), which never leaves the backend. The browser loads the images directly from Supabase through the signed URLs; see `docs/decisions.md`.
 
 ## Page
-Replaces the placeholder home page shown after sign-in. UI text is in Danish. The page is the lodge's beer pong table seen from above, on a dark floor (design brief in `.impeccable/surfaces/`, product context in `PRODUCT.md`):
+Replaces the placeholder home page shown after sign-in. UI text is in Danish. The page is the lodge's own beer pong table seen from above, on a dark floor: oak plywood, a green edge, a black band inside it and a black triangle around the cups (design brief in `.impeccable/surfaces/`, product context in `PRODUCT.md`):
 - **Rack:** 6 red cups in the classic 3-2-1 triangle, each showing a round crop of a photo. On phones the table runs down the screen with the rack at the top; on wide screens it lies across the screen with the rack at the far right.
-- **Centre line** with "LOGEN" printed across it (Graduate, a self-hosted font).
+- **Banner:** a curved green banner across the middle of the table with "LOGEN" painted on it, like "CAMP PONG" on the real table (Jost, a self-hosted font).
 - **Near end:** heading "Logen er under opbygning", "Hej {name}! Her kommer snart aftener, temaer og alt det andet. Indtil da: billeder." and the "Log ud" button.
 - Every 4 seconds a ball is thrown from the near end into a random cup, and that cup gets a random photo that is not already showing. The new photo is loaded before the throw. With "reduce motion" turned on there is no ball and the photo changes without animation.
 - Hovering a cup lifts it slightly, to show that it can be clicked. Clicking a cup opens the whole photo, in its original aspect ratio, in a popup (a modal dialog). The popup keeps showing that photo even if its cup gets a new one in the meantime. It closes with "Luk", Escape or a click outside the photo.

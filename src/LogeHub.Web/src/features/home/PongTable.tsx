@@ -29,7 +29,7 @@ function shuffle<T>(items: T[]): T[] {
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * The landing page as a beer pong table seen from above. Six cups in the rack each hold a photo.
+ * The landing page as the lodge's own beer pong table seen from above. Six cups in the rack each hold a photo.
  * Every few seconds a ball is thrown from the near end into a cup, and that cup gets a photo that
  * is not showing yet. Clicking a cup opens its photo large.
  */
@@ -175,6 +175,12 @@ export function PongTable({ nearEnd }: { nearEnd: ReactNode }) {
   return (
     <div className="pong-table" ref={tableRef}>
       <div className="pong-rack" aria-label="Billeder fra tidligere aftener">
+        <svg className="pong-triangle pong-triangle-down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 100,0 50,100" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <svg className="pong-triangle pong-triangle-across" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="100,0 100,100 0,50" vectorEffect="non-scaling-stroke" />
+        </svg>
         {RACK_ROWS.map((size, row) => (
           <div className="pong-rack-row" key={row}>
             {Array.from({ length: size }, () => {
@@ -202,9 +208,17 @@ export function PongTable({ nearEnd }: { nearEnd: ReactNode }) {
         {message && <p className="pong-message">{message}</p>}
       </div>
 
-      <div className="pong-centre" aria-hidden="true">
-        <span className="pong-logo">Logen</span>
-      </div>
+      <svg className="pong-banner" viewBox="0 0 400 150" aria-hidden="true">
+        <path id="pong-banner-arc" d="M 25 125 Q 200 5 375 125" fill="none" />
+        <use href="#pong-banner-arc" className="pong-banner-shadow" />
+        <use href="#pong-banner-arc" className="pong-banner-rim" />
+        <use href="#pong-banner-arc" className="pong-banner-band" />
+        <text className="pong-banner-text" dominantBaseline="central">
+          <textPath href="#pong-banner-arc" startOffset="50%" textAnchor="middle">
+            Logen
+          </textPath>
+        </text>
+      </svg>
 
       <div className="pong-near-end">
         {nearEnd}
