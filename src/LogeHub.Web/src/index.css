@@ -109,10 +109,24 @@ button:disabled {
 
 .mosaic-tile {
   position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
+  margin: 0;
+  padding: 0;
   border-radius: 0.75rem;
   background: #e8eaed;
+  cursor: zoom-in;
+}
+
+.mosaic-tile:disabled {
+  opacity: 1;
+}
+
+.mosaic-tile:focus-visible {
+  outline: 3px solid #1f2328;
+  outline-offset: 2px;
 }
 
 .mosaic-photo,
@@ -151,4 +165,34 @@ button:disabled {
   .mosaic-fade-in {
     animation: none;
   }
+}
+
+.photo-dialog {
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 0;
+  border: none;
+  border-radius: 0.75rem;
+  background: #000;
+  overflow: hidden;
+}
+
+.photo-dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+
+.photo-dialog img {
+  display: block;
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+}
+
+.photo-dialog-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: rgb(0 0 0 / 0.6);
 }

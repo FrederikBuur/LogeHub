@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getPhotos, type Photo } from '../../api/photos'
+import { PhotoDialog } from './PhotoDialog'
 
 const TILE_COUNT = 6
 const SWAP_INTERVAL_MS = 4_000
@@ -31,6 +32,8 @@ function shuffle<T>(items: T[]): T[] {
  */
 export function PhotoMosaic() {
   const [state, setState] = useState<State>({ status: 'loading' })
+  /** The photo shown large. A copy, so it stays put when its tile swaps. */
+  const [openPhoto, setOpenPhoto] = useState<Photo | null>(null)
   const lastSwappedTile = useRef<number | null>(null)
   const swapping = useRef(false)
   const stateRef = useRef(state)
@@ -130,18 +133,28 @@ export function PhotoMosaic() {
   const urls = new Map(state.photos.map((p) => [p.name, p.url]))
 
   return (
-    <div className="mosaic">
-      {state.tiles.map((tile, i) => {
-        const previousUrl = tile.previous && urls.get(tile.previous)
-        const currentUrl = urls.get(tile.current)
-        return (
-          <div className="mosaic-tile" key={i}>
-            {previousUrl && <TilePhoto url={previousUrl} />}
-            {currentUrl && <TilePhoto key={tile.current} url={currentUrl} fadeIn />}
-          </div>
-        )
-      })}
-    </div>
+    <>
+      <div className="mosaic">
+        {state.tiles.map((tile, i) => {
+          const previousUrl = tile.previous && urls.get(tile.previous)
+          const currentUrl = urls.get(tile.current)
+          return (
+            <button
+              type="button"
+              className="mosaic-tile"
+              key={i}
+              aria-label="Vis billedet stort"
+              disabled={!currentUrl}
+              onClick={() => currentUrl && setOpenPhoto({ name: tile.current, url: currentUrl })}
+            >
+              {previousUrl && <TilePhoto url={previousUrl} />}
+              {currentUrl && <TilePhoto key={tile.current} url={currentUrl} fadeIn />}
+            </button>
+          )
+        })}
+      </div>
+      {openPhoto && <PhotoDialog photo={openPhoto} onClose={() => setOpenPhoto(null)} />}
+    </>
   )
 }
 
