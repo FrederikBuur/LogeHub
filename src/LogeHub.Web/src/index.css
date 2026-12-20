@@ -124,6 +124,25 @@ button:disabled {
   opacity: 1;
 }
 
+/* Hover: the tile lifts and the photo zooms in slightly, to show that it can be clicked. */
+.mosaic-tile,
+.mosaic-image {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .mosaic-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.25);
+  }
+
+  .mosaic-tile:hover .mosaic-image {
+    transform: scale(1.05);
+  }
+}
+
 .mosaic-tile:focus-visible {
   outline: 3px solid #1f2328;
   outline-offset: 2px;
@@ -164,6 +183,12 @@ button:disabled {
 @media (prefers-reduced-motion: reduce) {
   .mosaic-fade-in {
     animation: none;
+  }
+
+  /* Keep the shadow as the hover cue, without movement. */
+  .mosaic-tile:hover,
+  .mosaic-tile:hover .mosaic-image {
+    transform: none;
   }
 }
 

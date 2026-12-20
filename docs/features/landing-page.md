@@ -34,6 +34,7 @@ Replaces the placeholder home page shown after sign-in. UI text is in Danish:
 - Heading "Logen er under opbygning 🚧", followed by "Hej {name}! Her kommer snart aftener, temaer og alt det andet. Indtil da: billeder." and the "Log ud" button.
 - A mosaic of 6 photos: 3 × 2 on wide screens, 2 × 3 on phones. Square tiles. Each photo is shown whole, in its own aspect ratio, centred in its tile, with a blurred copy of the same photo filling the space around it.
 - Every 4 seconds one random tile fades to a random photo that is not already showing. The new photo is loaded before the fade starts.
+- Hovering a photo lifts its tile and zooms the photo in slightly (only the shadow with "reduce motion"), to show that it can be clicked.
 - Clicking a photo opens it large in a popup (a modal dialog) over a dark backdrop. The popup keeps showing that photo even if its tile swaps in the meantime. It closes with "Luk", Escape or a click outside the photo.
 - With "reduce motion" turned on in the operating system, photos change without the fade.
 - Fewer photos than tiles: show the photos there are, with no swapping. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
