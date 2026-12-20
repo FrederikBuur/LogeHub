@@ -18,6 +18,10 @@ param supabaseUrl string
 @description('Npgsql connection string for the Supabase connection pooler (Supavisor, session mode).')
 param dbConnectionString string
 
+@secure()
+@description('Supabase secret key (sb_secret_...). The API uses it to sign photo URLs in Supabase Storage.')
+param supabaseSecretKey string
+
 var names = {
   containerAppsEnvironment: 'cae-logehub'
   containerApp: 'ca-logehub-api'
@@ -68,6 +72,10 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           name: 'db-connection-string'
           value: dbConnectionString
         }
+        {
+          name: 'supabase-secret-key'
+          value: supabaseSecretKey
+        }
       ]
     }
     template: {
@@ -91,6 +99,10 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             {
               name: 'Supabase__Url'
               value: supabaseUrl
+            }
+            {
+              name: 'Supabase__SecretKey'
+              secretRef: 'supabase-secret-key'
             }
             {
               name: 'Cors__AllowedOrigins__0'

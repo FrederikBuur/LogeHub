@@ -27,7 +27,7 @@ Requirements: .NET 10 SDK, Node.js (LTS) and Docker (running). The Supabase CLI 
 npm install
 npm run supabase:start
 ```
-This runs Postgres and Auth in Docker. It prints the local keys; show them again with `npm run supabase:status`.
+This runs Postgres, Auth and Storage in Docker, and creates the private `photos` bucket. It prints the local keys; show them again with `npm run supabase:status`.
 
 | URL | What |
 |---|---|
@@ -35,6 +35,8 @@ This runs Postgres and Auth in Docker. It prints the local keys; show them again
 | http://127.0.0.1:54324 | Mailpit: all invite and login emails end up here |
 
 Sign-up is disabled: only invited users can sign in, locally as in production.
+
+Landing page photos are uploaded by hand: Studio → Storage → `photos`, and drop the photos into the root of the bucket (no subfolders). Photos are never committed, because the repository is public. Without photos, the landing page says "Ingen billeder endnu."
 
 ### 2. Configure and start the API
 ```bash
@@ -103,6 +105,7 @@ Note the `azureClientId` output. `az account show` gives the subscription and te
 | Variable | `AZURE_SUBSCRIPTION_ID` | `id` from `az account show` |
 | Variable | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
 | Variable | `SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys |
+| Secret | `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys → Secret keys (`sb_secret_...`). The API uses it to sign photo URLs. |
 | Secret | `DB_CONNECTION_STRING` | The **session pooler** connection (Supabase → Connect), in Npgsql format: `Host=<pooler host>;Port=5432;Database=postgres;Username=postgres.<project-ref>;Password=<db password>;SSL Mode=Require` |
 
 Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
@@ -116,6 +119,7 @@ Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
 - Authentication → URL Configuration: Site URL and redirect URL set to the web URL.
 - Authentication → Emails → SMTP Settings: Gmail SMTP (`smtp.gmail.com`, port 587, the Gmail address as user and sender, a Google app password).
 - Authentication → Users → Invite user: invite the members.
+- Storage → New bucket: `photos`, **not** public. Upload the landing page photos to the root of the bucket.
 
 ### Notes
 - The API scales to zero; the first request after a quiet period takes a few seconds.

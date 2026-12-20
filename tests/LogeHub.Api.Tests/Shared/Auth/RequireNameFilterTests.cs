@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 namespace LogeHub.Api.Tests.Shared.Auth;
 
 /// <summary>
-/// No endpoint uses RequireName() yet (Evenings will), so the filter is tested directly.
+/// The filter is tested directly here; PhotosEndpointsTests covers it through an endpoint.
 /// </summary>
 public sealed class RequireNameFilterTests
 {

@@ -1,0 +1,31 @@
+import { useEffect, useRef } from 'react'
+import type { Photo } from '../../api/photos'
+
+/**
+ * Shows one photo large in a modal dialog. It gets a copy of the photo when opened, so it keeps
+ * showing that photo while the mosaic behind it changes. Closes with "Luk", Escape or a click outside the photo.
+ */
+export function PhotoDialog({ photo, onClose }: { photo: Photo; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+
+  // No close() on unmount: removing the element is enough. In StrictMode's double-run, close() would
+  // fire a close event that shuts the popup right after it opens.
+  useEffect(() => {
+    if (dialog.current && !dialog.current.open) dialog.current.showModal()
+  }, [])
+
+  return (
+    <dialog
+      ref={dialog}
+      className="photo-dialog"
+      onClose={onClose}
+      // A click on the backdrop lands on the dialog element itself.
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <img src={photo.url} alt="" />
+      <button type="button" className="photo-dialog-close" onClick={onClose}>
+        Luk
+      </button>
+    </dialog>
+  )
+}

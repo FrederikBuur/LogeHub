@@ -1,8 +1,10 @@
+using LogeHub.Api.Features.Photos;
 using LogeHub.Api.Tests;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.IdentityModel.Protocols;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Npgsql;
@@ -16,12 +18,16 @@ namespace LogeHub.Api.Tests;
 /// Runs the API in memory against a real PostgreSQL in a container.
 /// Supabase's <c>auth.users</c> table is stubbed with the columns the API reads,
 /// and tokens are signed with a test key instead of Supabase's keys.
+/// Supabase Storage is replaced by <see cref="Photos"/>.
 /// </summary>
 public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public const string AllowedOrigin = "https://web.example.test";
 
     private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:17-alpine").Build();
+
+    /// <summary>The photos <c>IPhotoStorage</c> returns.</summary>
+    public FakePhotoStorage Photos { get; } = new();
 
     public async ValueTask InitializeAsync()
     {
@@ -62,11 +68,29 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Cors:AllowedOrigins:0", AllowedOrigin);
 
         builder.ConfigureServices(services =>
+        {
             services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
             {
                 var configuration = new OpenIdConnectConfiguration { Issuer = TestTokens.Issuer };
                 configuration.SigningKeys.Add(TestTokens.SigningKey);
                 options.ConfigurationManager = new StaticConfigurationManager<OpenIdConnectConfiguration>(configuration);
-            }));
+            });
+            services.RemoveAll<IPhotoStorage>();
+            services.AddSingleton<IPhotoStorage>(Photos);
+        });
+    }
+}
+
+/// <summary>Stands in for Supabase Storage in integration tests.</summary>
+public sealed class FakePhotoStorage : IPhotoStorage
+{
+    public IReadOnlyList<Photo> Photos { get; set; } = [];
+
+    public TimeSpan? LastUrlLifetime { get; private set; }
+
+    public Task<IReadOnlyList<Photo>> GetPhotosAsync(TimeSpan urlLifetime, CancellationToken cancellationToken)
+    {
+        LastUrlLifetime = urlLifetime;
+        return Task.FromResult(Photos);
     }
 }

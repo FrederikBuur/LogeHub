@@ -137,15 +137,15 @@
     // The maximum file size allowed (e.g. "5MB", "500KB").
     "file_size_limit": "50MiB",
 
-    // Uncomment to configure local storage buckets
-    // "buckets": {
-    //   "images": {
-    //     "public": false,
-    //     "file_size_limit": "50MiB",
-    //     "allowed_mime_types": ["image/png", "image/jpeg"],
-    //     "objects_path": "./images"
-    //   }
-    // },
+    // The landing page's photos (docs/features/landing-page.md). Private: the API hands out signed URLs.
+    // Created empty; photos are uploaded by hand in Studio, as in production.
+    "buckets": {
+      "photos": {
+        "public": false,
+        "file_size_limit": "50MiB",
+        "allowed_mime_types": ["image/png", "image/jpeg"]
+      }
+    },
 
     // Allow connections via S3 compatible clients
     "s3_protocol": {
