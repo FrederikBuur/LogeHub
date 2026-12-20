@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ApiError } from './api/client'
 import { getMe, type Me } from './api/me'
+import { MessagePage } from './features/auth/MessagePage'
 import { NamePage } from './features/auth/NamePage'
 import { SignInPage } from './features/auth/SignInPage'
 import { HomePage } from './features/home/HomePage'
@@ -54,22 +55,14 @@ export default function App() {
       return null
     case 'not-invited':
       return (
-        <main className="page">
-          <p>Logen er kun for Logen.</p>
-          <button type="button" onClick={signOut}>
-            Log ud
-          </button>
-        </main>
+        <MessagePage
+          title="Logen er kun for Logen."
+          text="Den mail, du er logget ind med, er ikke inviteret."
+          onSignOut={signOut}
+        />
       )
     case 'error':
-      return (
-        <main className="page">
-          <p className="error">Noget gik galt. Prøv igen senere.</p>
-          <button type="button" onClick={signOut}>
-            Log ud
-          </button>
-        </main>
-      )
+      return <MessagePage title="Noget gik galt" text="Prøv igen senere." onSignOut={signOut} />
     case 'loaded':
       return meState.me.name === null ? (
         <NamePage onSaved={(me) => setMeState({ status: 'loaded', me })} />
