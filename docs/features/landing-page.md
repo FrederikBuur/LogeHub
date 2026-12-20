@@ -3,7 +3,7 @@
 **Status:** 🔨 In progress
 
 ## Purpose
-A temporary, signed-in home page while the real features are being built. It says the site is under construction and shows a shifting mosaic of the lodge's photos, so there is something fun to look at from day one. Evenings will later take over the home page.
+A temporary, signed-in home page while the real features are being built. It says the site is under construction and shows the lodge's photos on a beer pong table, so there is something fun to look at from day one. Evenings will later take over the home page.
 
 ## User stories
 - As a member, I want to see that LogeHub is under construction when I sign in.
@@ -30,14 +30,13 @@ Requires a signed-in member who has entered a name (401 / 403 `not_invited` / 40
 The API talks to Supabase Storage's REST API with the Supabase secret key (`Supabase:SecretKey`), which never leaves the backend. The browser loads the images directly from Supabase through the signed URLs; see `docs/decisions.md`.
 
 ## Page
-Replaces the placeholder home page shown after sign-in. UI text is in Danish:
-- Heading "Logen er under opbygning 🚧", followed by "Hej {name}! Her kommer snart aftener, temaer og alt det andet. Indtil da: billeder." and the "Log ud" button.
-- A mosaic of 6 photos: 3 × 2 on wide screens, 2 × 3 on phones. Square tiles. Each photo is shown whole, in its own aspect ratio, centred in its tile, with a blurred copy of the same photo filling the space around it.
-- Every 4 seconds one random tile fades to a random photo that is not already showing. The new photo is loaded before the fade starts.
-- Hovering a photo lifts its tile and zooms the photo in slightly (only the shadow with "reduce motion"), to show that it can be clicked.
-- Clicking a photo opens it large in a popup (a modal dialog) over a dark backdrop. The popup keeps showing that photo even if its tile swaps in the meantime. It closes with "Luk", Escape or a click outside the photo.
-- With "reduce motion" turned on in the operating system, photos change without the fade.
-- Fewer photos than tiles: show the photos there are, with no swapping. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
+Replaces the placeholder home page shown after sign-in. UI text is in Danish. The page is the lodge's beer pong table seen from above, on a dark floor (design brief in `.impeccable/surfaces/`, product context in `PRODUCT.md`):
+- **Rack:** 6 red cups in the classic 3-2-1 triangle, each showing a round crop of a photo. On phones the table runs down the screen with the rack at the top; on wide screens it lies across the screen with the rack at the far right.
+- **Centre line** with "LOGEN" printed across it (Graduate, a self-hosted font).
+- **Near end:** heading "Logen er under opbygning", "Hej {name}! Her kommer snart aftener, temaer og alt det andet. Indtil da: billeder." and the "Log ud" button.
+- Every 4 seconds a ball is thrown from the near end into a random cup, and that cup gets a random photo that is not already showing. The new photo is loaded before the throw. With "reduce motion" turned on there is no ball and the photo changes without animation.
+- Hovering a cup lifts it slightly, to show that it can be clicked. Clicking a cup opens the whole photo, in its original aspect ratio, in a popup (a modal dialog). The popup keeps showing that photo even if its cup gets a new one in the meantime. It closes with "Luk", Escape or a click outside the photo.
+- Fewer photos than cups: the remaining cups stay empty, with no swapping. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
 - The signed URLs are fetched again every 45 minutes, before they expire.
 
 ## Out of scope
@@ -47,8 +46,8 @@ Replaces the placeholder home page shown after sign-in. UI text is in Danish:
 - Browsing between photos in the popup.
 
 ## Acceptance criteria
-- [x] A signed-in member with a name sees the landing page with heading, greeting, "Log ud" and the photo mosaic.
-- [x] One tile changes every 4 seconds, and the same photo is never shown in two tiles at once.
+- [x] A signed-in member with a name sees the landing page with heading, greeting, "Log ud" and the cups with photos.
+- [x] One cup changes every 4 seconds, and the same photo is never shown in two cups at once.
 - [x] `GET /api/photos` returns signed URLs for the photos in the private bucket, and 401 / 403 for users who are not signed in, not invited or have no name yet.
 - [x] The photos are not in the repository, and the bucket is private.
 - [x] Integration tests cover the happy path and access; the Supabase Storage client is tested against recorded responses.
