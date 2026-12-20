@@ -208,14 +208,14 @@ export function PongTable({ nearEnd }: { nearEnd: ReactNode }) {
         {message && <p className="pong-message">{message}</p>}
       </div>
 
-      <svg className="pong-banner" viewBox="0 0 400 120" aria-hidden="true">
+      <svg className="pong-banner" viewBox="0 -5 430 130" aria-hidden="true">
         <defs>
-          {/* A long, gently waving ribbon with straight ends. The top and bottom edges are the centre line moved up and down. */}
+          {/* One full wave, dipping on the left and rising on the right, with straight ends. The top and bottom edges are the centre line moved up and down. */}
           <path
             id="pong-banner-shape"
-            d="M 15 33 C 110 58, 200 43, 280 23 C 360 3, 370 11, 385 18 L 385 72 C 370 65, 360 57, 280 77 C 200 97, 110 112, 15 87 Z"
+            d="M 15 28 C 45 35, 75 44, 98 44 C 175 44, 250 7, 327 7 C 365 7, 395 15, 415 26 L 415 96 C 395 85, 365 77, 327 77 C 250 77, 175 114, 98 114 C 75 114, 45 105, 15 98 Z"
           />
-          <path id="pong-banner-centre" d="M 15 60 C 110 85, 200 70, 280 50 C 360 30, 370 38, 385 45" />
+          <path id="pong-banner-centre" d="M 15 63 C 45 70, 75 79, 98 79 C 175 79, 250 42, 327 42 C 365 42, 395 50, 415 61" />
         </defs>
         <use href="#pong-banner-shape" className="pong-banner-shadow" />
         <use href="#pong-banner-shape" className="pong-banner-outline" />
