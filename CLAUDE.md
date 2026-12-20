@@ -74,6 +74,9 @@ docs/
 - Every API feature has integration tests against a real PostgreSQL via Testcontainers. Docker must be running.
 - Cover at least: happy path, validation and access (not signed in → 401, not a member → 403).
 
+## Skills
+Project skills live in `.claude/skills/` and are copied from public repositories (see `.claude/skills/SOURCES.md`). This file wins over any skill: if a skill says otherwise (e.g. on migrations, packages, layers or skipping the plan), follow CLAUDE.md.
+
 ## Commands
 See `README.md` for first-time setup (user-secrets, `.env.local`).
 ```
