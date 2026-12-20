@@ -1,0 +1,480 @@
+/* The lodge's own beer pong table seen from above, shared by the sign-in pages and the home page. */
+
+/* Jost, a geometric sans like the letters painted on the table (SIL Open Font License, variable weight). */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../../assets/fonts/jost-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../../assets/fonts/jost-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+.pong-floor {
+  /* The colours of the lodge's table: oak plywood, a green edge, a black band, a green banner. */
+  --wood: #d29b62;
+  --wood-light: #f1d3a2;
+  --ink: #17110b;
+  --green: #1f8a3b;
+  --green-dark: #17672c;
+  --cup-red: #d3262e;
+  --cup-red-dark: #8c1219;
+  --floor: #120e0b;
+  --cup: min(20.5vw, 6.75rem);
+  /* Wood grain, drawn with SVG noise stretched along the board. Runs down the table on phones. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.07 0.0035' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.22 0 0 0 0 0.07 2.6 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  /* A lamp above the table in an otherwise dark room. */
+  background: radial-gradient(ellipse at 50% 40%, #2b221b 0%, var(--floor) 70%);
+  color: var(--ink);
+  font-family: 'Jost', system-ui, sans-serif;
+}
+
+.pong-floor ::selection {
+  background: var(--green);
+  color: #fff;
+}
+
+/* The table */
+
+.pong-table {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 30rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.25rem 1.25rem 2rem;
+  border: 0.45rem solid var(--green);
+  border-radius: 0.5rem;
+  background: var(--grain), var(--wood);
+  box-shadow:
+    0 2rem 4rem rgb(0 0 0 / 0.6),
+    0 0.5rem 1rem rgb(0 0 0 / 0.4);
+}
+
+/* The black band sprayed just inside the green edge, with soft spray-paint edges. */
+.pong-table::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0.1rem;
+  box-shadow:
+    inset 0 0 0 0.9rem var(--ink),
+    inset 0 0 0.5rem 1.05rem rgb(23 17 11 / 0.55);
+  pointer-events: none;
+}
+
+/* The rack: rows of 3, 2 and 1 cups, packed like real cups */
+
+.pong-rack {
+  position: relative;
+  margin-top: calc(var(--cup) * 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pong-rack-row {
+  display: flex;
+  gap: calc(var(--cup) * 0.06);
+}
+
+.pong-rack-row + .pong-rack-row {
+  margin-top: calc(var(--cup) * -0.1);
+}
+
+.pong-cup {
+  position: relative;
+  width: var(--cup);
+  height: var(--cup);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: calc(var(--cup) * 0.085) solid var(--cup-red);
+  border-radius: 50%;
+  background: var(--cup-red-dark);
+  /* The cup's height, seen from above. */
+  box-shadow: 0 0.35rem 0.6rem rgb(0 0 0 / 0.35);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The rolled white rim and the inside wall of the cup. */
+.pong-cup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.85),
+    inset 0 0.35rem 0.75rem rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+/* The black triangle painted around the cup holes. Points at the middle of the table. */
+.pong-triangle {
+  position: absolute;
+  /* Sized to just hold the cups: an equilateral triangle around the packed 3-2-1 rack. */
+  top: calc(var(--cup) * -0.05);
+  left: calc(var(--cup) * -0.45);
+  width: calc(100% + var(--cup) * 0.905);
+  height: calc(100% + var(--cup) * 0.686);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pong-triangle polygon {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.4rem;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+
+.pong-triangle-across {
+  display: none;
+}
+
+/* The curved green banner across the middle, with "LOGEN" painted on it */
+
+.pong-banner {
+  align-self: stretch;
+  display: block;
+  width: 86%;
+  max-width: 24rem;
+  margin: 0.5rem auto 0;
+  overflow: visible;
+}
+
+.pong-banner use {
+  fill: none;
+  stroke-linejoin: miter;
+}
+
+.pong-banner-shadow {
+  stroke: var(--ink);
+  stroke-width: 20;
+  filter: blur(3px);
+  opacity: 0.85;
+}
+
+/* A black outline around a thin wood-coloured edge, like the paint on the table. */
+.pong-banner-outline {
+  stroke: var(--ink);
+  stroke-width: 14;
+}
+
+.pong-banner-rim {
+  stroke: var(--wood-light);
+  stroke-width: 8;
+}
+
+.pong-banner .pong-banner-band {
+  fill: var(--green);
+  stroke: none;
+}
+
+.pong-banner-text {
+  fill: var(--wood-light);
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+  paint-order: stroke;
+  font-family: 'Jost', system-ui, sans-serif;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The near end: where you stand and throw from */
+
+.pong-near-end {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0 0.25rem 0.5rem;
+}
+
+.pong-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.pong-ball {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.5rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #ededed 55%, #bcbcbc 100%);
+  box-shadow: 0 0.2rem 0.3rem rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+
+/* Wide screens: the table lies across the screen, with the rack at the far right */
+
+@media (min-width: 56rem) {
+  .pong-floor {
+    --cup: min(7vw, 7rem);
+    /* The grain runs along the table, now across the screen. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.07' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.22 0 0 0 0 0.07 2.6 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    padding: 2rem;
+  }
+
+  /* The near end on the left, the banner in the middle, the rack at the far right. */
+  .pong-table {
+    width: min(100%, 80rem);
+    display: grid;
+    grid-template-columns: 1fr minmax(16rem, 22rem) 1fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 4.5rem 3.5rem;
+  }
+
+  .pong-near-end {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding: 0 0 0 1rem;
+  }
+
+  .pong-banner {
+    width: 100%;
+    margin: 0;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .pong-rack {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+    flex-direction: row-reverse;
+  }
+
+  .pong-rack-row {
+    flex-direction: column;
+  }
+
+  .pong-rack-row + .pong-rack-row {
+    margin-top: 0;
+    margin-right: calc(var(--cup) * -0.1);
+  }
+
+  .pong-triangle-down {
+    display: none;
+  }
+
+  .pong-triangle-across {
+    display: block;
+    top: calc(var(--cup) * -0.45);
+    left: calc(var(--cup) * -0.636);
+    width: calc(100% + var(--cup) * 0.686);
+    height: calc(100% + var(--cup) * 0.905);
+  }
+
+  .pong-ball {
+    right: -0.5rem;
+    bottom: -1rem;
+  }
+}
+
+/* Text and controls at the near end */
+
+.pong-lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.pong-lead strong {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pong-button {
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 1.6rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--green-dark);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.3);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease-out,
+    transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pong-button:hover:not(:disabled) {
+  background: var(--green);
+}
+
+.pong-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Busy, e.g. "Sender…": still readable, just not clickable. */
+.pong-button:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+/* A quiet second choice, painted straight on the wood. */
+.pong-link {
+  margin: 0;
+  padding: 0.25rem 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.pong-link:hover {
+  text-decoration-color: var(--green-dark);
+}
+
+.pong-button:focus-visible,
+.pong-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.pong-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.pong-form .pong-button {
+  margin-top: 0.5rem;
+}
+
+.pong-label {
+  font-weight: 600;
+}
+
+.pong-input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  background: #fbf3e4;
+  box-shadow: inset 0 2px 3px rgb(23 17 11 / 0.15);
+  color: var(--ink);
+  caret-color: var(--green-dark);
+  font: inherit;
+  /* 16px or more stops iOS from zooming in on focus. */
+  font-size: 1rem;
+}
+
+.pong-input:focus {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 2px;
+}
+
+.pong-input[aria-invalid='true'] {
+  border-color: var(--cup-red-dark);
+}
+
+/* Errors on a red label, so they read on the wood. */
+.pong-error {
+  margin: 0;
+  max-width: 34ch;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--cup-red-dark);
+  color: #fff;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+/* Cups before the game: full of beer, with a ring of foam. */
+.pong-cup-beer::before {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #ffe6a3 0%, #f2b33d 28%, #d98a1c 70%, #b86a10 100%);
+  box-shadow:
+    inset 0 0 0 calc(var(--cup) * 0.04) rgb(255 247 224 / 0.8),
+    inset 0 0.2rem 0.4rem rgb(0 0 0 / 0.25);
+}
+
+/* A ball that landed in a cup, floating in the beer. */
+.pong-cup-ball {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--cup) * 0.28);
+  height: calc(var(--cup) * 0.28);
+  margin: calc(var(--cup) * -0.14) 0 0 calc(var(--cup) * -0.14);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #ededed 55%, #bcbcbc 100%);
+  box-shadow: 0 0.1rem 0.25rem rgb(0 0 0 / 0.4);
+  animation: pong-float 2.8s ease-in-out infinite;
+}
+
+@keyframes pong-float {
+  50% {
+    transform: translate(8%, -6%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pong-cup-ball {
+    animation: none;
+  }
+
+  .pong-button,
+  .pong-button:active:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Headings get focus when the view changes (e.g. "Tjek din mail"); that is for screen readers, not a visible ring. */
+.pong-title:focus {
+  outline: none;
+}

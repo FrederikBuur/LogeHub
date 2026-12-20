@@ -2,12 +2,12 @@
 version: 1
 slug: "src-logehub-web-src-features-home-homepage-tsx"
 primary_target: "src/LogeHub.Web/src/features/home/HomePage.tsx"
-related_targets: ["src/LogeHub.Web/src/features/home/PongTable.tsx"]
+related_targets: ["src/LogeHub.Web/src/features/home/PhotoTable.tsx", "src/LogeHub.Web/src/components/pong/PongTable.tsx"]
 ---
 
 # Home page (signed in)
 
-Scope: `src/LogeHub.Web/src/features/home/` (HomePage, PongTable, PhotoDialog, home.css). Mode: experience. Audience and job: the six members, mostly on phones, enjoying photos from past evenings while the site is being built.
+Scope: `src/LogeHub.Web/src/features/home/` (HomePage, PhotoTable, PhotoDialog, home.css; the table itself is in `src/LogeHub.Web/src/components/pong/`). Mode: experience. Audience and job: the six members, mostly on phones, enjoying photos from past evenings while the site is being built.
 
 ## Direction contract
 
