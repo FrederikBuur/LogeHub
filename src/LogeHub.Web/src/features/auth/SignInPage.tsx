@@ -1,7 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { FRONT_CUP } from '../../components/pong/PongTable'
+import { usePongThrow } from '../../components/pong/usePongThrow'
 import { supabase } from '../../lib/supabase'
+import { BeerTable } from './BeerTable'
 
-type Status = 'idle' | 'sending' | 'sent' | 'not-invited' | 'invite-pending' | 'error'
+type Status = 'idle' | 'sending' | 'sent' | 'missing' | 'invalid' | 'not-invited' | 'invite-pending' | 'error'
 
 /**
  * Supabase error codes when sign-up is disabled (verified against local Supabase):
@@ -14,57 +17,110 @@ const errorStatus: Record<string, Status> = {
   signup_disabled: 'invite-pending',
 }
 
+const errorMessages: Partial<Record<Status, string>> = {
+  missing: 'Skriv din mail.',
+  invalid: 'Det ligner ikke en mailadresse. Tjek den og prøv igen.',
+  'not-invited': 'Logen er kun for Logen. Den mail er ikke inviteret.',
+  'invite-pending': 'Du er inviteret, men skal først bruge linket i din invitationsmail.',
+  error: 'Noget gik galt. Prøv igen.',
+}
+
+/** Sign-in with a magic link. When the link is sent, the ball lands in the front cup. */
 export function SignInPage() {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<Status>('idle')
+  const pong = usePongThrow()
+  const inputRef = useRef<HTMLInputElement>(null)
+  const sentHeadingRef = useRef<HTMLHeadingElement>(null)
+
+  // Move focus with the change of view, so keyboard and screen reader users follow along.
+  useEffect(() => {
+    if (status === 'sent') sentHeadingRef.current?.focus()
+  }, [status])
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    setStatus('sending')
+    const validity = inputRef.current?.validity
+    if (!email.trim()) return fail('missing')
+    if (validity?.typeMismatch) return fail('invalid')
 
+    setStatus('sending')
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
       options: { shouldCreateUser: false, emailRedirectTo: window.location.origin },
     })
 
-    if (!error) {
-      setStatus('sent')
-    } else {
-      setStatus((error.code && errorStatus[error.code]) || 'error')
-    }
+    if (error) return fail((error.code && errorStatus[error.code]) || 'error')
+    await pong.throwBall(FRONT_CUP)
+    setStatus('sent')
   }
 
-  if (status === 'sent') {
-    return (
-      <main className="page">
-        <h1>LogeHub</h1>
-        <p>Tjek din mail for et login-link.</p>
-      </main>
-    )
+  function fail(next: Status) {
+    setStatus(next)
+    inputRef.current?.focus()
   }
+
+  function startOver() {
+    setEmail('')
+    setStatus('idle')
+  }
+
+  const sent = status === 'sent'
+  const error = errorMessages[status]
 
   return (
-    <main className="page">
-      <h1>LogeHub</h1>
-      <form onSubmit={handleSubmit} className="form">
-        <label htmlFor="email">E-mail</label>
-        <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <button type="submit" disabled={status === 'sending'}>
-          Send login-link
-        </button>
-      </form>
-      {status === 'not-invited' && <p className="error">Logen er kun for Logen.</p>}
-      {status === 'invite-pending' && (
-        <p className="error">Du er inviteret, men skal først bruge linket i din invitationsmail.</p>
-      )}
-      {status === 'error' && <p className="error">Noget gik galt. Prøv igen.</p>}
-    </main>
+    <BeerTable
+      pong={pong}
+      hitCup={sent ? FRONT_CUP : null}
+      nearEnd={
+        sent ? (
+          <>
+            <h1 className="pong-title" ref={sentHeadingRef} tabIndex={-1}>
+              Tjek din mail
+            </h1>
+            <p className="pong-lead">
+              Vi har sendt et login-link til <strong>{email.trim()}</strong>. Åbn mailen og tryk på linket for at komme ind.
+            </p>
+            <button type="button" className="pong-link" onClick={startOver}>
+              Brug en anden mail
+            </button>
+          </>
+        ) : (
+          <>
+            <h1 className="pong-title">Log ind</h1>
+            <p className="pong-lead">Skriv din mail, så sender vi dig et login-link. Ingen adgangskode.</p>
+            <form className="pong-form" onSubmit={handleSubmit} noValidate>
+              <label className="pong-label" htmlFor="email">
+                E-mail
+              </label>
+              <input
+                ref={inputRef}
+                id="email"
+                className="pong-input"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="send"
+                autoFocus
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={error !== undefined}
+                aria-describedby={error ? 'email-error' : undefined}
+              />
+              {error && (
+                <p id="email-error" className="pong-error" role="alert">
+                  {error}
+                </p>
+              )}
+              <button type="submit" className="pong-button" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sender…' : 'Send login-link'}
+              </button>
+            </form>
+          </>
+        )
+      }
+    />
   )
 }

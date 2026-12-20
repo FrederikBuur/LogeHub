@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
 import { setName, type Me } from '../../api/me'
+import { BeerTable } from './BeerTable'
 
 const nameErrors: Record<string, string> = {
   required: 'Skriv dit fulde navn.',
@@ -28,28 +29,39 @@ export function NamePage({ onSaved }: { onSaved: (me: Me) => void }) {
   }
 
   return (
-    <main className="page">
-      <h1>Hvad hedder du?</h1>
-      <form onSubmit={handleSubmit} className="form" noValidate>
-        <label htmlFor="name">Fulde navn</label>
-        <input
-          id="name"
-          autoComplete="name"
-          maxLength={100}
-          value={name}
-          onChange={(e) => setNameValue(e.target.value)}
-          aria-invalid={error !== null}
-          aria-describedby={error ? 'name-error' : undefined}
-        />
-        {error && (
-          <p id="name-error" className="error">
-            {error}
-          </p>
-        )}
-        <button type="submit" disabled={saving}>
-          Gem
-        </button>
-      </form>
-    </main>
+    <BeerTable
+      nearEnd={
+        <>
+          <h1 className="pong-title">Hvad hedder du?</h1>
+          <p className="pong-lead">Fire af os hedder Frederik, så skriv dit fulde navn.</p>
+          <form onSubmit={handleSubmit} className="pong-form" noValidate>
+            <label className="pong-label" htmlFor="name">
+              Fulde navn
+            </label>
+            <input
+              id="name"
+              className="pong-input"
+              autoComplete="name"
+              autoCapitalize="words"
+              enterKeyHint="done"
+              autoFocus
+              maxLength={100}
+              value={name}
+              onChange={(e) => setNameValue(e.target.value)}
+              aria-invalid={error !== null}
+              aria-describedby={error ? 'name-error' : undefined}
+            />
+            {error && (
+              <p id="name-error" className="pong-error" role="alert">
+                {error}
+              </p>
+            )}
+            <button type="submit" className="pong-button" disabled={saving}>
+              {saving ? 'Gemmer…' : 'Gem'}
+            </button>
+          </form>
+        </>
+      }
+    />
   )
 }
