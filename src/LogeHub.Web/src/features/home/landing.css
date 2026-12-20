@@ -210,28 +210,36 @@
 .pong-banner {
   align-self: stretch;
   display: block;
-  width: 100%;
+  width: 86%;
   max-width: 24rem;
-  margin: 0 auto;
+  margin: 0.5rem auto 0;
   overflow: visible;
 }
 
-.pong-banner-shadow {
+/* Square ends: each layer reaches a bit past the one on top, so the outline closes the banner's ends. */
+.pong-banner use {
   fill: none;
+  stroke-linecap: square;
+}
+
+.pong-banner-shadow {
   stroke: var(--ink);
-  stroke-width: 70;
+  stroke-width: 76;
   filter: blur(3px);
   opacity: 0.85;
 }
 
+.pong-banner-outline {
+  stroke: var(--ink);
+  stroke-width: 66;
+}
+
 .pong-banner-rim {
-  fill: none;
   stroke: var(--wood-light);
   stroke-width: 60;
 }
 
 .pong-banner-band {
-  fill: none;
   stroke: var(--green);
   stroke-width: 50;
 }
@@ -337,6 +345,8 @@
   }
 
   .pong-banner {
+    width: 100%;
+    margin: 0;
     grid-column: 2;
     grid-row: 1;
     align-self: center;

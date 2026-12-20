@@ -209,8 +209,9 @@ export function PongTable({ nearEnd }: { nearEnd: ReactNode }) {
       </div>
 
       <svg className="pong-banner" viewBox="0 0 400 150" aria-hidden="true">
-        <path id="pong-banner-arc" d="M 25 125 Q 200 5 375 125" fill="none" />
+        <path id="pong-banner-arc" d="M 35 95 C 150 5, 250 145, 365 55" fill="none" />
         <use href="#pong-banner-arc" className="pong-banner-shadow" />
+        <use href="#pong-banner-arc" className="pong-banner-outline" />
         <use href="#pong-banner-arc" className="pong-banner-rim" />
         <use href="#pong-banner-arc" className="pong-banner-band" />
         <text className="pong-banner-text" dominantBaseline="central">
