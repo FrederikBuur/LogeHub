@@ -25,9 +25,28 @@ const errorMessages: Partial<Record<Status, string>> = {
   error: 'Noget gik galt. Prøv igen.',
 }
 
+/** The last email a magic link was sent to, so the field is filled in next time on this device. */
+const LAST_EMAIL_KEY = 'logehub.lastEmail'
+
+function readLastEmail() {
+  try {
+    return localStorage.getItem(LAST_EMAIL_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function saveLastEmail(email: string) {
+  try {
+    localStorage.setItem(LAST_EMAIL_KEY, email)
+  } catch {
+    // Storage can be unavailable (e.g. private mode); prefilling is only a convenience.
+  }
+}
+
 /** Sign-in with a magic link. When the link is sent, the ball lands in the front cup. */
 export function SignInPage() {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(readLastEmail)
   const [status, setStatus] = useState<Status>('idle')
   const pong = usePongThrow()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -51,6 +70,7 @@ export function SignInPage() {
     })
 
     if (error) return fail((error.code && errorStatus[error.code]) || 'error')
+    saveLastEmail(email.trim())
     await pong.throwBall(FRONT_CUP)
     setStatus('sent')
   }
@@ -96,6 +116,7 @@ export function SignInPage() {
               <input
                 ref={inputRef}
                 id="email"
+                name="email"
                 className="pong-input"
                 type="email"
                 inputMode="email"
