@@ -18,6 +18,7 @@ Pick the next feature from the ideas below.
 - **Games and activities:** which games were played, and who won?
 - **Leaderboard:** overall standings from the games across the year
 - **Photo gallery:** photos for each evening
+- **Multiple hosts per evening:** co-hosted evenings, like Bøye and Kahlke's "tour de loge pt3" in season 8
 - **Joke and notes:** the evening's joke ("dagens joke") and funny notes from the evening, like in the old spreadsheet
 - **Calendar:** .ics invitation for the next evening
 - **Notifications:** email when a new evening is created
