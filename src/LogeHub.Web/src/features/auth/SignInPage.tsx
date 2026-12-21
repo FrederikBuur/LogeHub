@@ -35,7 +35,7 @@ const errorMessages: Partial<Record<Status, string>> = {
   'not-invited': 'Logen er kun for Logen. Den mail er ikke inviteret.',
   'invite-pending': 'Du er inviteret, men skal først bruge linket i din invitationsmail.',
   'link-expired':
-    'Linket er udløbet eller allerede brugt. Skriv din mail for at få et nyt, eller bed om en ny invitation.',
+    'Linket er udløbet eller allerede brugt. Har du logget ind før, så skriv din mail for at få et nyt login-link. Ellers skal du bede om en ny invitation.',
   error: 'Noget gik galt. Prøv igen.',
 }
 
