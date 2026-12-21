@@ -42,7 +42,7 @@ All endpoints require a signed-in member with a name. Invalid input returns 400 
 Game response: `{ "id": "…", "name": "Beer pong", "players": "4", "rules": "…", "updatedAt": "…", "updatedBy": { "id": "…", "name": "Frederik Buur" } }`. The list leaves out `rules`.
 
 ## Pages
-UI text is in Danish. The header gets a link "Spilleregler" next to "Logen". The beer pong table stays at the top, as on the other pages, and the games go on the dark board below it.
+UI text is in Danish. The beer pong table stays at the top, as on the other pages. The dark board below it gets two tabs, "Aftener" (the evening lists, selected by default) and "Spilleregler" (the games), so the header keeps only "Logen", the name and "Log ud" (changed 2026-12-21).
 
 | Route | Page |
 |---|---|
@@ -51,7 +51,7 @@ UI text is in Danish. The header gets a link "Spilleregler" next to "Logen". The
 | `/spil/{id}` | Rules popup over the list |
 | `/spil/{id}/rediger` | Edit form in the popup |
 
-- **List:** one plain list of all games, sorted by name, with the number of players if set. No grouping or types: there will only be a handful of games. "Nyt spil" button. No games: "Ingen spil endnu."
+- **List** (the "Spilleregler" tab): one plain list of all games, sorted by name, with the number of players if set. No grouping or types: there will only be a handful of games. "Nyt spil" button. No games: "Ingen spil endnu."
 - **Rules popup:** name, players, the rules with line breaks kept, "Sidst rettet {date} af {full name}", and "Rediger" and "Slet". Deleting asks for confirmation ("Slet spillet?", "Ja, slet" / "Fortryd").
 - **Create / edit:** "Navn", "Antal spillere", "Regler" (large text field), "Gem" and "Fortryd". Errors: "Skriv et navn.", "Navnet må højst være 60 tegn.", "Der findes allerede et spil med det navn.", "Skriv reglerne.", "Reglerne må højst være 10.000 tegn."
 

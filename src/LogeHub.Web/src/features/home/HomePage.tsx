@@ -72,14 +72,9 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
     <PhotoTable
       header={
         <header className="site-header">
-          <nav className="site-nav" aria-label="Sider">
-            <Link className="site-logo" href={paths.evenings()}>
-              Logen
-            </Link>
-            <Link className="site-nav-link" href={paths.games()} aria-current={onGames ? 'page' : undefined}>
-              Spilleregler
-            </Link>
-          </nav>
+          <Link className="site-logo" href={paths.evenings()}>
+            Logen
+          </Link>
           <div className="site-user">
             <span className="site-user-name">{me.name}</span>
             <button type="button" className="site-sign-out" onClick={onSignOut}>
@@ -91,6 +86,16 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
       nearEnd={<TableOverview overview={overview} />}
       below={
         <section className="pong-board" aria-label={onGames ? 'Spilleregler' : 'Aftener'}>
+          {route.page !== 'not-found' && (
+            <nav className="board-tabs" aria-label="Sider">
+              <Link className="board-tab" href={paths.evenings()} aria-current={onGames ? undefined : 'page'}>
+                Aftener
+              </Link>
+              <Link className="board-tab" href={paths.games()} aria-current={onGames ? 'page' : undefined}>
+                Spilleregler
+              </Link>
+            </nav>
+          )}
           {board}
           {dialog && (
             <EveningDialog
