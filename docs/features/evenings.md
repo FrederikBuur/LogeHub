@@ -27,7 +27,7 @@ This feature requires the following to be in place (see [foundation.md](foundati
 | Id | uuid | PK |
 | Date | date | Required. Unique: two evenings cannot fall on the same date |
 | HostMemberId | uuid | FK → Member, required |
-| Theme | text | Required, max 100 characters |
+| Theme | text | Optional, max 100 characters. Secret until the day after the evening, see "Secret themes" |
 | CreatedAt / UpdatedAt | timestamptz | Set by the backend |
 | CreatedByMemberId | uuid | FK → Member |
 
@@ -41,14 +41,19 @@ This feature requires the following to be in place (see [foundation.md](foundati
 | PUT | `/api/evenings/{id}` | Update an evening |
 | DELETE | `/api/evenings/{id}` | Delete an evening |
 
-All endpoints require a signed-in member who has entered a name. Validation: date, host and theme are required. The host must be an existing member with a name. The theme must not be empty and may be at most 100 characters. Invalid input returns 400 with errors per field (validation problem details, e.g. `errors: { "theme": ["required"] }`; codes `required`, `max_length`, `not_found`). An unknown evening returns 404.
+All endpoints require a signed-in member who has entered a name. Validation: date, host and season are required. The host must be an existing member with a name. The theme is optional (empty means none) and may be at most 100 characters. Invalid input returns 400 with errors per field (validation problem details, e.g. `errors: { "theme": ["required"] }`; codes `required`, `max_length`, `not_found`). An unknown evening returns 404.
 
 Rules:
 - **One evening per date.** Creating or moving an evening to a date that already has one returns `409` with `code: date_taken`. Saving an evening without changing its date is fine. A unique index on `date` backs this up.
 - **Past evenings cannot be deleted.** Deleting an evening whose date is before today (in Danish time, Europe/Copenhagen) returns `409` with `code: evening_in_past`. An evening can still be deleted on its own date. Past evenings can still be edited.
 - Evenings can be created with a date in the past, to record earlier evenings.
+- **Secret themes** (added 2026-12-21). The host picks the theme and keeps it secret until the evening. The theme is revealed to everyone the day after the evening (date before today, Danish time), when the evening counts as held. Until then:
+  - The API returns `"theme": null, "themeHidden": true` to everyone but the host. The UI shows "Hemmeligt tema".
+  - Only the host can set or change the theme. Sending a theme for a secret evening you do not host returns 400 with `theme: ["not_allowed"]`. Without a theme, an update keeps the existing one, so others can still change the date, host and season.
+  - Anyone can create an evening for another host, without a theme. The host sees "Intet tema endnu" until they set one.
+  Whether a member may see and set the theme is decided by the evening's stored host and date on update, and by the requested host and date on create.
 
-Evening response: `{ "id": "…", "date": "2026-03-14", "theme": "…", "host": { "id": "…", "name": "Frederik Buur" } }`. Members response: `[{ "id": "…", "name": "…" }]`, sorted by name.
+Evening response: `{ "id": "…", "date": "2026-03-14", "theme": "…", "themeHidden": false, "season": 2, "host": { "id": "…", "name": "Frederik Buur" } }`. Members response: `[{ "id": "…", "name": "…" }]`, sorted by name.
 
 ## Pages
 UI text is in Danish; the Danish strings to use are shown in quotes.
@@ -74,7 +79,7 @@ Routing is a small hand-rolled router on the History API (no new package). `stat
 
 - **Home / Evenings:** the next evening highlighted on the table ("Næste aften"). Below the table, in one column: upcoming evenings ("Kommende", ascending by date), then past evenings ("Tidligere", descending by date). Each evening shows date, theme and host, and links to its page. The next evening is the first evening from today onwards. No evenings: "Ingen aftener endnu."
 - **Evening popup:** date, season, theme, host and the buttons "Rediger" (edit) and "Slet" (delete). "Slet" is only shown for evenings from today onwards. Deleting requires confirmation ("Slet aftenen?", "Ja, slet" / "Fortryd").
-- **Create / edit:** a form with date (date picker), host (dropdown with full names) and theme ("Dato", "Vært", "Tema"), "Gem" and "Fortryd". Error messages are shown next to the fields: "Vælg en dato.", "Vælg en vært.", "Skriv et tema.", "Temaet må højst være 100 tegn.", "Der er allerede en aften den dato."
+- **Create / edit:** a form with date (date picker), host (dropdown with full names) and theme ("Dato", "Vært", "Tema"), "Gem" and "Fortryd". Error messages are shown next to the fields: "Vælg en dato.", "Vælg en vært.", "Temaet må højst være 100 tegn.". The theme field is only shown to members who may set it; others see "Temaet er hemmeligt, indtil aftenen er holdt.", "Der er allerede en aften den dato."
 - **Sign-in:** defined in [foundation.md](foundation.md). After sign-in, members land on Home / Evenings.
 
 Dates are displayed in Danish, e.g. "lørdag 14. marts 2026". Mobile-friendly, since the site is mostly used on phones.

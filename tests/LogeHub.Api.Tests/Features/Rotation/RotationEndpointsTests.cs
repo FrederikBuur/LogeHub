@@ -118,7 +118,7 @@ public sealed class RotationEndpointsTests(ApiFactory api)
 
     private async Task<EveningResponse> CreateAsync(HttpClient client, DateOnly date, Guid hostId, int season)
     {
-        var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, theme = "Tema", season }, _ct);
+        var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, season }, _ct);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<EveningResponse>(_ct))!;
     }

@@ -3,6 +3,7 @@ using LogeHub.Api.Shared.Auth;
 using LogeHub.Api.Shared.Evenings;
 using LogeHub.Api.Shared.Http;
 using LogeHub.Api.Shared.Members;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace LogeHub.Api.Features.Evenings;
 
@@ -22,10 +23,21 @@ public static class EveningsEndpoints
     }
 }
 
-public sealed record EveningResponse(Guid Id, DateOnly Date, string Theme, int Season, MemberResponse Host)
+/// <param name="Theme">Null when there is none, or when it is hidden from the viewer.</param>
+/// <param name="ThemeHidden">True when the theme is a secret the viewer may not see yet.</param>
+public sealed record EveningResponse(Guid Id, DateOnly Date, string? Theme, bool ThemeHidden, int Season, MemberResponse Host)
 {
-    public static EveningResponse From(Evening evening) =>
-        new(evening.Id, evening.Date, evening.Theme, evening.Season, new MemberResponse(evening.Host.Id, evening.Host.Name!));
+    public static EveningResponse For(Evening evening, Guid viewerId, DateOnly today)
+    {
+        var visible = evening.IsThemeVisibleTo(viewerId, today);
+        return new(
+            evening.Id,
+            evening.Date,
+            visible ? evening.Theme : null,
+            !visible,
+            evening.Season,
+            new MemberResponse(evening.Host.Id, evening.Host.Name!));
+    }
 }
 
 /// <summary>The body of create and update.</summary>
@@ -59,12 +71,8 @@ public sealed record EveningRequest(DateOnly? Date, Guid? HostMemberId, string? 
             }
         }
 
-        var theme = Theme?.Trim();
-        if (string.IsNullOrEmpty(theme))
-        {
-            errors["theme"] = [ValidationCodes.Required];
-        }
-        else if (theme.Length > Evening.ThemeMaxLength)
+        var theme = string.IsNullOrWhiteSpace(Theme) ? null : Theme.Trim();
+        if (theme?.Length > Evening.ThemeMaxLength)
         {
             errors["theme"] = [ValidationCodes.MaxLength];
         }
@@ -78,8 +86,15 @@ public sealed record EveningRequest(DateOnly? Date, Guid? HostMemberId, string? 
             errors["season"] = [ValidationCodes.Min];
         }
 
-        return errors.Count > 0 ? (errors, null) : (null, new ValidEveningRequest(Date!.Value, host!, theme!, Season!.Value));
+        return errors.Count > 0 ? (errors, null) : (null, new ValidEveningRequest(Date!.Value, host!, theme, Season!.Value));
     }
 }
 
-public sealed record ValidEveningRequest(DateOnly Date, Member Host, string Theme, int Season);
+public sealed record ValidEveningRequest(DateOnly Date, Member Host, string? Theme, int Season);
+
+public static class ThemeErrors
+{
+    /// <summary>The theme is secret and the member is not the host.</summary>
+    public static ValidationProblem NotAllowed() =>
+        TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["theme"] = [ValidationCodes.NotAllowed] });
+}

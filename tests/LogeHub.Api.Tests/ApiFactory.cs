@@ -74,6 +74,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         return (id, client);
     }
 
+    /// <summary>A client signed in as an existing member.</summary>
+    public Task<HttpClient> ClientForAsync(Guid memberId, CancellationToken cancellationToken) =>
+        Task.FromResult(CreateClient().WithToken(TestTokens.For(memberId)));
+
     public async Task ExecuteSqlAsync(string sql, params NpgsqlParameter[] parameters)
     {
         await using var connection = new NpgsqlConnection(_postgres.GetConnectionString());

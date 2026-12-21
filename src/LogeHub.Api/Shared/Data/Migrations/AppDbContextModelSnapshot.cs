@@ -49,7 +49,6 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         .HasColumnName("season");
 
                     b.Property<string>("Theme")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("theme");
