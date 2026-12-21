@@ -1,4 +1,4 @@
-import type { Evening } from '../../api/evenings'
+import { themeLabel, type Evening } from '../../api/evenings'
 import { Waiting } from '../../components/Waiting'
 import { formatDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, paths } from '../../lib/router'
@@ -38,7 +38,7 @@ function EveningList({ title, evenings }: { title: string; evenings: Evening[] }
               <span className="evening-row-date">
                 {formatDanishDate(evening.date)} · Sæson {evening.season}
               </span>
-              <span className="evening-row-theme">{evening.theme}</span>
+              <span className="evening-row-theme">{themeLabel(evening)}</span>
               <span className="evening-host">Vært: {evening.host.name}</span>
             </Link>
           </li>

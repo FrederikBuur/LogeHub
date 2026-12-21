@@ -5,7 +5,10 @@ export type Evening = {
   id: string
   /** `YYYY-MM-DD`. */
   date: string
-  theme: string
+  /** Null when there is none, or when it is a secret from you (see `themeHidden`). */
+  theme: string | null
+  /** The host keeps the theme secret until the day after the evening. */
+  themeHidden: boolean
   season: number
   host: Member
 }
@@ -13,8 +16,15 @@ export type Evening = {
 export type EveningInput = {
   date: string | null
   hostMemberId: string | null
-  theme: string
+  /** Leave null when you may not set the theme: an update then keeps it. */
+  theme: string | null
   season: number | null
+}
+
+/** The theme as shown in the UI. */
+export function themeLabel(evening: Evening) {
+  if (evening.themeHidden) return 'Hemmeligt tema'
+  return evening.theme ?? 'Intet tema endnu'
 }
 
 /** All evenings, ordered by date. */

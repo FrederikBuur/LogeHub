@@ -38,13 +38,13 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
 
   let dialog: { key: string; content: ReactNode } | null = null
   if (route.page === 'new-evening') {
-    dialog = { key: 'new', content: <EveningForm overview={overview} onChanged={reload} /> }
+    dialog = { key: 'new', content: <EveningForm meId={me.id} overview={overview} onChanged={reload} /> }
   } else if (route.page === 'evening' || route.page === 'edit-evening') {
     dialog = {
       key: route.id,
       content:
         route.page === 'edit-evening' ? (
-          <EveningForm key="edit" id={route.id} overview={overview} onChanged={reload} />
+          <EveningForm key="edit" id={route.id} meId={me.id} overview={overview} onChanged={reload} />
         ) : (
           <EveningPage key="view" id={route.id} overview={overview} onChanged={reload} />
         ),

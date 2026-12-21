@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ApiError } from '../../api/client'
-import { deleteEvening } from '../../api/evenings'
+import { deleteEvening, themeLabel } from '../../api/evenings'
 import { Waiting } from '../../components/Waiting'
 import { formatDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
@@ -44,7 +44,8 @@ export function EveningPage({ id, overview, onChanged }: { id: string; overview:
       <p className="evening-kicker">
         {formatDanishDate(evening.date)} · Sæson {evening.season}
       </p>
-      <h1 className="pong-title evening-theme">{evening.theme}</h1>
+      <h1 className="pong-title evening-theme">{themeLabel(evening)}</h1>
+      {evening.themeHidden && <p className="pong-lead">Temaet afsløres dagen efter aftenen.</p>}
       <p className="pong-lead">
         Vært: <strong>{evening.host.name}</strong>
       </p>

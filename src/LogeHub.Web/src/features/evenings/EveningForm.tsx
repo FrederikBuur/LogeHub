@@ -3,6 +3,7 @@ import { ApiError } from '../../api/client'
 import { createEvening, updateEvening, type Evening, type EveningInput } from '../../api/evenings'
 import { getMembers, type Member } from '../../api/members'
 import { Waiting } from '../../components/Waiting'
+import { todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
 import type { Overview } from './useOverview'
 
@@ -11,14 +12,14 @@ type Field = 'date' | 'hostMemberId' | 'theme' | 'season'
 const fieldErrors: Record<Field, Record<string, string>> = {
   date: { required: 'Vælg en dato.', date_taken: 'Der er allerede en aften den dato.' },
   hostMemberId: { required: 'Vælg en vært.', not_found: 'Vælg en vært fra listen.' },
-  theme: { required: 'Skriv et tema.', max_length: 'Temaet må højst være 100 tegn.' },
+  theme: { max_length: 'Temaet må højst være 100 tegn.', not_allowed: 'Kun værten kan sætte temaet, indtil aftenen er holdt.' },
   season: { required: 'Skriv en sæson.', min: 'Sæsonen skal være 1 eller mere.' },
 }
 
-type Props = { id?: string; overview: Overview; onChanged: () => void }
+type Props = { id?: string; meId: string; overview: Overview; onChanged: () => void }
 
 /** In the popup: create an evening, or edit one when `id` is given. */
-export function EveningForm({ id, overview, onChanged }: Props) {
+export function EveningForm({ id, meId, overview, onChanged }: Props) {
   const [members, setMembers] = useState<Member[] | 'error' | null>(null)
 
   useEffect(() => {
@@ -48,6 +49,7 @@ export function EveningForm({ id, overview, onChanged }: Props) {
   return (
     <Fields
       evening={evening}
+      meId={meId}
       members={members}
       evenings={overview.evenings}
       defaultSeason={overview.rotation.nextEveningSeason}
@@ -58,13 +60,14 @@ export function EveningForm({ id, overview, onChanged }: Props) {
 
 type FieldsProps = {
   evening: Evening | undefined
+  meId: string
   members: Member[]
   evenings: Evening[]
   defaultSeason: number
   onChanged: () => void
 }
 
-function Fields({ evening, members, evenings, defaultSeason, onChanged }: FieldsProps) {
+function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: FieldsProps) {
   const [date, setDate] = useState(evening?.date ?? '')
   const [hostMemberId, setHostMemberId] = useState(evening?.host.id ?? '')
   const [theme, setTheme] = useState(evening?.theme ?? '')
@@ -80,13 +83,23 @@ function Fields({ evening, members, evenings, defaultSeason, onChanged }: Fields
     evenings.some((e) => e.host.id === hostMemberId && e.season === seasonNumber && e.id !== evening?.id)
   const hostName = members.find((m) => m.id === hostMemberId)?.name
 
+  // The theme is the host's secret until the day after the evening. The API enforces this too.
+  const canSetTheme = evening
+    ? !evening.themeHidden
+    : hostMemberId === meId || (date !== '' && date < todayInDenmark())
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     setSaving(true)
     setErrors({})
     setFormError(null)
 
-    const input: EveningInput = { date: date || null, hostMemberId: hostMemberId || null, theme, season: seasonNumber }
+    const input: EveningInput = {
+      date: date || null,
+      hostMemberId: hostMemberId || null,
+      theme: canSetTheme ? theme : null,
+      season: seasonNumber,
+    }
     try {
       const saved = evening ? await updateEvening(evening.id, input) : await createEvening(input)
       onChanged()
@@ -167,19 +180,28 @@ function Fields({ evening, members, evenings, defaultSeason, onChanged }: Fields
           </p>
         )}
 
-        <label className="pong-label" htmlFor="theme">
-          Tema
-        </label>
-        <input
-          id="theme"
-          className="pong-input"
-          maxLength={100}
-          autoCapitalize="sentences"
-          value={theme}
-          onChange={(e) => setTheme(e.target.value)}
-          aria-invalid={errors.theme !== undefined}
-          aria-describedby={describedBy('theme')}
-        />
+        {canSetTheme ? (
+          <>
+            <label className="pong-label" htmlFor="theme">
+              Tema
+            </label>
+            <input
+              id="theme"
+              className="pong-input"
+              maxLength={100}
+              autoCapitalize="sentences"
+              value={theme}
+              onChange={(e) => setTheme(e.target.value)}
+              aria-invalid={errors.theme !== undefined}
+              aria-describedby={describedBy('theme')}
+            />
+          </>
+        ) : (
+          <>
+            <span className="pong-label">Tema</span>
+            <p className="pong-lead">Temaet er hemmeligt, indtil aftenen er holdt. Kun værten kan sætte det.</p>
+          </>
+        )}
         {fieldError('theme')}
 
         <label className="pong-label" htmlFor="season">

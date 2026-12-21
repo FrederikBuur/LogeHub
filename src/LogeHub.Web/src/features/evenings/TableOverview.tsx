@@ -1,4 +1,5 @@
 import { Waiting } from '../../components/Waiting'
+import { themeLabel } from '../../api/evenings'
 import { formatDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, paths } from '../../lib/router'
 import { RotationStatus } from './RotationStatus'
@@ -27,7 +28,7 @@ export function TableOverview({ overview }: { overview: Overview }) {
           </h1>
           <Link className="evening-next-card" href={paths.evening(next.id)}>
             <span className="evening-next-date">{formatDanishDate(next.date)}</span>
-            <span className="evening-next-theme">{next.theme}</span>
+            <span className="evening-next-theme">{themeLabel(next)}</span>
             <span className="evening-host">Vært: {next.host.name}</span>
           </Link>
         </section>
