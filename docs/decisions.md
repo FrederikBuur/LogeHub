@@ -23,6 +23,7 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **EF Core migrations own the schema** (2026-12-18). All data access goes through the backend, so the schema lives with the backend code. Supabase CLI migrations and seed are disabled; the CLI only runs Supabase locally.
 - **Migrations run at API startup** (2026-12-18). Simple, and safe because the API runs with at most one replica, so migrations never run in parallel.
+- **The first migrations were squashed into one `InitialCreate`** (2026-12-21). Five migrations in four days had piled up while there was no real evening data in production. Production kept its member rows: its migration history was rewritten by hand to the new migration, since the schema is the same.
 
 ## Photos
 
