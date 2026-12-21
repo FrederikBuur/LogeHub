@@ -14,6 +14,7 @@ The lodge's beer pong table from [home-page.md](home-page.md), before the game: 
 ## Pages
 - **Sign-in:** heading "Log ind", "Skriv din mail, så sender vi dig et login-link. Ingen adgangskode.", the field "E-mail" (focused on load) and the button "Send login-link", which reads "Sender…" while sending.
   - Errors are shown under the field and announced to screen readers: empty field "Skriv din mail.", not an email "Det ligner ikke en mailadresse. Tjek den og prøv igen.", not invited "Logen er kun for Logen. Den mail er ikke inviteret.", invite not accepted yet "Du er inviteret, men skal først bruge linket i din invitationsmail.", anything else "Noget gik galt. Prøv igen."
+  - A failed invite or login link leads back to this page, with the error shown on load in the same place. Expired or already used: "Linket er udløbet eller allerede brugt. Skriv din mail for at få et nyt, eller bed om en ny invitation." (a new login link only works once the invite has been accepted; otherwise a new invitation is needed). Any other link error: "Noget gik galt. Prøv igen." The error is removed from the URL, so a reload shows the normal page.
 - **Link sent:** the ball is thrown into the front cup and stays there. Heading "Tjek din mail" (gets focus), "Vi har sendt et login-link til {email}. Åbn mailen og tryk på linket for at komme ind." and "Brug en anden mail", which returns to an empty form. With "reduce motion" there is no throw; the ball just lies in the cup.
 - **Enter your name:** heading "Hvad hedder du?", "Fire af os hedder Frederik, så skriv dit fulde navn.", the field "Fulde navn" and the button "Gem" ("Gemmer…" while saving). Errors as in foundation.md.
 - **Not invited:** heading "Logen er kun for Logen.", "Den mail, du er logget ind med, er ikke inviteret." and "Log ud".
@@ -30,4 +31,5 @@ The lodge's beer pong table from [home-page.md](home-page.md), before the game: 
 - [x] Every error is shown next to the field, readable on the wood, and announced to screen readers.
 - [x] Sending shows "Sender…"; a sent link shows the address and a way to use another one.
 - [x] "Reduce motion" turns off the throw and the floating ball.
+- [x] An expired or already used link shows what went wrong and how to get a new one; reloading shows the normal page.
 - [x] The home page looks and behaves as before.
