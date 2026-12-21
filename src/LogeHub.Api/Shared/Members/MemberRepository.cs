@@ -9,6 +9,10 @@ public sealed class MemberRepository(AppDbContext db, TimeProvider timeProvider)
     public Task<Member?> GetByIdAsync(Guid id, CancellationToken cancellationToken) =>
         db.Members.SingleOrDefaultAsync(m => m.Id == id, cancellationToken);
 
+    /// <summary>Members who have entered their name, sorted by name.</summary>
+    public async Task<IReadOnlyList<Member>> GetNamedAsync(CancellationToken cancellationToken) =>
+        await db.Members.AsNoTracking().Where(m => m.Name != null).OrderBy(m => m.Name).ToListAsync(cancellationToken);
+
     /// <summary>
     /// True if the Supabase user was invited. Reads Supabase's own <c>auth.users</c> table,
     /// which lives in the same database but is not part of LogeHub's EF Core model.

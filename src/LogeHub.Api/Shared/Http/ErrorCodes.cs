@@ -11,6 +11,8 @@ public static class ErrorCodes
     public const string NotInvited = "not_invited";
     public const string NameRequired = "name_required";
     public const string NameAlreadySet = "name_already_set";
+    public const string DateTaken = "date_taken";
+    public const string EveningInPast = "evening_in_past";
 
     public static ProblemHttpResult Problem(int statusCode, string code) =>
         TypedResults.Problem(statusCode: statusCode, extensions: new Dictionary<string, object?> { ["code"] = code });
@@ -24,4 +26,7 @@ public static class ValidationCodes
 {
     public const string Required = "required";
     public const string MaxLength = "max_length";
+    public const string NotFound = "not_found";
+    public const string Min = "min";
+    public const string NotAllowed = "not_allowed";
 }

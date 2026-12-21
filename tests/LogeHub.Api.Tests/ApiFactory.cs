@@ -1,3 +1,4 @@
+using System.Net.Http.Json;
 using LogeHub.Api.Features.Photos;
 using LogeHub.Api.Tests;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -36,6 +37,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             CREATE SCHEMA auth;
             CREATE TABLE auth.users (id uuid PRIMARY KEY, invited_at timestamptz NULL);
             """);
+
+        // Start the API (and run migrations) once, before tests run in parallel.
+        // WebApplicationFactory is not thread-safe on first use and could otherwise start two hosts.
+        _ = Server;
     }
 
     public override async ValueTask DisposeAsync()
@@ -50,6 +55,28 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             "INSERT INTO auth.users (id, invited_at) VALUES (@id, @invitedAt)",
             new NpgsqlParameter("id", id),
             new NpgsqlParameter("invitedAt", invited ? DateTimeOffset.UtcNow : DBNull.Value));
+
+    /// <summary>
+    /// Creates an invited member and returns a client signed in as them.
+    /// With a name, the member has entered it, as on first sign-in.
+    /// </summary>
+    public async Task<(Guid Id, HttpClient Client)> CreateMemberAsync(string? name, CancellationToken cancellationToken)
+    {
+        var id = Guid.NewGuid();
+        await AddSupabaseUserAsync(id, invited: true);
+        var client = CreateClient().WithToken(TestTokens.For(id));
+        if (name is not null)
+        {
+            var response = await client.PutAsJsonAsync("/api/me", new { name }, cancellationToken);
+            response.EnsureSuccessStatusCode();
+        }
+
+        return (id, client);
+    }
+
+    /// <summary>A client signed in as an existing member.</summary>
+    public Task<HttpClient> ClientForAsync(Guid memberId, CancellationToken cancellationToken) =>
+        Task.FromResult(CreateClient().WithToken(TestTokens.For(memberId)));
 
     public async Task ExecuteSqlAsync(string sql, params NpgsqlParameter[] parameters)
     {

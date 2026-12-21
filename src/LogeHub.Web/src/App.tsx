@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ApiError } from './api/client'
 import { getMe, type Me } from './api/me'
+import { Waiting } from './components/Waiting'
+import { BeerTable } from './features/auth/BeerTable'
 import { MessagePage } from './features/auth/MessagePage'
 import { NamePage } from './features/auth/NamePage'
 import { SignInPage } from './features/auth/SignInPage'
@@ -16,7 +18,7 @@ type MeState =
 
 /**
  * Picks the screen from the sign-in state: sign-in, enter your name, or home.
- * A router comes with Evenings, which needs real URLs.
+ * Home routes between the evening pages itself (see lib/router.tsx).
  */
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
@@ -52,7 +54,8 @@ export default function App() {
 
   switch (meState.status) {
     case 'loading':
-      return null
+      // The API can take a few seconds to start from cold.
+      return <BeerTable nearEnd={<Waiting />} />
     case 'not-invited':
       return (
         <MessagePage

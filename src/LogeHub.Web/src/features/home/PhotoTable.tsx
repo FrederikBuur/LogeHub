@@ -29,7 +29,7 @@ function shuffle<T>(items: T[]): T[] {
  * Every few seconds a ball is thrown from the near end into a cup, and that cup gets a photo that
  * is not showing yet. Clicking a cup opens its photo large.
  */
-export function PhotoTable({ nearEnd }: { nearEnd: ReactNode }) {
+export function PhotoTable({ nearEnd, header, below }: { nearEnd: ReactNode; header?: ReactNode; below?: ReactNode }) {
   const [state, setState] = useState<State>({ status: 'loading' })
   /** The photo shown large. A copy, so it stays put when its cup gets a new photo. */
   const [openPhoto, setOpenPhoto] = useState<Photo | null>(null)
@@ -153,6 +153,8 @@ export function PhotoTable({ nearEnd }: { nearEnd: ReactNode }) {
         )
       }}
       nearEnd={nearEnd}
+      header={header}
+      below={below}
     >
       {openPhoto && <PhotoDialog photo={openPhoto} onClose={() => setOpenPhoto(null)} />}
     </PongTable>

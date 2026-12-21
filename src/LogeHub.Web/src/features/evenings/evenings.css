@@ -1,0 +1,488 @@
+/* The evening pages at the near end of the pong table. The table itself is in components/pong/pong.css. */
+
+a.pong-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.pong-button-danger {
+  background: var(--cup-red-dark);
+}
+
+.pong-button-danger:hover:not(:disabled) {
+  background: var(--cup-red);
+}
+
+a.pong-link {
+  display: inline-block;
+}
+
+.evening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+/* Small painted labels: "Næste aften", "Kommende", "Tidligere" and the date above a theme. */
+.evening-kicker {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.evening-next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+/* The next evening, painted like the green banner: green with a black outline and a thin wood rim. */
+.evening-next-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.15rem 1.1rem;
+  border-radius: 0.4rem;
+  background: var(--green);
+  box-shadow:
+    0 0 0 3px var(--wood-light),
+    0 0 0 6px var(--ink),
+    0 0.6rem 1.2rem rgb(0 0 0 / 0.35);
+  color: var(--wood-light);
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.evening-next-date {
+  font-weight: 600;
+}
+
+.evening-next-theme {
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--on-color);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.evening-next-card .evening-host {
+  color: var(--wood-light);
+}
+
+.evening-host {
+  font-weight: 500;
+}
+
+.evening-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: 26rem;
+  margin-top: 0.5rem;
+}
+
+.evening-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evening-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.evening-row {
+  display: grid;
+  gap: 0.05rem;
+  padding: 0.6rem 0.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.evening-row-date {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.evening-row-theme {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.evening-row .evening-host {
+  font-size: 0.95rem;
+}
+
+@media (hover: hover) {
+  .evening-next-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .evening-row:hover .evening-row-theme {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.evening-next-card:focus-visible,
+.evening-row:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.evening-theme {
+  overflow-wrap: anywhere;
+}
+
+.evening-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.evening-confirm-text {
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evening-next-card,
+  .evening-next-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* The header above the table, on the dark page. */
+.site-header {
+  width: min(100%, 30rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.25rem 0;
+  color: var(--card-ink);
+}
+
+.site-logo {
+  color: var(--wood-light);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.site-user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.site-sign-out {
+  flex: none;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--card-ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--card-ink);
+  font-weight: 600;
+}
+
+.site-sign-out:hover {
+  background: var(--card-ink);
+  color: var(--floor);
+}
+
+.site-logo:focus-visible,
+.site-sign-out:focus-visible {
+  outline: 3px solid var(--card-ink);
+  outline-offset: 3px;
+}
+
+/* The card below the table, for the lists. */
+.pong-board {
+  width: min(100%, 30rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.3);
+}
+
+.evening-lists {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 40rem;
+}
+
+.evening-lists .evening-section {
+  margin-top: 0;
+  max-width: none;
+}
+
+@media (min-width: 56rem) {
+  .site-header,
+  .pong-board {
+    width: min(100%, 80rem);
+  }
+
+  .pong-board {
+    padding: 2rem 2.5rem 2.25rem;
+  }
+
+}
+
+/* The season's rotation on the table. */
+.rotation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.rotation-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.rotation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+  gap: 0.15rem 0.75rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rotation-member {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.rotation-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rotation-mark {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  vertical-align: -0.2em;
+}
+
+.rotation-mark circle {
+  stroke-width: 2;
+}
+
+.rotation-mark path {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rotation-mark-held circle {
+  fill: var(--green-dark);
+  stroke: var(--green-dark);
+}
+
+.rotation-mark-held path {
+  stroke: var(--on-color);
+}
+
+.rotation-mark-planned circle {
+  fill: var(--cream);
+  stroke: var(--green-dark);
+}
+
+.rotation-mark-planned path {
+  stroke: var(--green-dark);
+}
+
+.rotation-mark-not_held circle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--paint) 55%, transparent);
+  stroke-dasharray: 3 2.4;
+}
+
+.pong-warning {
+  margin: 0;
+  max-width: 34ch;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--warning);
+  border: 2px solid var(--ink);
+  font-weight: 500;
+}
+
+.pong-input-short {
+  max-width: 7rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* An evening in a popup, on a plain card. */
+.evening-dialog {
+  width: min(92vw, 30rem);
+  max-height: 92vh;
+  padding: 0;
+  border: none;
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--ink);
+  font-family: 'Jost', system-ui, sans-serif;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
+}
+
+.evening-dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.evening-dialog-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.75rem 1.5rem 1.75rem;
+}
+
+.evening-dialog-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+}
+
+/* Keep the first line clear of "Luk". */
+.evening-dialog-body > :nth-child(2) {
+  padding-right: 3rem;
+}
+
+/* On the dark cards, the table's dark "ink" turns light, and the inputs turn dark. */
+.pong-board,
+.evening-dialog {
+  --ink: var(--card-ink);
+  color: var(--ink);
+}
+
+.pong-board .pong-input,
+.evening-dialog .pong-input {
+  border-color: var(--line-strong);
+  background: var(--floor);
+  box-shadow: none;
+  color: var(--card-ink);
+  color-scheme: dark;
+}
+
+.evening-dialog .pong-input:focus {
+  outline-color: var(--green);
+}
+
+.pong-warning {
+  border-color: var(--paint);
+  color: var(--paint);
+}
+
+/* Seasons in the list, each one expandable. */
+.evening-lists {
+  gap: 0;
+}
+
+.evening-season + .evening-season {
+  border-top: 1px solid var(--line);
+}
+
+.evening-season-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.25rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.evening-season-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that turns when the season opens. */
+.evening-season-summary::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease-out;
+}
+
+.evening-season[open] > .evening-season-summary::before {
+  transform: rotate(45deg);
+}
+
+.evening-season-count {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.evening-season-summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+.evening-season .evening-list {
+  margin: 0 0 0.75rem 1.25rem;
+}
+
+.evening-row-upcoming {
+  color: var(--upcoming);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evening-season-summary::before {
+    transition: none;
+  }
+}

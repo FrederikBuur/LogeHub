@@ -29,7 +29,33 @@ The evenings revolve around competitive drinking games, funny themes and a lot o
 - Stack: React + TypeScript (Vite) frontend, no UI library. New packages need approval.
 
 ## Brand Commitments
-The name "Logen". There is no logo, colour, motto or other brand asset.
+The name "Logen". There is no logo, motto or other brand asset. The colours below come from the lodge's own beer pong table, set in a dark room.
+
+## Colours
+Defined once, as CSS variables in `src/LogeHub.Web/src/index.css`. Component CSS uses the variables, never hex values. The exceptions are shadows (black with transparency) and the beer and ball gradients in `pong.css`, which are drawings of real things.
+
+Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a destructive action adds `.pong-button-danger` (`--cup-red-dark`), and a quiet second choice is `.pong-link` (underlined `--ink`).
+
+| Variable | Value | Use |
+|---|---|---|
+| `--wood` | #d29b62 | The table's oak plywood |
+| `--wood-light` | #f1d3a2 | The banner's rim and lettering, the logo |
+| `--green` | #1f8a3b | The table's edge, the banner, the next-evening card |
+| `--green-dark` | #17672c | Buttons, rotation checks |
+| `--cup-red` | #d3262e | The cups |
+| `--cup-red-dark` | #8c1219 | Inside the cups, errors, the delete button |
+| `--paint` | #17110b | The table's black paint: band, triangle, outlines, text on the wood |
+| `--ink` | `--paint` | Text and lines. Turns into `--card-ink` on the dark cards |
+| `--cream` | #fbf3e4 | Inputs and light fills on the wood |
+| `--floor` | #161d19 | The page: a very dark green-grey, never pure black |
+| `--card` | #212a25 | Cards below the table and popups |
+| `--card-ink` | #ece6da | Text on the page and on cards |
+| `--on-color` | #fff | Text and marks on green and red: buttons, errors, the next-evening card |
+| `--line` | `--card-ink` at 15% | Separators and card borders on the dark cards |
+| `--line-strong` | `--card-ink` at 35% | Input borders on the dark cards |
+| `--backdrop` | #0a0e0c at 80% | The dimmed page behind popups |
+| `--warning` | #f6dc8b | Warnings, e.g. a host hosting twice in a season |
+| `--upcoming` | #7fd394 | "Kommende" on the dark cards |
 
 ## Evidence on Hand
 About 54 photos and memes from previous evenings, uploaded to the `photos` bucket (not in the repository). Portrait and landscape, phone photos, a scanned instant photo, screenshots and memes with Danish captions.

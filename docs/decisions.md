@@ -31,6 +31,17 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **The home page is the lodge's beer pong table** (2026-12-20). Picked from directions the Impeccable skill rolled (`PRODUCT.md`, `.impeccable/surfaces/`). It copies the lodge's own table (wood, green edge, black band and triangle, a curved green banner) with "LOGEN" instead of "CAMP PONG". Cups crop photos to circles; the popup shows the whole photo. The geometric font Jost (SIL Open Font License), close to the table's lettering, is self-hosted as font files in `src/LogeHub.Web/src/assets/fonts/`, not installed as a package. The wood grain is an SVG noise filter in CSS, not an image.
 
+## Evenings
+
+- **One evening per date** (2026-12-20). The lodge only holds one evening at a time. Enforced by the API (`409 date_taken`) and a unique index. See [evenings.md](features/evenings.md).
+- **Past evenings cannot be deleted** (2026-12-20). They are the lodge's history. "Past" means before today in Danish time, so an evening can still be deleted on its own date. Past evenings can still be edited and created.
+- **A small hand-rolled router instead of a routing package** (2026-12-20). Four routes do not justify a new dependency; a few lines on the History API cover them. Azure Static Web Apps falls back to `index.html` for deep links through `staticwebapp.config.json`.
+- **The evenings live on the beer pong table** (2026-12-20). The home page's table and photos stay, and the near end shows the evening pages. The table stays mounted between pages, so the photos do not reload. *Changed 2026-12-21:* the table only shows overview data (next evening, rotation); lists and forms go on a board below it, and sign-out goes in a header.
+- **Themes are secret until the day after the evening, enforced by the API** (2026-12-21). The host's theme is a surprise. Hiding it only in the UI would still leak it in the API response, so the API leaves it out for everyone but the host until the evening is held. See [evenings.md](features/evenings.md), "Secret themes".
+- **Seasons are stored on each evening** (2026-12-21). Each member hosts once per season. A stored number is simpler and more flexible than working seasons out from dates or host order. Hosting twice in a season gives a warning, not an error. See [host-rotation.md](features/host-rotation.md).
+- **A dark theme of very dark green-greys, with one palette** (2026-12-21). Pure black felt heavy and a light page felt off; very dark green-greys let the wood and green table stand out. The lists and popups sit on plain dark cards without wood grain. All colours are CSS variables in `index.css`, documented in [`PRODUCT.md`](../PRODUCT.md) under "Colours".
+- **Show a waiting state during the API's cold start** (2026-12-21). The API scales to zero, so the first request can take seconds. The table renders at once with "Henter…", and explains after 3 seconds that the server is waking up.
+
 ## Hosting and cost
 
 - **Free tiers only, with a budget alert** (2026-12-18). It is a hobby site for six people. A budget on the resource group sends an email as soon as actual cost exceeds 0. See [foundation.md](features/foundation.md), Part 2.

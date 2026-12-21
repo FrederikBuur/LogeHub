@@ -8,20 +8,23 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 
 ## 📋 Next
-1. **Evenings:** list, detail page, create and edit evenings (date, host, theme). Spec: [docs/features/evenings.md](docs/features/evenings.md)
+Pick the next feature from the ideas below.
 
 ## 💡 Ideas
 - **Voting:** best evening, food and game of the year
 - **RSVP:** who is coming to the evening?
 - **Invitation:** the host's description, dress code and practical info
-- **Host rotation:** whose turn is it to host?
 - **Theme archive:** all past themes, so nobody repeats one
 - **Games and activities:** which games were played, and who won?
 - **Leaderboard:** overall standings from the games across the year
 - **Photo gallery:** photos for each evening
+- **Multiple hosts per evening:** co-hosted evenings, like Bøye and Kahlke's "tour de loge pt3" in season 8
+- **Joke and notes:** the evening's joke ("dagens joke") and funny notes from the evening, like in the old spreadsheet
 - **Calendar:** .ics invitation for the next evening
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Host rotation:** a season number on each evening, and the current season's held, planned and missing hosts on the table. Spec: [docs/features/host-rotation.md](docs/features/host-rotation.md)
+- **Evenings:** overview, evening page, create, edit and delete evenings (date, host, theme) at the near end of the beer pong table. One evening per date, and past evenings cannot be deleted. Spec: [docs/features/evenings.md](docs/features/evenings.md)
 - **Sign-in page:** sign-in, "check your mail", name and error pages on the beer pong table, with clearer errors and states. Spec: [docs/features/sign-in-page.md](docs/features/sign-in-page.md)
 - **Home page:** temporary "under construction" home page styled as the lodge's own beer pong table, with photos from a private Supabase Storage bucket in the cups. Spec: [docs/features/home-page.md](docs/features/home-page.md)
