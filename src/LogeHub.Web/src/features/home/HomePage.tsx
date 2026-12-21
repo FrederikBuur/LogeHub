@@ -13,12 +13,14 @@ import { GamePage } from '../games/GamePage'
 import '../games/games.css'
 import { useGames } from '../games/useGames'
 import { Link, navigate, paths, useRoute } from '../../lib/router'
+import { SiteHeader } from '../../components/SiteHeader'
 import './home.css'
 import { PhotoTable } from './PhotoTable'
 
 /**
  * The signed-in page: a header, the beer pong table with photos and the overview, and a board below
  * with the evening lists or the games. Evenings and games open, are created and are edited in a popup.
+ * "Ny aften" or "Nyt spil" floats in the bottom right corner, following the selected tab.
  * The header and table stay mounted between pages. See docs/features/evenings.md and game-rules.md.
  */
 export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
@@ -40,6 +42,10 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
     ) : (
       <EveningLists overview={overview} />
     )
+
+  // One floating button, which adds to the selected tab.
+  const addHref = onGames ? paths.newGame() : paths.newEvening()
+  const addLabel = onGames ? 'Nyt spil' : 'Ny aften'
 
   let dialog: { key: string; content: ReactNode } | null = null
   if (route.page === 'new-evening') {
@@ -70,19 +76,7 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
 
   return (
     <PhotoTable
-      header={
-        <header className="site-header">
-          <Link className="site-logo" href={paths.evenings()}>
-            Logen
-          </Link>
-          <div className="site-user">
-            <span className="site-user-name">{me.name}</span>
-            <button type="button" className="site-sign-out" onClick={onSignOut}>
-              Log ud
-            </button>
-          </div>
-        </header>
-      }
+      header={<SiteHeader name={me.name} onSignOut={onSignOut} />}
       nearEnd={<TableOverview overview={overview} />}
       below={
         <section className="pong-board" aria-label={onGames ? 'Spilleregler' : 'Aftener'}>
@@ -96,14 +90,14 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
                   Spilleregler
                 </Link>
               </nav>
-              {onGames && (
-                <Link className="pong-button board-tabs-action" href={paths.newGame()}>
-                  Nyt spil
-                </Link>
-              )}
             </div>
           )}
           {board}
+          {route.page !== 'not-found' && (
+            <Link className="pong-button board-add" href={addHref}>
+              <span aria-hidden="true">+</span> {addLabel}
+            </Link>
+          )}
           {dialog && (
             <EveningDialog
               key={dialog.key}

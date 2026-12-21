@@ -55,7 +55,7 @@ export default function App() {
   switch (meState.status) {
     case 'loading':
       // The API can take a few seconds to start from cold.
-      return <BeerTable nearEnd={<Waiting />} />
+      return <BeerTable nearEnd={<Waiting />} onSignOut={signOut} />
     case 'not-invited':
       return (
         <MessagePage
@@ -68,7 +68,7 @@ export default function App() {
       return <MessagePage title="Noget gik galt" text="Prøv igen senere." onSignOut={signOut} />
     case 'loaded':
       return meState.me.name === null ? (
-        <NamePage onSaved={(me) => setMeState({ status: 'loaded', me })} />
+        <NamePage onSaved={(me) => setMeState({ status: 'loaded', me })} onSignOut={signOut} />
       ) : (
         <HomePage me={meState.me} onSignOut={signOut} />
       )
