@@ -44,6 +44,10 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("host_member_id");
 
+                    b.Property<int>("Season")
+                        .HasColumnType("integer")
+                        .HasColumnName("season");
+
                     b.Property<string>("Theme")
                         .IsRequired()
                         .HasMaxLength(100)

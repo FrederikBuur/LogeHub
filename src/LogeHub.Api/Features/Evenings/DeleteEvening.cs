@@ -1,5 +1,6 @@
 using LogeHub.Api.Shared.Evenings;
 using LogeHub.Api.Shared.Http;
+using LogeHub.Api.Shared.Time;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace LogeHub.Api.Features.Evenings;
@@ -10,8 +11,6 @@ namespace LogeHub.Api.Features.Evenings;
 /// </summary>
 public static class DeleteEvening
 {
-    private static readonly TimeZoneInfo DanishTime = TimeZoneInfo.FindSystemTimeZoneById("Europe/Copenhagen");
-
     public static async Task<Results<NoContent, NotFound, ProblemHttpResult>> Handle(
         Guid id, EveningRepository evenings, TimeProvider timeProvider, CancellationToken cancellationToken)
     {
@@ -21,8 +20,7 @@ public static class DeleteEvening
             return TypedResults.NotFound();
         }
 
-        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(timeProvider.GetUtcNow(), DanishTime).DateTime);
-        if (evening.Date < today)
+        if (evening.Date < DanishTime.Today(timeProvider))
         {
             return ErrorCodes.Problem(StatusCodes.Status409Conflict, ErrorCodes.EveningInPast);
         }

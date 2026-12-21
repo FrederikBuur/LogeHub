@@ -53,7 +53,14 @@ Evening response: `{ "id": "…", "date": "2026-03-14", "theme": "…", "host": 
 ## Pages
 UI text is in Danish; the Danish strings to use are shown in quotes.
 
-The evenings move onto the home page's beer pong table (see [home-page.md](home-page.md)): the cups keep showing photos, and the near end of the table, where the greeting was, shows the evening pages. The table stays in place when moving between the pages below, so the photos do not reload.
+The page has three parts on the dark floor (changed 2026-12-21):
+- **Header:** "Logen" on the left (links home), the member's full name and "Log ud" on the right.
+- **The beer pong table:** the photos in the cups, and at the near end only overview data: the next evening ("Næste aften"), the host rotation status (see [host-rotation.md](host-rotation.md)) and "Ny aften".
+- **Below the table:** a wooden board with the evening lists, the evening page or the create/edit form, depending on the route. Opening an evening or a form scrolls the board into view.
+
+The header and table stay in place when moving between the pages below, so the photos do not reload.
+
+**Loading:** while the API answers (it can take several seconds to start from cold), the table shows straight away with "Henter…" and a small bouncing ball. After 3 seconds the text changes to "Serveren vågner. Det tager lige et øjeblik…".
 
 | Route | Page |
 |---|---|
@@ -64,7 +71,7 @@ The evenings move onto the home page's beer pong table (see [home-page.md](home-
 
 Routing is a small hand-rolled router on the History API (no new package). `staticwebapp.config.json` sends unknown paths to `index.html`, so deep links work in Azure.
 
-- **Home / Evenings:** the next evening highlighted at the top ("Næste aften"), followed by upcoming evenings ("Kommende", ascending by date) and past evenings ("Tidligere", descending by date). Each evening shows date, theme and host, and links to its page. "Ny aften" opens the create form, and "Log ud" signs out. The next evening is the first evening from today onwards. No evenings: "Ingen aftener endnu."
+- **Home / Evenings:** the next evening highlighted on the table ("Næste aften"). Below the table: upcoming evenings ("Kommende", ascending by date) and past evenings ("Tidligere", descending by date). Each evening shows date, theme and host, and links to its page. The next evening is the first evening from today onwards. No evenings: "Ingen aftener endnu."
 - **Evening page:** date, theme, host and the buttons "Rediger" (edit) and "Slet" (delete), and a link back ("Alle aftener"). "Slet" is only shown for evenings from today onwards. Deleting requires confirmation ("Slet aftenen?", "Ja, slet" / "Fortryd").
 - **Create / edit:** a form with date (date picker), host (dropdown with full names) and theme ("Dato", "Vært", "Tema"), "Gem" and "Fortryd". Error messages are shown next to the fields: "Vælg en dato.", "Vælg en vært.", "Skriv et tema.", "Temaet må højst være 100 tegn.", "Der er allerede en aften den dato."
 - **Sign-in:** defined in [foundation.md](foundation.md). After sign-in, members land on Home / Evenings.

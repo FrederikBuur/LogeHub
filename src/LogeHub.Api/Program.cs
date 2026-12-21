@@ -3,6 +3,7 @@ using LogeHub.Api.Features.Health;
 using LogeHub.Api.Features.Me;
 using LogeHub.Api.Features.Members;
 using LogeHub.Api.Features.Photos;
+using LogeHub.Api.Features.Rotation;
 using LogeHub.Api.Shared.Http;
 using LogeHub.Api.Shared.Auth;
 using LogeHub.Api.Shared.Data;
@@ -45,5 +46,6 @@ app.MapMeEndpoints();
 app.MapPhotosEndpoints();
 app.MapMembersEndpoints();
 app.MapEveningsEndpoints();
+app.MapRotationEndpoints();
 
 app.Run();

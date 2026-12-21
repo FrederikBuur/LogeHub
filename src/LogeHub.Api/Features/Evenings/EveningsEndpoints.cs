@@ -22,14 +22,14 @@ public static class EveningsEndpoints
     }
 }
 
-public sealed record EveningResponse(Guid Id, DateOnly Date, string Theme, MemberResponse Host)
+public sealed record EveningResponse(Guid Id, DateOnly Date, string Theme, int Season, MemberResponse Host)
 {
     public static EveningResponse From(Evening evening) =>
-        new(evening.Id, evening.Date, evening.Theme, new MemberResponse(evening.Host.Id, evening.Host.Name!));
+        new(evening.Id, evening.Date, evening.Theme, evening.Season, new MemberResponse(evening.Host.Id, evening.Host.Name!));
 }
 
 /// <summary>The body of create and update.</summary>
-public sealed record EveningRequest(DateOnly? Date, Guid? HostMemberId, string? Theme)
+public sealed record EveningRequest(DateOnly? Date, Guid? HostMemberId, string? Theme, int? Season)
 {
     /// <summary>
     /// Checks the fields. Returns the errors per field, or the valid values with the host loaded.
@@ -69,8 +69,17 @@ public sealed record EveningRequest(DateOnly? Date, Guid? HostMemberId, string? 
             errors["theme"] = [ValidationCodes.MaxLength];
         }
 
-        return errors.Count > 0 ? (errors, null) : (null, new ValidEveningRequest(Date!.Value, host!, theme!));
+        if (Season is null)
+        {
+            errors["season"] = [ValidationCodes.Required];
+        }
+        else if (Season < 1)
+        {
+            errors["season"] = [ValidationCodes.Min];
+        }
+
+        return errors.Count > 0 ? (errors, null) : (null, new ValidEveningRequest(Date!.Value, host!, theme!, Season!.Value));
     }
 }
 
-public sealed record ValidEveningRequest(DateOnly Date, Member Host, string Theme);
+public sealed record ValidEveningRequest(DateOnly Date, Member Host, string Theme, int Season);

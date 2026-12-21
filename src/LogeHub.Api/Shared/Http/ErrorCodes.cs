@@ -27,4 +27,5 @@ public static class ValidationCodes
     public const string Required = "required";
     public const string MaxLength = "max_length";
     public const string NotFound = "not_found";
+    public const string Min = "min";
 }

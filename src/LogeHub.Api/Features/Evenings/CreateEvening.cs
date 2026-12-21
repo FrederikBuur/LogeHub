@@ -36,6 +36,7 @@ public static class CreateEvening
             HostMemberId = valid.Host.Id,
             Host = valid.Host,
             Theme = valid.Theme,
+            Season = valid.Season,
             CreatedByMemberId = currentMember.Member.Id,
             CreatedAt = now,
             UpdatedAt = now,

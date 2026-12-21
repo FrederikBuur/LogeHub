@@ -37,6 +37,7 @@ public static class UpdateEvening
         evening.HostMemberId = valid.Host.Id;
         evening.Host = valid.Host;
         evening.Theme = valid.Theme;
+        evening.Season = valid.Season;
         evening.UpdatedAt = timeProvider.GetUtcNow();
 
         if (!await evenings.SaveAsync(evening, cancellationToken))

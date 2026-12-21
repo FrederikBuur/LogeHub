@@ -14,7 +14,6 @@ Pick the next feature from the ideas below.
 - **Voting:** best evening, food and game of the year
 - **RSVP:** who is coming to the evening?
 - **Invitation:** the host's description, dress code and practical info
-- **Host rotation:** whose turn is it to host?
 - **Theme archive:** all past themes, so nobody repeats one
 - **Games and activities:** which games were played, and who won?
 - **Leaderboard:** overall standings from the games across the year
@@ -23,6 +22,7 @@ Pick the next feature from the ideas below.
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Host rotation:** a season number on each evening, and the current season's held, planned and missing hosts on the table. Spec: [docs/features/host-rotation.md](docs/features/host-rotation.md)
 - **Evenings:** overview, evening page, create, edit and delete evenings (date, host, theme) at the near end of the beer pong table. One evening per date, and past evenings cannot be deleted. Spec: [docs/features/evenings.md](docs/features/evenings.md)
 - **Sign-in page:** sign-in, "check your mail", name and error pages on the beer pong table, with clearer errors and states. Spec: [docs/features/sign-in-page.md](docs/features/sign-in-page.md)
 - **Home page:** temporary "under construction" home page styled as the lodge's own beer pong table, with photos from a private Supabase Storage bucket in the cups. Spec: [docs/features/home-page.md](docs/features/home-page.md)

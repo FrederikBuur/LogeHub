@@ -36,7 +36,9 @@ Format: **Decision** (date). Reason. Link to details, if any.
 - **One evening per date** (2026-12-20). The lodge only holds one evening at a time. Enforced by the API (`409 date_taken`) and a unique index. See [evenings.md](features/evenings.md).
 - **Past evenings cannot be deleted** (2026-12-20). They are the lodge's history. "Past" means before today in Danish time, so an evening can still be deleted on its own date. Past evenings can still be edited and created.
 - **A small hand-rolled router instead of a routing package** (2026-12-20). Four routes do not justify a new dependency; a few lines on the History API cover them. Azure Static Web Apps falls back to `index.html` for deep links through `staticwebapp.config.json`.
-- **The evenings live on the beer pong table** (2026-12-20). The home page's table and photos stay, and the near end shows the evening pages. The table stays mounted between pages, so the photos do not reload.
+- **The evenings live on the beer pong table** (2026-12-20). The home page's table and photos stay, and the near end shows the evening pages. The table stays mounted between pages, so the photos do not reload. *Changed 2026-12-21:* the table only shows overview data (next evening, rotation); lists and forms go on a board below it, and sign-out goes in a header.
+- **Seasons are stored on each evening** (2026-12-21). Each member hosts once per season. A stored number is simpler and more flexible than working seasons out from dates or host order. Hosting twice in a season gives a warning, not an error. See [host-rotation.md](features/host-rotation.md).
+- **Show a waiting state during the API's cold start** (2026-12-21). The API scales to zero, so the first request can take seconds. The table renders at once with "Henter…", and explains after 3 seconds that the server is waking up.
 
 ## Hosting and cost
 

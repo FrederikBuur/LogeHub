@@ -25,12 +25,13 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var (hostId, client) = await api.CreateMemberAsync("Martin Jensen", _ct);
         var date = FutureDate();
 
-        var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, theme = "  Mexicansk aften  " }, _ct);
+        var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, theme = "  Mexicansk aften  ", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var evening = await response.Content.ReadFromJsonAsync<EveningResponse>(_ct);
         Assert.Equal(date, evening!.Date);
         Assert.Equal("Mexicansk aften", evening.Theme);
+        Assert.Equal(1, evening.Season);
         Assert.Equal(new MemberResponse(hostId, "Martin Jensen"), evening.Host);
         Assert.Equal($"/api/evenings/{evening.Id}", response.Headers.Location?.OriginalString);
     }
@@ -40,7 +41,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
     {
         var (hostId, client) = await api.CreateMemberAsync("Andreas Kahlke", _ct);
 
-        var response = await client.PostAsJsonAsync("/api/evenings", new { date = PastDate(), hostMemberId = hostId, theme = "Gammel aften" }, _ct);
+        var response = await client.PostAsJsonAsync("/api/evenings", new { date = PastDate(), hostMemberId = hostId, theme = "Gammel aften", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
@@ -80,10 +81,10 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var created = await CreateAsync(client, FutureDate(), creatorId, "Før");
         var newDate = FutureDate();
 
-        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = newDate, hostMemberId = newHostId, theme = "Efter" }, _ct);
+        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = newDate, hostMemberId = newHostId, theme = "Efter", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var expected = new EveningResponse(created.Id, newDate, "Efter", new MemberResponse(newHostId, "Frederik Bøye"));
+        var expected = new EveningResponse(created.Id, newDate, "Efter", 1, new MemberResponse(newHostId, "Frederik Bøye"));
         Assert.Equal(expected, await response.Content.ReadFromJsonAsync<EveningResponse>(_ct));
         Assert.Equal(expected, await client.GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct));
     }
@@ -94,7 +95,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var (hostId, client) = await api.CreateMemberAsync("Martin Jensen", _ct);
         var created = await CreateAsync(client, FutureDate(), hostId, "Før");
 
-        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = hostId, theme = "Efter" }, _ct);
+        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = hostId, theme = "Efter", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
@@ -105,7 +106,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var (hostId, client) = await api.CreateMemberAsync("Martin Jensen", _ct);
         var created = await CreateAsync(client, PastDate(), hostId, "Før");
 
-        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = hostId, theme = "Efter" }, _ct);
+        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = hostId, theme = "Efter", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
@@ -117,7 +118,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var date = FutureDate();
         await CreateAsync(client, date, hostId, "Først");
 
-        var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, theme = "Bagefter" }, _ct);
+        var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, theme = "Bagefter", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.Equal("date_taken", await ProblemCodeAsync(response));
@@ -130,7 +131,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var taken = await CreateAsync(client, FutureDate(), hostId, "Først");
         var other = await CreateAsync(client, FutureDate(), hostId, "Anden");
 
-        var response = await client.PutAsJsonAsync($"/api/evenings/{other.Id}", new { date = taken.Date, hostMemberId = hostId, theme = "Anden" }, _ct);
+        var response = await client.PutAsJsonAsync($"/api/evenings/{other.Id}", new { date = taken.Date, hostMemberId = hostId, theme = "Anden", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.Equal("date_taken", await ProblemCodeAsync(response));
@@ -149,6 +150,18 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         Assert.Equal(["required"], errors["date"]);
         Assert.Equal(["required"], errors["hostMemberId"]);
         Assert.Equal(["required"], errors["theme"]);
+        Assert.Equal(["required"], errors["season"]);
+    }
+
+    [Fact]
+    public async Task Create_SeasonBelowOne_Returns400()
+    {
+        var (hostId, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+
+        var response = await client.PostAsJsonAsync("/api/evenings", new { date = FutureDate(), hostMemberId = hostId, theme = "Tema", season = 0 }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(["min"], (await ValidationErrorsAsync(response))["season"]);
     }
 
     [Fact]
@@ -156,7 +169,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
     {
         var (_, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
 
-        var response = await client.PostAsJsonAsync("/api/evenings", new { date = FutureDate(), hostMemberId = Guid.NewGuid(), theme = new string('x', 101) }, _ct);
+        var response = await client.PostAsJsonAsync("/api/evenings", new { date = FutureDate(), hostMemberId = Guid.NewGuid(), theme = new string('x', 101), season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var errors = await ValidationErrorsAsync(response);
@@ -171,7 +184,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var (withoutNameId, withoutNameClient) = await api.CreateMemberAsync(null, _ct);
         (await withoutNameClient.GetAsync("/api/me", _ct)).EnsureSuccessStatusCode(); // Creates the member row.
 
-        var response = await client.PostAsJsonAsync("/api/evenings", new { date = FutureDate(), hostMemberId = withoutNameId, theme = "Tema" }, _ct);
+        var response = await client.PostAsJsonAsync("/api/evenings", new { date = FutureDate(), hostMemberId = withoutNameId, theme = "Tema", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(["not_found"], (await ValidationErrorsAsync(response))["hostMemberId"]);
@@ -183,7 +196,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var (hostId, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
         var created = await CreateAsync(client, FutureDate(), hostId, "Tema");
 
-        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = hostId, theme = "" }, _ct);
+        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = hostId, theme = "", season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(["required"], (await ValidationErrorsAsync(response))["theme"]);
@@ -238,7 +251,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var request = new HttpRequestMessage(new HttpMethod(method), $"/api/evenings/{Guid.NewGuid()}");
         if (method == "PUT")
         {
-            request.Content = JsonContent.Create(new { date = FutureDate(), hostMemberId = hostId, theme = "Tema" });
+            request.Content = JsonContent.Create(new { date = FutureDate(), hostMemberId = hostId, theme = "Tema", season = 1 });
         }
 
         var response = await client.SendAsync(request, _ct);
@@ -289,12 +302,12 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
     private static HttpRequestMessage Request(string method, string path) =>
         new(new HttpMethod(method), path)
         {
-            Content = method is "POST" or "PUT" ? JsonContent.Create(new { date = FutureDate(), hostMemberId = Guid.NewGuid(), theme = "Tema" }) : null,
+            Content = method is "POST" or "PUT" ? JsonContent.Create(new { date = FutureDate(), hostMemberId = Guid.NewGuid(), theme = "Tema", season = 1 }) : null,
         };
 
     private async Task<EveningResponse> CreateAsync(HttpClient client, DateOnly date, Guid hostId, string theme)
     {
-        var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, theme }, _ct);
+        var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, theme, season = 1 }, _ct);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<EveningResponse>(_ct))!;
     }

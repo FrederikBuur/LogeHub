@@ -32,6 +32,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             evening.Property(e => e.HostMemberId).HasColumnName("host_member_id");
             evening.HasOne(e => e.Host).WithMany().HasForeignKey(e => e.HostMemberId).OnDelete(DeleteBehavior.Restrict);
             evening.Property(e => e.Theme).HasColumnName("theme").HasMaxLength(Evening.ThemeMaxLength);
+            evening.Property(e => e.Season).HasColumnName("season");
             evening.Property(e => e.CreatedByMemberId).HasColumnName("created_by_member_id");
             evening.HasOne<Member>().WithMany().HasForeignKey(e => e.CreatedByMemberId).OnDelete(DeleteBehavior.Restrict);
             evening.Property(e => e.CreatedAt).HasColumnName("created_at");

@@ -17,6 +17,9 @@ public sealed class Evening
 
     public required string Theme { get; set; }
 
+    /// <summary>Each member hosts one evening per season. See docs/features/host-rotation.md.</summary>
+    public int Season { get; set; }
+
     public Guid CreatedByMemberId { get; init; }
 
     public DateTimeOffset CreatedAt { get; init; }
