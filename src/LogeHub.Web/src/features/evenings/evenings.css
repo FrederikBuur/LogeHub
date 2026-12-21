@@ -236,8 +236,9 @@ a.pong-link {
 
 .evening-lists {
   display: grid;
-  gap: 1rem 3rem;
+  gap: 1rem;
   width: 100%;
+  max-width: 40rem;
 }
 
 .evening-lists .evening-section {
@@ -255,10 +256,6 @@ a.pong-link {
     padding: 2rem 2.5rem 2.25rem;
   }
 
-  .evening-lists {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
 }
 
 /* The season's rotation on the table. */
@@ -271,14 +268,18 @@ a.pong-link {
 }
 
 .rotation-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
   margin: 0;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
 .rotation-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-  gap: 0.2rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+  gap: 0.15rem 0.75rem;
   margin: 0.15rem 0 0;
   padding: 0;
   list-style: none;
@@ -287,8 +288,16 @@ a.pong-link {
 .rotation-member {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.95rem;
   font-weight: 500;
+}
+
+.rotation-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rotation-mark {
@@ -333,15 +342,6 @@ a.pong-link {
   stroke-dasharray: 3 2.4;
 }
 
-.rotation-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 1rem;
-  margin: 0.15rem 0 0;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
 .pong-warning {
   margin: 0;
   max-width: 34ch;
@@ -363,4 +363,43 @@ a.pong-link {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* An evening in a popup, on a plank of the table's wood. */
+.evening-dialog {
+  width: min(92vw, 30rem);
+  max-height: 92vh;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--grain), var(--wood);
+  color: var(--ink);
+  font-family: 'Jost', system-ui, sans-serif;
+  box-shadow:
+    inset 0 0 0 0.3rem var(--ink),
+    0 2rem 4rem rgb(0 0 0 / 0.6);
+}
+
+.evening-dialog::backdrop {
+  background: rgb(18 14 11 / 0.8);
+}
+
+.evening-dialog-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.75rem 1.5rem 1.75rem;
+}
+
+.evening-dialog-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+}
+
+/* Keep the first line clear of "Luk". */
+.evening-dialog-body > :nth-child(2) {
+  padding-right: 3rem;
 }

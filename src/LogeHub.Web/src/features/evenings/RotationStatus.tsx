@@ -8,33 +8,30 @@ const labels: Record<Status, string> = {
 
 /** The current season: who has hosted, who has an evening planned and who is missing. See docs/features/host-rotation.md. */
 export function RotationStatus({ rotation }: { rotation: Rotation }) {
-  const held = rotation.members.filter((m) => m.status === 'held').length
-  const planned = rotation.members.filter((m) => m.status === 'planned').length
+  const count = (status: Status) => rotation.members.filter((m) => m.status === status).length
 
   return (
     <section className="rotation" aria-labelledby="rotation-heading">
       <h2 id="rotation-heading" className="evening-kicker">
         Sæson {rotation.season}
       </h2>
+      {/* The counts double as the legend for the marks. */}
       <p className="rotation-summary">
-        {held} af {rotation.members.length} har været vært{planned > 0 && `, ${planned} planlagt`}
+        {(Object.keys(labels) as Status[]).map((status) => (
+          <span key={status}>
+            <Mark status={status} /> {count(status)} {labels[status].toLowerCase()}
+          </span>
+        ))}
       </p>
       <ul className="rotation-list">
         {rotation.members.map((member) => (
           <li key={member.id} className="rotation-member">
             <Mark status={member.status} />
-            <span>{member.name}</span>
+            <span className="rotation-name">{member.name}</span>
             <span className="visually-hidden">: {labels[member.status]}</span>
           </li>
         ))}
       </ul>
-      <p className="rotation-legend" aria-hidden="true">
-        {(Object.keys(labels) as Status[]).map((status) => (
-          <span key={status}>
-            <Mark status={status} /> {labels[status]}
-          </span>
-        ))}
-      </p>
     </section>
   )
 }

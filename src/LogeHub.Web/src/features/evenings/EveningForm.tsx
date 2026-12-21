@@ -18,7 +18,7 @@ const fieldErrors: Record<Field, Record<string, string>> = {
 
 type Props = { id?: string; overview: Overview; onChanged: () => void }
 
-/** Create an evening, or edit one when `id` is given. */
+/** Create an evening (below the table), or edit one when `id` is given (in the popup). */
 export function EveningForm({ id, overview, onChanged }: Props) {
   const [members, setMembers] = useState<Member[] | 'error' | null>(null)
 
@@ -36,7 +36,7 @@ export function EveningForm({ id, overview, onChanged }: Props) {
   if (overview.status === 'error' || members === 'error') {
     return (
       <>
-        {backLink}
+        {!id && backLink}
         <h1 className="pong-title">Noget gik galt. Prøv igen.</h1>
       </>
     )
@@ -44,12 +44,7 @@ export function EveningForm({ id, overview, onChanged }: Props) {
 
   const evening = id ? overview.evenings.find((e) => e.id === id) : undefined
   if (id && !evening) {
-    return (
-      <>
-        {backLink}
-        <h1 className="pong-title">Aftenen findes ikke.</h1>
-      </>
-    )
+    return <h1 className="pong-title">Aftenen findes ikke.</h1>
   }
 
   return (

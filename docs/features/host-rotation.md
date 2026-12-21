@@ -43,7 +43,7 @@ Response: `{ "season": 3, "nextEveningSeason": 3, "members": [{ "id": "…", "na
 Requires a signed-in member who has entered a name (401 / 403 like the other endpoints).
 
 ## Pages
-- **Table (overview):** below the "Næste aften" card, "Sæson {n}" with "{x} af {y} har været vært" and every member's name with a mark: a filled green check for held ("Holdt"), an outlined check for planned ("Planlagt") and an empty circle for not held ("Mangler"). The marks have text labels for screen readers.
+- **Table (overview):** below the "Næste aften" card, "Sæson {n}", one line of counts that doubles as the legend ("2 holdt · 2 planlagt · 2 mangler", each with its mark), and the members' names in two columns, each with a mark: a filled green check for held, an outlined check for planned and a dashed circle for not held. The marks have text labels for screen readers.
 - **Create / edit:** a "Sæson" number field, defaulting to `nextEveningSeason` on create. The hosting-twice warning shows next to the host field.
 - Evening rows and the evening page show "Sæson {n}".
 

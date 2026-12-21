@@ -16,7 +16,7 @@ export const backLink = (
   </Link>
 )
 
-/** One evening, with edit and delete. Past evenings cannot be deleted. */
+/** One evening in the popup, with edit and delete. Past evenings cannot be deleted. */
 export function EveningPage({ id, overview, onChanged }: { id: string; overview: Overview; onChanged: () => void }) {
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
@@ -25,12 +25,7 @@ export function EveningPage({ id, overview, onChanged }: { id: string; overview:
   if (overview.status === 'loading') return <Waiting text="Henter aftenen…" />
   const evening = overview.status === 'loaded' ? overview.evenings.find((e) => e.id === id) : undefined
   if (!evening) {
-    return (
-      <>
-        {backLink}
-        <h1 className="pong-title">{overview.status === 'error' ? 'Aftenen kunne ikke hentes.' : 'Aftenen findes ikke.'}</h1>
-      </>
-    )
+    return <h1 className="pong-title">{overview.status === 'error' ? 'Aftenen kunne ikke hentes.' : 'Aftenen findes ikke.'}</h1>
   }
 
   const canDelete = evening.date >= todayInDenmark()
@@ -52,7 +47,6 @@ export function EveningPage({ id, overview, onChanged }: { id: string; overview:
 
   return (
     <>
-      {backLink}
       <p className="evening-kicker">
         {formatDanishDate(evening.date)} · Sæson {evening.season}
       </p>
