@@ -4,17 +4,29 @@ import { usePongThrow } from '../../components/pong/usePongThrow'
 import { supabase } from '../../lib/supabase'
 import { BeerTable } from './BeerTable'
 
-type Status = 'idle' | 'sending' | 'sent' | 'missing' | 'invalid' | 'not-invited' | 'invite-pending' | 'error'
+type Status =
+  | 'idle'
+  | 'sending'
+  | 'sent'
+  | 'missing'
+  | 'invalid'
+  | 'not-invited'
+  | 'invite-pending'
+  | 'link-expired'
+  | 'error'
 
 /**
  * Supabase error codes when sign-up is disabled (verified against local Supabase):
  * - `otp_disabled`: the email is unknown, i.e. not invited.
  * - `signup_disabled`: the email is invited, but the invite has not been accepted yet.
+ *
+ * `otp_expired` comes from a failed email link instead (see readLinkError): it has expired or was already used.
  */
 const errorStatus: Record<string, Status> = {
   otp_disabled: 'not-invited',
   user_not_found: 'not-invited',
   signup_disabled: 'invite-pending',
+  otp_expired: 'link-expired',
 }
 
 const errorMessages: Partial<Record<Status, string>> = {
@@ -22,7 +34,16 @@ const errorMessages: Partial<Record<Status, string>> = {
   invalid: 'Det ligner ikke en mailadresse. Tjek den og prøv igen.',
   'not-invited': 'Logen er kun for Logen. Den mail er ikke inviteret.',
   'invite-pending': 'Du er inviteret, men skal først bruge linket i din invitationsmail.',
+  'link-expired':
+    'Linket er udløbet eller allerede brugt. Skriv din mail for at få et nyt, eller bed om en ny invitation.',
   error: 'Noget gik galt. Prøv igen.',
+}
+
+/** When an invite or login link fails, Supabase redirects here with the error in the URL fragment. */
+function readLinkError(): Status {
+  const params = new URLSearchParams(window.location.hash.slice(1))
+  if (!params.has('error')) return 'idle'
+  return errorStatus[params.get('error_code') ?? ''] ?? 'error'
 }
 
 /** The last email a magic link was sent to, so the field is filled in next time on this device. */
@@ -47,10 +68,17 @@ function saveLastEmail(email: string) {
 /** Sign-in with a magic link. When the link is sent, the ball lands in the front cup. */
 export function SignInPage() {
   const [email, setEmail] = useState(readLastEmail)
-  const [status, setStatus] = useState<Status>('idle')
+  const [status, setStatus] = useState<Status>(readLinkError)
   const pong = usePongThrow()
   const inputRef = useRef<HTMLInputElement>(null)
   const sentHeadingRef = useRef<HTMLHeadingElement>(null)
+
+  // Remove a link error from the URL, so it is not shown again on reload.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.hash.slice(1)).has('error')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+  }, [])
 
   // Move focus with the change of view, so keyboard and screen reader users follow along.
   useEffect(() => {
@@ -127,7 +155,7 @@ export function SignInPage() {
                 autoFocus
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                aria-invalid={error !== undefined}
+                aria-invalid={error !== undefined && status !== 'link-expired'}
                 aria-describedby={error ? 'email-error' : undefined}
               />
               {error && (
