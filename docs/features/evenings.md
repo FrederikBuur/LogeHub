@@ -56,8 +56,8 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 The page has three parts on the dark floor (changed 2026-12-21):
 - **Header:** "Logen" on the left (links home), the member's full name and "Log ud" on the right.
 - **The beer pong table:** the photos in the cups, and at the near end only overview data: the next evening ("Næste aften"), the host rotation status (see [host-rotation.md](host-rotation.md)) and "Ny aften".
-- **Below the table:** a wooden board with the evening lists in one column, or the new-evening form. Opening the form scrolls the board into view.
-- **Popup:** clicking an evening (the "Næste aften" card or a row) opens it in a popup, and editing happens in the same popup. It closes with "Luk", Escape or a click outside it, and the lists stay behind it.
+- **Below the table:** a wooden board with the evening lists in one column.
+- **Popup:** clicking an evening (the "Næste aften" card or a row) opens it in a popup, and editing happens in the same popup. "Ny aften" opens the create form in a popup too. It closes with "Luk", Escape or a click outside it, and the lists stay behind it.
 
 The header and table stay in place when moving between the pages below, so the photos do not reload.
 
@@ -66,7 +66,7 @@ The header and table stay in place when moving between the pages below, so the p
 | Route | Page |
 |---|---|
 | `/` | Home / Evenings |
-| `/aftener/ny` | Create an evening |
+| `/aftener/ny` | Create form in a popup over the overview |
 | `/aftener/{id}` | Evening popup over the overview |
 | `/aftener/{id}/rediger` | Edit form in the evening popup |
 

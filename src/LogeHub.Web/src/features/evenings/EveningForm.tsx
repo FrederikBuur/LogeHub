@@ -4,7 +4,6 @@ import { createEvening, updateEvening, type Evening, type EveningInput } from '.
 import { getMembers, type Member } from '../../api/members'
 import { Waiting } from '../../components/Waiting'
 import { Link, navigate, paths } from '../../lib/router'
-import { backLink } from './EveningPage'
 import type { Overview } from './useOverview'
 
 type Field = 'date' | 'hostMemberId' | 'theme' | 'season'
@@ -18,7 +17,7 @@ const fieldErrors: Record<Field, Record<string, string>> = {
 
 type Props = { id?: string; overview: Overview; onChanged: () => void }
 
-/** Create an evening (below the table), or edit one when `id` is given (in the popup). */
+/** In the popup: create an evening, or edit one when `id` is given. */
 export function EveningForm({ id, overview, onChanged }: Props) {
   const [members, setMembers] = useState<Member[] | 'error' | null>(null)
 
@@ -36,7 +35,6 @@ export function EveningForm({ id, overview, onChanged }: Props) {
   if (overview.status === 'error' || members === 'error') {
     return (
       <>
-        {!id && backLink}
         <h1 className="pong-title">Noget gik galt. Prøv igen.</h1>
       </>
     )

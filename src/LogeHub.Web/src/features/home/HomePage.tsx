@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
 import type { Me } from '../../api/me'
 import { EveningDialog } from '../evenings/EveningDialog'
 import { EveningForm } from '../evenings/EveningForm'
@@ -13,26 +13,15 @@ import { PhotoTable } from './PhotoTable'
 
 /**
  * The signed-in page: a header, the beer pong table with photos and the overview, and a board below
- * with the evening lists or the new-evening form. An evening opens in a popup, and is edited there.
+ * with the evening lists. Evenings open, are created and are edited in a popup.
  * The header and table stay mounted between pages. See docs/features/evenings.md.
  */
 export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
   const route = useRoute()
   const { overview, reload } = useOverview()
 
-  // Bring the board into view when the new-evening form opens.
-  const boardRef = useRef<HTMLElement>(null)
-  useEffect(() => {
-    if (route.page !== 'new-evening') return
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-    boardRef.current?.scrollIntoView({ behavior, block: 'start' })
-  }, [route.page])
-
   let board
   switch (route.page) {
-    case 'new-evening':
-      board = <EveningForm key="new" overview={overview} onChanged={reload} />
-      break
     case 'not-found':
       board = (
         <>
@@ -47,7 +36,20 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
       board = <EveningLists overview={overview} />
   }
 
-  const dialogId = route.page === 'evening' || route.page === 'edit-evening' ? route.id : null
+  let dialog: { key: string; content: ReactNode } | null = null
+  if (route.page === 'new-evening') {
+    dialog = { key: 'new', content: <EveningForm overview={overview} onChanged={reload} /> }
+  } else if (route.page === 'evening' || route.page === 'edit-evening') {
+    dialog = {
+      key: route.id,
+      content:
+        route.page === 'edit-evening' ? (
+          <EveningForm key="edit" id={route.id} overview={overview} onChanged={reload} />
+        ) : (
+          <EveningPage key="view" id={route.id} overview={overview} onChanged={reload} />
+        ),
+    }
+  }
 
   return (
     <PhotoTable
@@ -66,15 +68,11 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
       }
       nearEnd={<TableOverview overview={overview} />}
       below={
-        <section className="pong-board" ref={boardRef} aria-label="Aftener">
+        <section className="pong-board" aria-label="Aftener">
           {board}
-          {dialogId && (
-            <EveningDialog key={dialogId} label="Aften" onClose={() => navigate(paths.evenings())}>
-              {route.page === 'edit-evening' ? (
-                <EveningForm key="edit" id={dialogId} overview={overview} onChanged={reload} />
-              ) : (
-                <EveningPage key="view" id={dialogId} overview={overview} onChanged={reload} />
-              )}
+          {dialog && (
+            <EveningDialog key={dialog.key} label="Aften" onClose={() => navigate(paths.evenings())}>
+              {dialog.content}
             </EveningDialog>
           )}
         </section>

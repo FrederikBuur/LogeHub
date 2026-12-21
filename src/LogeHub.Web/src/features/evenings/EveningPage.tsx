@@ -10,12 +10,6 @@ const deleteErrors: Record<string, string> = {
   evening_in_past: 'Aftenen er overstået og kan ikke slettes.',
 }
 
-export const backLink = (
-  <Link className="pong-link" href={paths.evenings()}>
-    ← Alle aftener
-  </Link>
-)
-
 /** One evening in the popup, with edit and delete. Past evenings cannot be deleted. */
 export function EveningPage({ id, overview, onChanged }: { id: string; overview: Overview; onChanged: () => void }) {
   const [confirming, setConfirming] = useState(false)
