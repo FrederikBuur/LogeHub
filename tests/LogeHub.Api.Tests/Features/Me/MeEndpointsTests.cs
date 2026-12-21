@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using LogeHub.Api.Features.Me;
+using LogeHub.Api.Features.Members;
+using Npgsql;
 
 namespace LogeHub.Api.Tests.Features.Me;
 
@@ -37,6 +39,43 @@ public sealed class MeEndpointsTests(ApiFactory api)
         var me = await client.GetFromJsonAsync<MeResponse>("/api/me", _ct);
 
         Assert.Equal(id, me!.Id);
+    }
+
+    [Fact]
+    public async Task Get_EmailInvitedAgainAfterUserWasDeleted_ReusesExistingMember()
+    {
+        var (oldUserId, oldClient) = await InvitedUserAsync();
+        var email = $"{oldUserId:N}@example.test";
+        await oldClient.PutAsJsonAsync("/api/me", new { name = "Frederik Bøye" }, _ct);
+
+        // The user is deleted in Supabase and the same email is invited again, which gives a new user id.
+        await api.ExecuteSqlAsync("DELETE FROM auth.users WHERE id = @id", new NpgsqlParameter("id", oldUserId));
+        var newUserId = Guid.NewGuid();
+        await api.AddSupabaseUserAsync(newUserId, invited: true);
+        var newClient = api.CreateClient().WithToken(TestTokens.For(newUserId, email));
+
+        var me = await newClient.GetFromJsonAsync<MeResponse>("/api/me", _ct);
+
+        Assert.Equal(new MeResponse(oldUserId, "Frederik Bøye", email), me);
+        var members = await newClient.GetFromJsonAsync<List<MemberResponse>>("/api/members", _ct);
+        Assert.Single(members!, m => m.Id == oldUserId);
+        Assert.DoesNotContain(members!, m => m.Id == newUserId);
+    }
+
+    [Fact]
+    public async Task Get_EmailInvitedAgain_OldUserNoLongerSignsIn()
+    {
+        var (oldUserId, oldClient) = await InvitedUserAsync();
+        await oldClient.GetAsync("/api/me", _ct);
+        await api.ExecuteSqlAsync("DELETE FROM auth.users WHERE id = @id", new NpgsqlParameter("id", oldUserId));
+        var newUserId = Guid.NewGuid();
+        await api.AddSupabaseUserAsync(newUserId, invited: true);
+        await api.CreateClient().WithToken(TestTokens.For(newUserId, $"{oldUserId:N}@example.test")).GetAsync("/api/me", _ct);
+
+        var response = await oldClient.GetAsync("/api/me", _ct);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.Equal("not_invited", await ProblemCodeAsync(response));
     }
 
     [Fact]

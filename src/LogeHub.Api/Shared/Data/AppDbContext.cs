@@ -17,8 +17,11 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             member.ToTable("members");
             member.HasKey(m => m.Id);
             member.Property(m => m.Id).HasColumnName("id").ValueGeneratedNever();
+            member.Property(m => m.UserId).HasColumnName("user_id");
+            member.HasIndex(m => m.UserId).IsUnique();
             member.Property(m => m.Name).HasColumnName("name").HasMaxLength(Member.NameMaxLength);
             member.Property(m => m.Email).HasColumnName("email").IsRequired();
+            member.HasIndex(m => m.Email).IsUnique();
             member.Property(m => m.CreatedAt).HasColumnName("created_at");
         });
 
