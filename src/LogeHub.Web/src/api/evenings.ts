@@ -6,6 +6,7 @@ export type Evening = {
   /** `YYYY-MM-DD`. */
   date: string
   theme: string
+  season: number
   host: Member
 }
 
@@ -13,6 +14,7 @@ export type EveningInput = {
   date: string | null
   hostMemberId: string | null
   theme: string
+  season: number | null
 }
 
 /** All evenings, ordered by date. */

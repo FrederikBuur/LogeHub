@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ApiError } from './api/client'
 import { getMe, type Me } from './api/me'
+import { Waiting } from './components/Waiting'
+import { BeerTable } from './features/auth/BeerTable'
 import { MessagePage } from './features/auth/MessagePage'
 import { NamePage } from './features/auth/NamePage'
 import { SignInPage } from './features/auth/SignInPage'
@@ -52,7 +54,8 @@ export default function App() {
 
   switch (meState.status) {
     case 'loading':
-      return null
+      // The API can take a few seconds to start from cold.
+      return <BeerTable nearEnd={<Waiting />} />
     case 'not-invited':
       return (
         <MessagePage
@@ -67,7 +70,7 @@ export default function App() {
       return meState.me.name === null ? (
         <NamePage onSaved={(me) => setMeState({ status: 'loaded', me })} />
       ) : (
-        <HomePage onSignOut={signOut} />
+        <HomePage me={meState.me} onSignOut={signOut} />
       )
   }
 }

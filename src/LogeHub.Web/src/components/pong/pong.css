@@ -478,3 +478,44 @@
 .pong-title:focus {
   outline: none;
 }
+
+/* Waiting for the API: a ball bouncing on the wood. */
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.waiting-ball {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #ededed 55%, #bcbcbc 100%);
+  box-shadow: 0 0.2rem 0.3rem rgb(0 0 0 / 0.35);
+  animation: waiting-bounce 0.7s cubic-bezier(0.33, 0, 0.66, 1) infinite alternate;
+}
+
+@keyframes waiting-bounce {
+  from {
+    transform: translateY(-0.6rem);
+  }
+  to {
+    transform: translateY(0.15rem) scale(1.08, 0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting-ball {
+    animation: none;
+  }
+}
+
+/* Signed-in pages: a header above the table and a board below it. */
+.pong-floor-page {
+  place-items: start center;
+  align-content: start;
+  gap: 1rem;
+}

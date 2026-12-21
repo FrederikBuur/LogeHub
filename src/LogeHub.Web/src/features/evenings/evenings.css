@@ -162,3 +162,205 @@ a.pong-link {
     transform: none;
   }
 }
+
+/* The header above the table, painted on the dark floor. */
+.site-header {
+  width: min(100%, 30rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.25rem 0;
+  color: var(--wood-light);
+}
+
+.site-logo {
+  color: var(--wood-light);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.site-user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.site-sign-out {
+  flex: none;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--wood-light);
+  border-radius: 999px;
+  background: none;
+  color: var(--wood-light);
+  font-weight: 600;
+}
+
+.site-sign-out:hover {
+  background: var(--wood-light);
+  color: var(--ink);
+}
+
+.site-logo:focus-visible,
+.site-sign-out:focus-visible {
+  outline: 3px solid var(--wood-light);
+  outline-offset: 3px;
+}
+
+/* The board below the table: a plank of the same wood, for lists and forms. */
+.pong-board {
+  width: min(100%, 30rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--grain), var(--wood);
+  box-shadow:
+    inset 0 0 0 0.3rem var(--ink),
+    0 1.5rem 3rem rgb(0 0 0 / 0.5);
+  scroll-margin-top: 1rem;
+}
+
+.evening-lists {
+  display: grid;
+  gap: 1rem 3rem;
+  width: 100%;
+}
+
+.evening-lists .evening-section {
+  margin-top: 0;
+  max-width: none;
+}
+
+@media (min-width: 56rem) {
+  .site-header,
+  .pong-board {
+    width: min(100%, 80rem);
+  }
+
+  .pong-board {
+    padding: 2rem 2.5rem 2.25rem;
+  }
+
+  .evening-lists {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* The season's rotation on the table. */
+.rotation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.rotation-summary {
+  margin: 0;
+  font-weight: 600;
+}
+
+.rotation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.2rem 1rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rotation-member {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+
+.rotation-mark {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  vertical-align: -0.2em;
+}
+
+.rotation-mark circle {
+  stroke-width: 2;
+}
+
+.rotation-mark path {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rotation-mark-held circle {
+  fill: var(--green-dark);
+  stroke: var(--green-dark);
+}
+
+.rotation-mark-held path {
+  stroke: #fff;
+}
+
+.rotation-mark-planned circle {
+  fill: #fbf3e4;
+  stroke: var(--green-dark);
+}
+
+.rotation-mark-planned path {
+  stroke: var(--green-dark);
+}
+
+.rotation-mark-not_held circle {
+  fill: none;
+  stroke: rgb(23 17 11 / 0.55);
+  stroke-dasharray: 3 2.4;
+}
+
+.rotation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.pong-warning {
+  margin: 0;
+  max-width: 34ch;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #f6dc8b;
+  border: 2px solid var(--ink);
+  font-weight: 500;
+}
+
+.pong-input-short {
+  max-width: 7rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

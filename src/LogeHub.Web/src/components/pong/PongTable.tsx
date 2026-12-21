@@ -20,6 +20,10 @@ type Props = {
   /** Whether the ball waits at the near end. */
   showBall?: boolean
   children?: ReactNode
+  /** Above the table, e.g. the signed-in header. */
+  header?: ReactNode
+  /** Below the table, e.g. the evening pages. */
+  below?: ReactNode
 }
 
 /**
@@ -27,10 +31,11 @@ type Props = {
  * the "LOGEN" banner across the middle and the page's content at the near end.
  * See docs/features/home-page.md and docs/features/sign-in-page.md.
  */
-export function PongTable({ pong, renderCup, rackLabel, rackMessage, nearEnd, showBall = true, children }: Props) {
+export function PongTable({ pong, renderCup, rackLabel, rackMessage, nearEnd, showBall = true, children, header, below }: Props) {
   let cupIndex = 0
   return (
-    <main className="pong-floor">
+    <main className={header || below ? 'pong-floor pong-floor-page' : 'pong-floor'}>
+      {header}
       <div className="pong-table" ref={pong.tableRef}>
         <div className="pong-rack" aria-label={rackLabel} aria-hidden={rackLabel ? undefined : true}>
           <svg className="pong-triangle pong-triangle-down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -83,6 +88,7 @@ export function PongTable({ pong, renderCup, rackLabel, rackMessage, nearEnd, sh
 
         {children}
       </div>
+      {below}
     </main>
   )
 }

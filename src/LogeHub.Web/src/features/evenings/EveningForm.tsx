@@ -1,74 +1,91 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
-import { createEvening, getEvening, updateEvening, type EveningInput } from '../../api/evenings'
+import { createEvening, updateEvening, type Evening, type EveningInput } from '../../api/evenings'
 import { getMembers, type Member } from '../../api/members'
+import { Waiting } from '../../components/Waiting'
 import { Link, navigate, paths } from '../../lib/router'
+import { backLink } from './EveningPage'
+import type { Overview } from './useOverview'
 
-type Field = 'date' | 'hostMemberId' | 'theme'
+type Field = 'date' | 'hostMemberId' | 'theme' | 'season'
 
 const fieldErrors: Record<Field, Record<string, string>> = {
   date: { required: 'Vælg en dato.', date_taken: 'Der er allerede en aften den dato.' },
   hostMemberId: { required: 'Vælg en vært.', not_found: 'Vælg en vært fra listen.' },
   theme: { required: 'Skriv et tema.', max_length: 'Temaet må højst være 100 tegn.' },
+  season: { required: 'Skriv en sæson.', min: 'Sæsonen skal være 1 eller mere.' },
 }
 
-const EVENING_NOT_FOUND = Symbol('evening not found')
-
-type Load = { status: 'loading' } | { status: 'not-found' } | { status: 'error' } | { status: 'ready' }
+type Props = { id?: string; overview: Overview; onChanged: () => void }
 
 /** Create an evening, or edit one when `id` is given. */
-export function EveningForm({ id }: { id?: string }) {
-  const [load, setLoad] = useState<Load>({ status: 'loading' })
-  const [members, setMembers] = useState<Member[]>([])
-  const [date, setDate] = useState('')
-  const [hostMemberId, setHostMemberId] = useState('')
-  const [theme, setTheme] = useState('')
+export function EveningForm({ id, overview, onChanged }: Props) {
+  const [members, setMembers] = useState<Member[] | 'error' | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    getMembers()
+      .then((m) => !cancelled && setMembers(m))
+      .catch(() => !cancelled && setMembers('error'))
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  if (overview.status === 'loading' || members === null) return <Waiting />
+  if (overview.status === 'error' || members === 'error') {
+    return (
+      <>
+        {backLink}
+        <h1 className="pong-title">Noget gik galt. Prøv igen.</h1>
+      </>
+    )
+  }
+
+  const evening = id ? overview.evenings.find((e) => e.id === id) : undefined
+  if (id && !evening) {
+    return (
+      <>
+        {backLink}
+        <h1 className="pong-title">Aftenen findes ikke.</h1>
+      </>
+    )
+  }
+
+  return (
+    <Fields
+      evening={evening}
+      members={members}
+      evenings={overview.evenings}
+      defaultSeason={overview.rotation.nextEveningSeason}
+      onChanged={onChanged}
+    />
+  )
+}
+
+type FieldsProps = {
+  evening: Evening | undefined
+  members: Member[]
+  evenings: Evening[]
+  defaultSeason: number
+  onChanged: () => void
+}
+
+function Fields({ evening, members, evenings, defaultSeason, onChanged }: FieldsProps) {
+  const [date, setDate] = useState(evening?.date ?? '')
+  const [hostMemberId, setHostMemberId] = useState(evening?.host.id ?? '')
+  const [theme, setTheme] = useState(evening?.theme ?? '')
+  const [season, setSeason] = useState(String(evening?.season ?? defaultSeason))
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
-  useEffect(() => {
-    let cancelled = false
-    // Only the evening itself can be "not found"; a 404 from the members list is an error.
-    const evening = id
-      ? getEvening(id).catch((e) => {
-          throw e instanceof ApiError && e.status === 404 ? EVENING_NOT_FOUND : e
-        })
-      : Promise.resolve(null)
-    Promise.all([getMembers(), evening])
-      .then(([members, evening]) => {
-        if (cancelled) return
-        setMembers(members)
-        if (evening) {
-          setDate(evening.date)
-          setHostMemberId(evening.host.id)
-          setTheme(evening.theme)
-        }
-        setLoad({ status: 'ready' })
-      })
-      .catch((e) => {
-        if (cancelled) return
-        setLoad({ status: e === EVENING_NOT_FOUND ? 'not-found' : 'error' })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [id])
-
-  const cancelHref = id ? paths.evening(id) : paths.evenings()
-  const title = id ? 'Rediger aften' : 'Ny aften'
-
-  if (load.status === 'loading') return <p className="pong-lead">Henter…</p>
-  if (load.status !== 'ready') {
-    return (
-      <>
-        <Link className="pong-link" href={paths.evenings()}>
-          ← Alle aftener
-        </Link>
-        <h1 className="pong-title">{load.status === 'not-found' ? 'Aftenen findes ikke.' : 'Noget gik galt. Prøv igen.'}</h1>
-      </>
-    )
-  }
+  // Hosting twice in a season is allowed, but worth a warning.
+  const seasonNumber = season === '' ? null : Number(season)
+  const hostsTwice =
+    hostMemberId !== '' &&
+    evenings.some((e) => e.host.id === hostMemberId && e.season === seasonNumber && e.id !== evening?.id)
+  const hostName = members.find((m) => m.id === hostMemberId)?.name
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -76,9 +93,10 @@ export function EveningForm({ id }: { id?: string }) {
     setErrors({})
     setFormError(null)
 
-    const input: EveningInput = { date: date || null, hostMemberId: hostMemberId || null, theme }
+    const input: EveningInput = { date: date || null, hostMemberId: hostMemberId || null, theme, season: seasonNumber }
     try {
-      const saved = id ? await updateEvening(id, input) : await createEvening(input)
+      const saved = evening ? await updateEvening(evening.id, input) : await createEvening(input)
+      onChanged()
       navigate(paths.evening(saved.id), { replace: true })
     } catch (e) {
       setSaving(false)
@@ -104,7 +122,8 @@ export function EveningForm({ id }: { id?: string }) {
     }
   }
 
-  const describedBy = (field: Field) => (errors[field] ? `${field}-error` : undefined)
+  const describedBy = (field: Field, extra?: string) =>
+    [errors[field] ? `${field}-error` : undefined, extra].filter(Boolean).join(' ') || undefined
   const fieldError = (field: Field) =>
     errors[field] && (
       <p id={`${field}-error`} className="pong-error" role="alert">
@@ -114,7 +133,7 @@ export function EveningForm({ id }: { id?: string }) {
 
   return (
     <>
-      <h1 className="pong-title">{title}</h1>
+      <h1 className="pong-title">{evening ? 'Rediger aften' : 'Ny aften'}</h1>
       <form onSubmit={handleSubmit} className="pong-form" noValidate>
         <label className="pong-label" htmlFor="date">
           Dato
@@ -139,7 +158,7 @@ export function EveningForm({ id }: { id?: string }) {
           value={hostMemberId}
           onChange={(e) => setHostMemberId(e.target.value)}
           aria-invalid={errors.hostMemberId !== undefined}
-          aria-describedby={describedBy('hostMemberId')}
+          aria-describedby={describedBy('hostMemberId', hostsTwice ? 'host-warning' : undefined)}
         >
           <option value="">Vælg vært</option>
           {members.map((member) => (
@@ -149,6 +168,11 @@ export function EveningForm({ id }: { id?: string }) {
           ))}
         </select>
         {fieldError('hostMemberId')}
+        {hostsTwice && (
+          <p id="host-warning" className="pong-warning">
+            {hostName} er allerede vært i sæson {seasonNumber}.
+          </p>
+        )}
 
         <label className="pong-label" htmlFor="theme">
           Tema
@@ -165,6 +189,22 @@ export function EveningForm({ id }: { id?: string }) {
         />
         {fieldError('theme')}
 
+        <label className="pong-label" htmlFor="season">
+          Sæson
+        </label>
+        <input
+          id="season"
+          type="number"
+          inputMode="numeric"
+          min={1}
+          className="pong-input pong-input-short"
+          value={season}
+          onChange={(e) => setSeason(e.target.value)}
+          aria-invalid={errors.season !== undefined}
+          aria-describedby={describedBy('season')}
+        />
+        {fieldError('season')}
+
         {formError && (
           <p className="pong-error" role="alert">
             {formError}
@@ -175,7 +215,7 @@ export function EveningForm({ id }: { id?: string }) {
           <button type="submit" className="pong-button" disabled={saving}>
             {saving ? 'Gemmer…' : 'Gem'}
           </button>
-          <Link className="pong-link" href={cancelHref}>
+          <Link className="pong-link" href={evening ? paths.evening(evening.id) : paths.evenings()}>
             Fortryd
           </Link>
         </div>

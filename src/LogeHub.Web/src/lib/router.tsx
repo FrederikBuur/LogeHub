@@ -33,7 +33,6 @@ const NAVIGATE_EVENT = 'logehub:navigate'
 export function navigate(path: string, { replace = false } = {}) {
   if (replace) window.history.replaceState(null, '', path)
   else window.history.pushState(null, '', path)
-  window.scrollTo(0, 0)
   window.dispatchEvent(new Event(NAVIGATE_EVENT))
 }
 

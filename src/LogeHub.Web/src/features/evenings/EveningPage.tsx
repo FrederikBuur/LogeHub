@@ -1,59 +1,46 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ApiError } from '../../api/client'
-import { deleteEvening, getEvening, type Evening } from '../../api/evenings'
+import { deleteEvening } from '../../api/evenings'
+import { Waiting } from '../../components/Waiting'
 import { formatDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
-
-type State = { status: 'loading' } | { status: 'not-found' } | { status: 'error' } | { status: 'loaded'; evening: Evening }
+import type { Overview } from './useOverview'
 
 const deleteErrors: Record<string, string> = {
   evening_in_past: 'Aftenen er overstået og kan ikke slettes.',
 }
 
+export const backLink = (
+  <Link className="pong-link" href={paths.evenings()}>
+    ← Alle aftener
+  </Link>
+)
+
 /** One evening, with edit and delete. Past evenings cannot be deleted. */
-export function EveningPage({ id }: { id: string }) {
-  const [state, setState] = useState<State>({ status: 'loading' })
+export function EveningPage({ id, overview, onChanged }: { id: string; overview: Overview; onChanged: () => void }) {
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
 
-  useEffect(() => {
-    let cancelled = false
-    getEvening(id)
-      .then((evening) => !cancelled && setState({ status: 'loaded', evening }))
-      .catch((e) => {
-        if (cancelled) return
-        setState({ status: e instanceof ApiError && e.status === 404 ? 'not-found' : 'error' })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [id])
-
-  const back = (
-    <Link className="pong-link" href={paths.evenings()}>
-      ← Alle aftener
-    </Link>
-  )
-
-  if (state.status === 'loading') return <p className="pong-lead">Henter aftenen…</p>
-  if (state.status !== 'loaded') {
+  if (overview.status === 'loading') return <Waiting text="Henter aftenen…" />
+  const evening = overview.status === 'loaded' ? overview.evenings.find((e) => e.id === id) : undefined
+  if (!evening) {
     return (
       <>
-        {back}
-        <h1 className="pong-title">{state.status === 'not-found' ? 'Aftenen findes ikke.' : 'Aftenen kunne ikke hentes.'}</h1>
+        {backLink}
+        <h1 className="pong-title">{overview.status === 'error' ? 'Aftenen kunne ikke hentes.' : 'Aftenen findes ikke.'}</h1>
       </>
     )
   }
 
-  const { evening } = state
   const canDelete = evening.date >= todayInDenmark()
 
   async function handleDelete() {
     setDeleting(true)
     setDeleteError(null)
     try {
-      await deleteEvening(evening.id)
+      await deleteEvening(id)
+      onChanged()
       navigate(paths.evenings(), { replace: true })
     } catch (e) {
       const code = e instanceof ApiError ? e.code : undefined
@@ -65,8 +52,10 @@ export function EveningPage({ id }: { id: string }) {
 
   return (
     <>
-      {back}
-      <p className="evening-kicker">{formatDanishDate(evening.date)}</p>
+      {backLink}
+      <p className="evening-kicker">
+        {formatDanishDate(evening.date)} · Sæson {evening.season}
+      </p>
       <h1 className="pong-title evening-theme">{evening.theme}</h1>
       <p className="pong-lead">
         Vært: <strong>{evening.host.name}</strong>
