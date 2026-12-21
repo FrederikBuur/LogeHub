@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react'
 
 const THROW_MS = 750
 
-export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** The refs the pong table needs, and a throw of its ball into a cup. Pass the result to `PongTable`. */
 export function usePongThrow() {

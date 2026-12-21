@@ -30,8 +30,6 @@ export function themeLabel(evening: Evening) {
 /** All evenings, ordered by date. */
 export const getEvenings = () => apiFetch<Evening[]>('/api/evenings')
 
-export const getEvening = (id: string) => apiFetch<Evening>(`/api/evenings/${id}`)
-
 export const createEvening = (input: EveningInput) =>
   apiFetch<Evening>('/api/evenings', { method: 'POST', body: JSON.stringify(input) })
 

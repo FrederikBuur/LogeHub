@@ -9,7 +9,7 @@ namespace LogeHub.Api.Features.Evenings;
 
 /// <summary>
 /// Updates an evening's date, host, season and theme. Past evenings can be edited too.
-/// A member who may not see the theme yet can change the rest; the theme is then kept as it is.
+/// A member who may not see the theme yet can change the rest, except moving the evening into the past; the theme is then kept as it is.
 /// Changing the host of an evening that has not been held clears the theme, so it cannot leak to the new host.
 /// </summary>
 public static class UpdateEvening
@@ -45,9 +45,10 @@ public static class UpdateEvening
             return ThemeErrors.NotAllowed();
         }
 
-        if (await evenings.IsDateTakenAsync(valid!.Date, exceptId: id, cancellationToken))
+        // Moving a secret evening into the past would show its theme to the member who moved it.
+        if (!mayEditTheme && valid.Date < today)
         {
-            return ErrorCodes.Problem(StatusCodes.Status409Conflict, ErrorCodes.DateTaken);
+            return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["date"] = [ValidationCodes.NotAllowed] });
         }
 
         evening.Date = valid.Date;
@@ -65,7 +66,7 @@ public static class UpdateEvening
         evening.Season = valid.Season;
         evening.UpdatedAt = timeProvider.GetUtcNow();
 
-        if (!await evenings.SaveAsync(evening, cancellationToken))
+        if (!await evenings.SaveAsync(cancellationToken))
         {
             return ErrorCodes.Problem(StatusCodes.Status409Conflict, ErrorCodes.DateTaken);
         }

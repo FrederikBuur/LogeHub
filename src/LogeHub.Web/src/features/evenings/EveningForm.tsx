@@ -10,7 +10,11 @@ import type { Overview } from './useOverview'
 type Field = 'date' | 'hostMemberId' | 'theme' | 'season'
 
 const fieldErrors: Record<Field, Record<string, string>> = {
-  date: { required: 'Vælg en dato.', date_taken: 'Der er allerede en aften den dato.' },
+  date: {
+    required: 'Vælg en dato.',
+    date_taken: 'Der er allerede en aften den dato.',
+    not_allowed: 'Kun værten kan flytte aftenen til en dato, der er gået.',
+  },
   hostMemberId: { required: 'Vælg en vært.', not_found: 'Vælg en vært fra listen.' },
   theme: { max_length: 'Temaet må højst være 100 tegn.', not_allowed: 'Kun værten kan sætte temaet, indtil aftenen er holdt.' },
   season: { required: 'Skriv en sæson.', min: 'Sæsonen skal være 1 eller mere.' },
