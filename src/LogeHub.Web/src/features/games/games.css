@@ -1,0 +1,26 @@
+/* The game rules pages: the list on the board and a game in the popup. Shares the evening styles. */
+
+.games-list {
+  width: 100%;
+}
+
+/* The rules keep their line breaks, as they were typed. */
+.game-rules {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.game-updated {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.game-rules-input {
+  min-height: 12rem;
+  resize: vertical;
+  line-height: 1.45;
+}
+

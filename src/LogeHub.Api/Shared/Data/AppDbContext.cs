@@ -1,4 +1,5 @@
 using LogeHub.Api.Shared.Evenings;
+using LogeHub.Api.Shared.Games;
 using LogeHub.Api.Shared.Members;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,6 +10,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Member> Members => Set<Member>();
 
     public DbSet<Evening> Evenings => Set<Evening>();
+
+    public DbSet<Game> Games => Set<Game>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -40,6 +43,23 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             evening.HasOne<Member>().WithMany().HasForeignKey(e => e.CreatedByMemberId).OnDelete(DeleteBehavior.Restrict);
             evening.Property(e => e.CreatedAt).HasColumnName("created_at");
             evening.Property(e => e.UpdatedAt).HasColumnName("updated_at");
+        });
+
+        modelBuilder.Entity<Game>(game =>
+        {
+            game.ToTable("games");
+            game.HasKey(g => g.Id);
+            game.Property(g => g.Id).HasColumnName("id").ValueGeneratedNever();
+            // Unique ignoring case: a unique index on lower(name), created in the migration, since EF Core cannot model it.
+            game.Property(g => g.Name).HasColumnName("name").HasMaxLength(Game.NameMaxLength);
+            game.Property(g => g.Players).HasColumnName("players").HasMaxLength(Game.PlayersMaxLength);
+            game.Property(g => g.Rules).HasColumnName("rules").HasMaxLength(Game.RulesMaxLength);
+            game.Property(g => g.CreatedByMemberId).HasColumnName("created_by_member_id");
+            game.HasOne<Member>().WithMany().HasForeignKey(g => g.CreatedByMemberId).OnDelete(DeleteBehavior.Restrict);
+            game.Property(g => g.CreatedAt).HasColumnName("created_at");
+            game.Property(g => g.UpdatedByMemberId).HasColumnName("updated_by_member_id");
+            game.HasOne(g => g.UpdatedBy).WithMany().HasForeignKey(g => g.UpdatedByMemberId).OnDelete(DeleteBehavior.Restrict);
+            game.Property(g => g.UpdatedAt).HasColumnName("updated_at");
         });
     }
 }

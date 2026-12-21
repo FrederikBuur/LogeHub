@@ -25,3 +25,15 @@ export function formatDanishDate(date: string) {
 export function todayInDenmark() {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Copenhagen' }).format(new Date())
 }
+
+const danishDay = new Intl.DateTimeFormat('da-DK', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Copenhagen',
+})
+
+/** The day of an ISO timestamp in Danish time, e.g. "21. december 2026". */
+export function formatDanishDay(timestamp: string) {
+  return danishDay.format(new Date(timestamp))
+}

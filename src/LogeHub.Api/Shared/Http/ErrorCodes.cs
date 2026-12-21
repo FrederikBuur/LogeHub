@@ -13,6 +13,7 @@ public static class ErrorCodes
     public const string NameAlreadySet = "name_already_set";
     public const string DateTaken = "date_taken";
     public const string EveningInPast = "evening_in_past";
+    public const string NameTaken = "name_taken";
 
     public static ProblemHttpResult Problem(int statusCode, string code) =>
         TypedResults.Problem(statusCode: statusCode, extensions: new Dictionary<string, object?> { ["code"] = code });

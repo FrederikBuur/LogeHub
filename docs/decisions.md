@@ -44,6 +44,10 @@ Format: **Decision** (date). Reason. Link to details, if any.
 - **A dark theme of very dark green-greys, with one palette** (2026-12-21). Pure black felt heavy and a light page felt off; very dark green-greys let the wood and green table stand out. The lists and popups sit on plain dark cards without wood grain. All colours are CSS variables in `index.css`, documented in [`PRODUCT.md`](../PRODUCT.md) under "Colours".
 - **Show a waiting state during the API's cold start** (2026-12-21). The API scales to zero, so the first request can take seconds. The table renders at once with "Henter…", and explains after 3 seconds that the server is waking up.
 
+## Game rules
+
+- **Game rules are stored in the database and every member can edit them** (2026-12-21). House rules change at the table, so all six should be able to fix them without a commit. One plain list sorted by name, no types or grouping, since there will only be a handful of games. Plain text with line breaks rather than Markdown, to avoid a package. "Last edited by" instead of an edit history. See [game-rules.md](features/game-rules.md).
+
 ## Hosting and cost
 
 - **Free tiers only, with a budget alert** (2026-12-18). It is a hobby site for six people. A budget on the resource group sends an email as soon as actual cost exceeds 0. See [foundation.md](features/foundation.md), Part 2.
