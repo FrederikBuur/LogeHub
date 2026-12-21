@@ -20,9 +20,10 @@ The work is split in two parts. **Part 1** is built first; **Part 2** follows on
 **Member**
 | Field | Type | Notes |
 |---|---|---|
-| Id | uuid | PK, the Supabase user id (`sub` in the token) |
+| Id | uuid | PK, the member's own id. Set to the Supabase user id when the member is created, and never changed |
+| UserId | uuid | Unique. The Supabase user id (`sub` in the token) |
 | Name | text | Full name. Empty until the member enters it on first sign-in |
-| Email | text | From the token, for display and reference |
+| Email | text | Unique. From the token, for display and reference |
 | CreatedAt | timestamptz | Set by the backend |
 
 - The table is created by an EF Core migration. There is no member seed data in the repository.
@@ -38,6 +39,7 @@ The work is split in two parts. **Part 1** is built first; **Part 2** follows on
 - The frontend signs in with a magic link through `supabase-js` and sends the Supabase access token as `Authorization: Bearer <token>`.
 - The API validates the token's signature, issuer, audience and expiry against the Supabase project (local or hosted, from configuration).
 - On a member's first API call, the API creates their member row, but only if the Supabase user was invited (`auth.users.invited_at` is set). This is a second line of defense in case sign-up is ever enabled by mistake.
+- If the Supabase user is deleted and the same email is invited again, Supabase gives it a new user id. On that user's first API call, the API finds the existing member by email and links it to the new user id, instead of creating a second member. The name and the member's evenings are kept.
   - No or invalid token → `401`.
   - Valid token, but the user was not invited → `403`.
 - Every endpoint under `/api` requires a member, except where a spec says otherwise.
