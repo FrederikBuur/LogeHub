@@ -1,6 +1,6 @@
 # Feature: Game rules
 
-**Status:** 🔨 In progress
+**Status:** ✅ Done
 
 ## Purpose
 One place for the rules of the games the lodge plays at its evenings: card games, dice games and beer pong. When a game starts and someone asks "how did we play this again?", the answer, including the lodge's own house rules, is on the site.
@@ -26,7 +26,7 @@ Sign-in, member check and the 401/403/`name_required` behaviour from [foundation
 | CreatedAt / UpdatedAt | timestamptz | Set by the backend |
 | CreatedByMemberId / UpdatedByMemberId | uuid | FK → Member |
 
-The rules are plain text with line breaks, not Markdown, so no Markdown package is needed. Lines starting with "- " are shown as they are.
+The rules are plain text with line breaks, not Markdown, so no Markdown package is needed. Lines starting with "- " are shown as they are. The unique name is a unique index on `lower(name)`, created in the migration with SQL, since EF Core cannot model an index on an expression.
 
 ## API
 | Method | Route | Description |
@@ -58,12 +58,12 @@ UI text is in Danish. The header gets a link "Spilleregler" next to "Logen". The
 Mobile-friendly, since the rules will mostly be read on a phone at the table.
 
 ## Acceptance criteria
-- [ ] A member can see the list of games and open a game's rules.
-- [ ] A member can create, edit and delete a game.
-- [ ] Two games cannot have the same name.
-- [ ] Missing or too long fields are rejected with clear Danish error messages.
-- [ ] Integration tests (Testcontainers) cover CRUD, validation, the unique name, 401, 403 and 404.
-- [ ] The pages work on mobile.
+- [x] A member can see the list of games and open a game's rules.
+- [x] A member can create, edit and delete a game.
+- [x] Two games cannot have the same name.
+- [x] Missing or too long fields are rejected with clear Danish error messages.
+- [x] Integration tests (Testcontainers) cover CRUD, validation, the unique name, 401, 403 and 404.
+- [x] The pages work on mobile.
 
 ## Out of scope (later, see backlog)
 - Which games were played on an evening, and who won ("Games and activities" in the backlog).

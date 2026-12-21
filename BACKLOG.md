@@ -8,7 +8,7 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 
 ## 📋 Next
-- 🔨 **Game rules:** a list of the games the lodge plays (card games, dice games, beer pong) with their rules and house rules, which every member can add, edit and delete. Spec: [docs/features/game-rules.md](docs/features/game-rules.md)
+Pick the next feature from the ideas below.
 
 ## 💡 Ideas
 - **Voting:** best evening, food and game of the year
@@ -24,6 +24,7 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Game rules:** a list of the games the lodge plays (card games, dice games, beer pong) with their rules and house rules, which every member can add, edit and delete. Spec: [docs/features/game-rules.md](docs/features/game-rules.md)
 - **Host rotation:** a season number on each evening, and the current season's held, planned and missing hosts on the table. Spec: [docs/features/host-rotation.md](docs/features/host-rotation.md)
 - **Evenings:** overview, evening page, create, edit and delete evenings (date, host, theme) at the near end of the beer pong table. One evening per date, and past evenings cannot be deleted. Spec: [docs/features/evenings.md](docs/features/evenings.md)
 - **Sign-in page:** sign-in, "check your mail", name and error pages on the beer pong table, with clearer errors and states. Spec: [docs/features/sign-in-page.md](docs/features/sign-in-page.md)
