@@ -14,9 +14,9 @@ export function EveningLists({ overview }: { overview: Overview }) {
   if (overview.evenings.length === 0) return <p className="pong-lead">Ingen aftener endnu.</p>
 
   const today = todayInDenmark()
-  // The API sorts by date, ascending, so each season's evenings stay in date order.
+  // The API sorts by date, ascending; reversed, each season lists its latest evening first.
   const seasons = new Map<number, Evening[]>()
-  for (const evening of overview.evenings) {
+  for (const evening of [...overview.evenings].reverse()) {
     seasons.set(evening.season, [...(seasons.get(evening.season) ?? []), evening])
   }
   const newestFirst = [...seasons.entries()].sort(([a], [b]) => b - a)
