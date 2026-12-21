@@ -84,8 +84,10 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
   const hostName = members.find((m) => m.id === hostMemberId)?.name
 
   // The theme is the host's secret until the day after the evening. The API enforces this too.
+  // A new host of an upcoming evening picks their own theme; the API clears the old one.
+  const resetsTheme = evening !== undefined && hostMemberId !== evening.host.id && evening.date >= todayInDenmark()
   const canSetTheme = evening
-    ? !evening.themeHidden
+    ? !evening.themeHidden && !resetsTheme
     : hostMemberId === meId || (date !== '' && date < todayInDenmark())
 
   async function handleSubmit(event: FormEvent) {
@@ -199,7 +201,11 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
         ) : (
           <>
             <span className="pong-label">Tema</span>
-            <p className="pong-lead">Temaet er hemmeligt, indtil aftenen er holdt. Kun værten kan sætte det.</p>
+            <p className="pong-lead">
+              {resetsTheme
+                ? 'Temaet nulstilles, så den nye vært kan vælge sit eget.'
+                : 'Temaet er hemmeligt, indtil aftenen er holdt. Kun værten kan sætte det.'}
+            </p>
           </>
         )}
         {fieldError('theme')}

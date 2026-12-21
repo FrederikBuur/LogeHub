@@ -10,6 +10,7 @@ namespace LogeHub.Api.Features.Evenings;
 /// <summary>
 /// Updates an evening's date, host, season and theme. Past evenings can be edited too.
 /// A member who may not see the theme yet can change the rest; the theme is then kept as it is.
+/// Changing the host of an evening that has not been held clears the theme, so it cannot leak to the new host.
 /// </summary>
 public static class UpdateEvening
 {
@@ -37,7 +38,9 @@ public static class UpdateEvening
         var memberId = currentMember.Member.Id;
         var today = DanishTime.Today(timeProvider);
         var mayEditTheme = evening.IsThemeVisibleTo(memberId, today);
-        if (!mayEditTheme && valid!.Theme is not null)
+        // A new host of a secret evening picks their own theme, so the old one cannot leak to them.
+        var resetTheme = valid!.Host.Id != evening.HostMemberId && evening.Date >= today;
+        if ((!mayEditTheme || resetTheme) && valid.Theme is not null)
         {
             return ThemeErrors.NotAllowed();
         }
@@ -50,7 +53,11 @@ public static class UpdateEvening
         evening.Date = valid.Date;
         evening.HostMemberId = valid.Host.Id;
         evening.Host = valid.Host;
-        if (mayEditTheme)
+        if (resetTheme)
+        {
+            evening.Theme = null;
+        }
+        else if (mayEditTheme)
         {
             evening.Theme = valid.Theme;
         }

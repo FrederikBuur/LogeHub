@@ -51,6 +51,7 @@ Rules:
   - The API returns `"theme": null, "themeHidden": true` to everyone but the host. The UI shows "Hemmeligt tema".
   - Only the host can set or change the theme. Sending a theme for a secret evening you do not host returns 400 with `theme: ["not_allowed"]`. Without a theme, an update keeps the existing one, so others can still change the date, host and season.
   - Anyone can create an evening for another host, without a theme. The host sees "Intet tema endnu" until they set one.
+  - Changing the host of an evening that has not been held clears its theme, so the old host's theme cannot leak to the new host. A theme sent along with the host change returns 400 `not_allowed`; the new host sets their own.
   Whether a member may see and set the theme is decided by the evening's stored host and date on update, and by the requested host and date on create.
 
 Evening response: `{ "id": "…", "date": "2026-03-14", "theme": "…", "themeHidden": false, "season": 2, "host": { "id": "…", "name": "Frederik Buur" } }`. Members response: `[{ "id": "…", "name": "…" }]`, sorted by name.

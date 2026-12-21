@@ -81,15 +81,15 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var created = await CreateAsync(client, FutureDate(), creatorId, "Før");
         var newDate = FutureDate();
 
-        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = newDate, hostMemberId = newHostId, theme = "Efter", season = 1 }, _ct);
+        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = newDate, hostMemberId = newHostId, season = 1 }, _ct);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        // The new host's theme is their secret now, so the creator no longer sees it.
+        // A new host picks their own theme, and it is their secret, so the creator no longer sees it.
         var expected = new EveningResponse(created.Id, newDate, null, true, 1, new MemberResponse(newHostId, "Frederik Bøye"));
         Assert.Equal(expected, await response.Content.ReadFromJsonAsync<EveningResponse>(_ct));
         Assert.Equal(expected, await client.GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct));
         var newHostView = await (await api.ClientForAsync(newHostId, _ct)).GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct);
-        Assert.Equal("Efter", newHostView!.Theme);
+        Assert.Equal((null, false), (newHostView!.Theme, newHostView.ThemeHidden));
     }
 
     [Fact]
@@ -277,6 +277,36 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         Assert.Equal(HttpStatusCode.OK, withoutTheme.StatusCode);
         var hostView = await host.GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct);
         Assert.Equal(("Hemmeligt", newDate, 2), (hostView!.Theme, hostView.Date, hostView.Season));
+    }
+
+    [Fact]
+    public async Task Update_NewHostOfUpcomingEvening_ClearsThemeAndRejectsTheme()
+    {
+        var (hostId, host) = await api.CreateMemberAsync("Frederik Larsen", _ct);
+        var (newHostId, newHost) = await api.CreateMemberAsync("Frederik Bæk", _ct);
+        var created = await CreateAsync(host, FutureDate(), hostId, "Gammel vært");
+
+        var withTheme = await host.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = newHostId, theme = "Til ny vært", season = 1 }, _ct);
+        var withoutTheme = await host.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = newHostId, season = 1 }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, withTheme.StatusCode);
+        Assert.Equal(["not_allowed"], (await ValidationErrorsAsync(withTheme))["theme"]);
+        Assert.Equal(HttpStatusCode.OK, withoutTheme.StatusCode);
+        var newHostView = await newHost.GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct);
+        Assert.Null(newHostView!.Theme);
+    }
+
+    [Fact]
+    public async Task Update_NewHostOfHeldEvening_KeepsTheme()
+    {
+        var (hostId, host) = await api.CreateMemberAsync("Frederik Larsen", _ct);
+        var (newHostId, _) = await api.CreateMemberAsync("Frederik Bæk", _ct);
+        var created = await CreateAsync(host, PastDate(), hostId, "Afholdt");
+
+        var response = await host.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date, hostMemberId = newHostId, theme = "Afholdt", season = 1 }, _ct);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("Afholdt", (await response.Content.ReadFromJsonAsync<EveningResponse>(_ct))!.Theme);
     }
 
     [Fact]
