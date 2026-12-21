@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace LogeHub.Api.Shared.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261221125139_AddMemberUserId")]
-    partial class AddMemberUserId
+    [Migration("20261221134109_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
