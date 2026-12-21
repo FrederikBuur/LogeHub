@@ -425,3 +425,65 @@ a.pong-link {
   border-color: #17110b;
   color: #17110b;
 }
+
+/* Seasons in the list, each one expandable. */
+.evening-lists {
+  gap: 0;
+}
+
+.evening-season + .evening-season {
+  border-top: 1px solid rgb(127 127 127 / 0.3);
+}
+
+.evening-season-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.25rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.evening-season-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that turns when the season opens. */
+.evening-season-summary::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease-out;
+}
+
+.evening-season[open] > .evening-season-summary::before {
+  transform: rotate(45deg);
+}
+
+.evening-season-count {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.evening-season-summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+.evening-season .evening-list {
+  margin: 0 0 0.75rem 1.25rem;
+}
+
+.evening-row-upcoming {
+  color: #7fd394;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evening-season-summary::before {
+    transition: none;
+  }
+}
