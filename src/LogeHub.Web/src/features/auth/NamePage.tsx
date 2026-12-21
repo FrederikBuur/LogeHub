@@ -9,7 +9,7 @@ const nameErrors: Record<string, string> = {
 }
 
 /** Shown on first sign-in, until the member has entered their full name. */
-export function NamePage({ onSaved }: { onSaved: (me: Me) => void }) {
+export function NamePage({ onSaved, onSignOut }: { onSaved: (me: Me) => void; onSignOut: () => void }) {
   const [name, setNameValue] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -30,6 +30,7 @@ export function NamePage({ onSaved }: { onSaved: (me: Me) => void }) {
 
   return (
     <BeerTable
+      onSignOut={onSignOut}
       nearEnd={
         <>
           <h1 className="pong-title">Hvad hedder du?</h1>

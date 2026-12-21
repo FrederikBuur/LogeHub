@@ -154,62 +154,7 @@ a.pong-link {
   }
 }
 
-/* The header above the table, on the dark page. */
-.site-header {
-  width: min(100%, 30rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.25rem 0.25rem 0;
-  color: var(--card-ink);
-}
-
-.site-logo {
-  color: var(--wood-light);
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.site-user {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-width: 0;
-}
-
-.site-user-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  opacity: 0.85;
-}
-
-.site-sign-out {
-  flex: none;
-  padding: 0.4rem 0.9rem;
-  border: 2px solid var(--card-ink);
-  border-radius: 999px;
-  background: none;
-  color: var(--card-ink);
-  font-weight: 600;
-}
-
-.site-sign-out:hover {
-  background: var(--card-ink);
-  color: var(--floor);
-}
-
-.site-logo:focus-visible,
-.site-sign-out:focus-visible {
-  outline: 3px solid var(--card-ink);
-  outline-offset: 3px;
-}
-
-/* Tabs at the top of the board: "Aftener" (the default) and "Spilleregler", with the tab's action on the right. */
+/* Tabs at the top of the board: "Aftener" (the default) and "Spilleregler". */
 .board-tabs {
   display: flex;
   align-items: center;
@@ -224,13 +169,6 @@ a.pong-link {
   display: flex;
   align-self: flex-end;
   gap: 1.5rem;
-}
-
-.pong-button.board-tabs-action {
-  flex: none;
-  margin: 0 0 0.5rem;
-  padding: 0.45rem 1.1rem;
-  font-size: 0.95rem;
 }
 
 .board-tab {
@@ -280,7 +218,6 @@ a.pong-link {
 }
 
 @media (min-width: 56rem) {
-  .site-header,
   .pong-board {
     width: min(100%, 80rem);
   }
@@ -519,5 +456,28 @@ a.pong-link {
 @media (prefers-reduced-motion: reduce) {
   .evening-season-summary::before {
     transition: none;
+  }
+}
+
+/* "Ny aften" / "Nyt spil": floats in the bottom right corner, lined up with the board's right edge on wide screens. */
+.pong-button.board-add {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 10;
+  margin: 0;
+  padding: 0.85rem 1.4rem;
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.5);
+}
+
+/* Room below the board, so the button never covers the last row. */
+.pong-floor-page:has(.board-add) {
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 56rem) {
+  .pong-button.board-add {
+    right: max(2rem, calc((100vw - 80rem) / 2 + 1.25rem));
+    bottom: 2rem;
   }
 }

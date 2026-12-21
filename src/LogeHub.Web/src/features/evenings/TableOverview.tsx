@@ -5,7 +5,7 @@ import { Link, paths } from '../../lib/router'
 import { RotationStatus } from './RotationStatus'
 import type { Overview } from './useOverview'
 
-/** The near end of the table: the next evening, the season's rotation and "Ny aften". */
+/** The near end of the table: the next evening, and the season's rotation. "Ny aften" floats over the page (see HomePage). */
 export function TableOverview({ overview }: { overview: Overview }) {
   if (overview.status === 'loading') return <Waiting text="Henter aftener…" />
   if (overview.status === 'error') {
@@ -37,10 +37,6 @@ export function TableOverview({ overview }: { overview: Overview }) {
       )}
 
       <RotationStatus rotation={overview.rotation} />
-
-      <Link className="pong-button" href={paths.newEvening()}>
-        Ny aften
-      </Link>
     </>
   )
 }

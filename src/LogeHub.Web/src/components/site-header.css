@@ -1,0 +1,70 @@
+/* The header above the table, on every page. It stays at the top while the page scrolls. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  width: min(100%, 30rem);
+  /* The same height signed in and out, so the table does not move. */
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.25rem;
+  color: var(--card-ink);
+  /* The floor colour reaches the screen edges, so the page scrolls out of sight beneath it. */
+  background: var(--floor);
+  box-shadow: 0 0 0 100vmax var(--floor);
+  clip-path: inset(0 -100vmax);
+}
+
+.site-logo {
+  color: var(--wood-light);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.site-user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.site-sign-out {
+  flex: none;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--card-ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--card-ink);
+  font-weight: 600;
+}
+
+.site-sign-out:hover {
+  background: var(--card-ink);
+  color: var(--floor);
+}
+
+.site-logo:focus-visible,
+.site-sign-out:focus-visible {
+  outline: 3px solid var(--card-ink);
+  outline-offset: 3px;
+}
+
+@media (min-width: 56rem) {
+  .site-header {
+    width: min(100%, 80rem);
+  }
+}

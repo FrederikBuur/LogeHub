@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { PongTable } from '../../components/pong/PongTable'
 import { usePongThrow, type PongThrow } from '../../components/pong/usePongThrow'
+import { SiteHeader } from '../../components/SiteHeader'
 
 type Props = {
   nearEnd: ReactNode
@@ -8,17 +9,20 @@ type Props = {
   pong?: PongThrow
   /** The cup the ball landed in, if any. */
   hitCup?: number | null
+  /** Signed in: the header shows "Log ud". */
+  onSignOut?: () => void
 }
 
 /**
  * The pong table before the game: the cups are full of beer, and the photos wait until you are signed in.
  * Used by the sign-in pages. See docs/features/sign-in-page.md.
  */
-export function BeerTable({ nearEnd, pong, hitCup = null }: Props) {
+export function BeerTable({ nearEnd, pong, hitCup = null, onSignOut }: Props) {
   const ownPong = usePongThrow()
   return (
     <PongTable
       pong={pong ?? ownPong}
+      header={<SiteHeader onSignOut={onSignOut} />}
       renderCup={(index, ref) => (
         <div className="pong-cup pong-cup-beer" ref={ref}>
           {index === hitCup && <span className="pong-cup-ball" />}
