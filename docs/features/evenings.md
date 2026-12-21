@@ -58,11 +58,11 @@ Evening response: `{ "id": "…", "date": "2026-03-14", "theme": "…", "themeHi
 ## Pages
 UI text is in Danish; the Danish strings to use are shown in quotes.
 
-The page has three parts on a light, warm grey background (changed 2026-12-21):
+The page has three parts on a very dark green-grey background, never pure black (changed 2026-12-21):
 - **Header:** "Logen" on the left (links home), the member's full name and "Log ud" on the right.
 - **The beer pong table:** the photos in the cups, and at the near end only overview data: the next evening ("Næste aften"), the host rotation status (see [host-rotation.md](host-rotation.md)) and "Ny aften".
-- **Below the table:** a plain off-white card with the evening lists in one column.
-- **Popup:** clicking an evening (the "Næste aften" card or a row) opens it in a popup (a plain off-white card), and editing happens in the same popup. "Ny aften" opens the create form in a popup too. It closes with "Luk", Escape or a click outside it, and the lists stay behind it.
+- **Below the table:** a plain dark card with light text, with the evening lists in one column.
+- **Popup:** clicking an evening (the "Næste aften" card or a row) opens it in a popup (a plain dark card), and editing happens in the same popup. "Ny aften" opens the create form in a popup too. It closes with "Luk", Escape or a click outside it, and the lists stay behind it.
 
 The header and table stay in place when moving between the pages below, so the photos do not reload.
 
