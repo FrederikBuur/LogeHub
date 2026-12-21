@@ -2,8 +2,8 @@
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   color: #1f2328;
-  /* The dark floor around the pong table, so there is no white flash before it renders. */
-  background: #120e0b;
+  /* The light page around the pong table (--floor in pong.css), so there is no flash before it renders. */
+  background: #ecebe7;
   -webkit-text-size-adjust: 100%;
 }
 

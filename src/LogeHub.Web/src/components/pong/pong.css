@@ -30,7 +30,9 @@
   --green-dark: #17672c;
   --cup-red: #d3262e;
   --cup-red-dark: #8c1219;
-  --floor: #120e0b;
+  /* The page around the table, and the plain cards for lists and popups. */
+  --floor: #ecebe7;
+  --card: #fdfcfa;
   --cup: min(20.5vw, 6.75rem);
   /* Wood grain, drawn with SVG noise stretched along the board. Runs down the table on phones. */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.07 0.0035' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.22 0 0 0 0 0.07 2.6 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
@@ -39,8 +41,7 @@
   display: grid;
   place-items: center;
   padding: 0.5rem;
-  /* A lamp above the table in an otherwise dark room. */
-  background: radial-gradient(ellipse at 50% 40%, #2b221b 0%, var(--floor) 70%);
+  background: var(--floor);
   color: var(--ink);
   font-family: 'Jost', system-ui, sans-serif;
 }
@@ -65,8 +66,8 @@
   border-radius: 0.5rem;
   background: var(--grain), var(--wood);
   box-shadow:
-    0 2rem 4rem rgb(0 0 0 / 0.6),
-    0 0.5rem 1rem rgb(0 0 0 / 0.4);
+    0 1.5rem 3rem rgb(23 17 11 / 0.22),
+    0 0.4rem 0.8rem rgb(23 17 11 / 0.18);
 }
 
 /* The black band sprayed just inside the green edge, with soft spray-paint edges. */
