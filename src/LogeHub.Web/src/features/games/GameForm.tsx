@@ -44,9 +44,11 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
 
     const input = { name, players, rules }
     try {
-      const saved = game ? await updateGame(game.id, input) : await createGame(input)
+      if (game) await updateGame(game.id, input)
+      else await createGame(input)
       onChanged()
-      navigate(paths.game(saved.id), { replace: true })
+      // Back to the list, which shows the change; the popup closes.
+      navigate(paths.games(), { replace: true })
     } catch (e) {
       setSaving(false)
       if (!(e instanceof ApiError)) {
