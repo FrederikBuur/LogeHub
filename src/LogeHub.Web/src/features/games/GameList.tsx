@@ -2,13 +2,10 @@ import { Waiting } from '../../components/Waiting'
 import { Link, paths } from '../../lib/router'
 import type { Games } from './useGames'
 
-/** Below the table, under the "Spilleregler" tab: all games in one list, sorted by name, with "Nyt spil". */
+/** Below the table, under the "Spilleregler" tab: all games in one list, sorted by name, "Nyt spil" sits in the tab row (see HomePage). */
 export function GameList({ games }: { games: Games }) {
   return (
     <>
-      <Link className="pong-button" href={paths.newGame()}>
-        Nyt spil
-      </Link>
       {games.status === 'loading' ? (
         <Waiting text="Henter spil…" />
       ) : games.status === 'error' ? (

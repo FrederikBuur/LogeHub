@@ -87,14 +87,21 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
       below={
         <section className="pong-board" aria-label={onGames ? 'Spilleregler' : 'Aftener'}>
           {route.page !== 'not-found' && (
-            <nav className="board-tabs" aria-label="Sider">
-              <Link className="board-tab" href={paths.evenings()} aria-current={onGames ? undefined : 'page'}>
-                Aftener
-              </Link>
-              <Link className="board-tab" href={paths.games()} aria-current={onGames ? 'page' : undefined}>
-                Spilleregler
-              </Link>
-            </nav>
+            <div className="board-tabs">
+              <nav className="board-tabs-links" aria-label="Sider">
+                <Link className="board-tab" href={paths.evenings()} aria-current={onGames ? undefined : 'page'}>
+                  Aftener
+                </Link>
+                <Link className="board-tab" href={paths.games()} aria-current={onGames ? 'page' : undefined}>
+                  Spilleregler
+                </Link>
+              </nav>
+              {onGames && (
+                <Link className="pong-button board-tabs-action" href={paths.newGame()}>
+                  Nyt spil
+                </Link>
+              )}
+            </div>
           )}
           {board}
           {dialog && (

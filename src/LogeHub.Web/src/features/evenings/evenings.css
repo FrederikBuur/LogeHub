@@ -209,14 +209,28 @@ a.pong-link {
   outline-offset: 3px;
 }
 
-/* Tabs at the top of the board: "Aftener" (the default) and "Spilleregler". */
+/* Tabs at the top of the board: "Aftener" (the default) and "Spilleregler", with the tab's action on the right. */
 .board-tabs {
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   width: 100%;
-  max-width: 40rem;
   margin-bottom: 0.25rem;
   border-bottom: 1px solid var(--line);
+}
+
+.board-tabs-links {
+  display: flex;
+  align-self: flex-end;
+  gap: 1.5rem;
+}
+
+.pong-button.board-tabs-action {
+  flex: none;
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.95rem;
 }
 
 .board-tab {
