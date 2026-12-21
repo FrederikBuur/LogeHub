@@ -1,0 +1,64 @@
+/* The game rules pages: the list on the board and a game in the popup. Shares the evening styles. */
+
+.games-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  width: 100%;
+  max-width: 40rem;
+}
+
+.games-list {
+  width: 100%;
+  max-width: 40rem;
+}
+
+/* The rules keep their line breaks, as they were typed. */
+.game-rules {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.game-updated {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.game-rules-input {
+  min-height: 12rem;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+/* The header's links: "Logen" (home) and "Spilleregler". */
+.site-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.site-nav-link {
+  color: var(--card-ink);
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.site-nav-link:hover,
+.site-nav-link[aria-current='page'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.site-nav-link:focus-visible {
+  outline: 3px solid var(--card-ink);
+  outline-offset: 3px;
+}
