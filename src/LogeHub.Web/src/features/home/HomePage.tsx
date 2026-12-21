@@ -20,21 +20,17 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
   const route = useRoute()
   const { overview, reload } = useOverview()
 
-  let board
-  switch (route.page) {
-    case 'not-found':
-      board = (
-        <>
-          <h1 className="pong-title">Siden findes ikke.</h1>
-          <Link className="pong-link" href={paths.evenings()}>
-            ← Alle aftener
-          </Link>
-        </>
-      )
-      break
-    default:
-      board = <EveningLists overview={overview} />
-  }
+  const board =
+    route.page === 'not-found' ? (
+      <>
+        <h1 className="pong-title">Siden findes ikke.</h1>
+        <Link className="pong-link" href={paths.evenings()}>
+          ← Alle aftener
+        </Link>
+      </>
+    ) : (
+      <EveningLists overview={overview} />
+    )
 
   let dialog: { key: string; content: ReactNode } | null = null
   if (route.page === 'new-evening') {

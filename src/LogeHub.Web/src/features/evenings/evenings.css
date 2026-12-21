@@ -79,15 +79,6 @@ a.pong-link {
   font-weight: 500;
 }
 
-.evening-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  width: 100%;
-  max-width: 26rem;
-  margin-top: 0.5rem;
-}
-
 .evening-list {
   margin: 0;
   padding: 0;
@@ -237,11 +228,6 @@ a.pong-link {
   gap: 1rem;
   width: 100%;
   max-width: 40rem;
-}
-
-.evening-lists .evening-section {
-  margin-top: 0;
-  max-width: none;
 }
 
 @media (min-width: 56rem) {

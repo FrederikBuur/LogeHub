@@ -34,11 +34,6 @@ public static class CreateEvening
             return ThemeErrors.NotAllowed();
         }
 
-        if (await evenings.IsDateTakenAsync(valid.Date, exceptId: null, cancellationToken))
-        {
-            return ErrorCodes.Problem(StatusCodes.Status409Conflict, ErrorCodes.DateTaken);
-        }
-
         var now = timeProvider.GetUtcNow();
         var evening = new Evening
         {
