@@ -280,6 +280,21 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
     }
 
     [Fact]
+    public async Task Update_SecretEveningByOtherMember_ToPastDate_Returns400AndKeepsTheSecret()
+    {
+        var (hostId, host) = await api.CreateMemberAsync("Frederik Larsen", _ct);
+        var (_, other) = await api.CreateMemberAsync("Frederik Bæk", _ct);
+        var created = await CreateAsync(host, FutureDate(), hostId, "Hemmeligt");
+
+        var response = await other.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = PastDate(), hostMemberId = hostId, season = 1 }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(["not_allowed"], (await ValidationErrorsAsync(response))["date"]);
+        var otherView = await other.GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct);
+        Assert.Equal((created.Date, true), (otherView!.Date, otherView.ThemeHidden));
+    }
+
+    [Fact]
     public async Task Update_NewHostOfUpcomingEvening_ClearsThemeAndRejectsTheme()
     {
         var (hostId, host) = await api.CreateMemberAsync("Frederik Larsen", _ct);
