@@ -8,7 +8,7 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 
 ## 📋 Next
-Pick the next feature from the ideas below.
+- 🔨 **Game rules:** a list of the games the lodge plays (card games, dice games, beer pong) with their rules and house rules, which every member can add, edit and delete. Spec: [docs/features/game-rules.md](docs/features/game-rules.md)
 
 ## 💡 Ideas
 - **Voting:** best evening, food and game of the year
