@@ -66,7 +66,7 @@ a.pong-link {
   font-size: clamp(1.6rem, 7vw, 2.2rem);
   font-weight: 800;
   line-height: 1.05;
-  color: #fff;
+  color: var(--on-color);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -95,8 +95,7 @@ a.pong-link {
 }
 
 .evening-list li + li {
-  border-top: 1px solid currentColor;
-  border-top-color: rgb(127 127 127 / 0.3);
+  border-top: 1px solid var(--line);
 }
 
 .evening-row {
@@ -227,7 +226,7 @@ a.pong-link {
   align-items: flex-start;
   gap: 0.75rem;
   padding: 1.5rem 1.25rem 1.75rem;
-  border: 1px solid rgb(236 230 218 / 0.08);
+  border: 1px solid var(--line);
   border-radius: 0.75rem;
   background: var(--card);
   box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.3);
@@ -323,7 +322,7 @@ a.pong-link {
 }
 
 .rotation-mark-held path {
-  stroke: #fff;
+  stroke: var(--on-color);
 }
 
 .rotation-mark-planned circle {
@@ -337,7 +336,7 @@ a.pong-link {
 
 .rotation-mark-not_held circle {
   fill: none;
-  stroke: rgb(23 17 11 / 0.55);
+  stroke: color-mix(in srgb, var(--paint) 55%, transparent);
   stroke-dasharray: 3 2.4;
 }
 
@@ -378,7 +377,7 @@ a.pong-link {
 }
 
 .evening-dialog::backdrop {
-  background: rgb(8 11 9 / 0.75);
+  background: var(--backdrop);
 }
 
 .evening-dialog-body {
@@ -410,7 +409,7 @@ a.pong-link {
 
 .pong-board .pong-input,
 .evening-dialog .pong-input {
-  border-color: rgb(236 230 218 / 0.35);
+  border-color: var(--line-strong);
   background: var(--floor);
   box-shadow: none;
   color: var(--card-ink);
@@ -432,7 +431,7 @@ a.pong-link {
 }
 
 .evening-season + .evening-season {
-  border-top: 1px solid rgb(127 127 127 / 0.3);
+  border-top: 1px solid var(--line);
 }
 
 .evening-season-summary {

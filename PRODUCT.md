@@ -32,7 +32,9 @@ The evenings revolve around competitive drinking games, funny themes and a lot o
 The name "Logen". There is no logo, motto or other brand asset. The colours below come from the lodge's own beer pong table, set in a dark room.
 
 ## Colours
-Defined once, as CSS variables in `src/LogeHub.Web/src/index.css`. Component CSS uses the variables, never hex values. The beer and the ball keep their own gradients in `pong.css`, since they are drawings of real things.
+Defined once, as CSS variables in `src/LogeHub.Web/src/index.css`. Component CSS uses the variables, never hex values. The exceptions are shadows (black with transparency) and the beer and ball gradients in `pong.css`, which are drawings of real things.
+
+Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a destructive action adds `.pong-button-danger` (`--cup-red-dark`), and a quiet second choice is `.pong-link` (underlined `--ink`).
 
 | Variable | Value | Use |
 |---|---|---|
@@ -48,6 +50,10 @@ Defined once, as CSS variables in `src/LogeHub.Web/src/index.css`. Component CSS
 | `--floor` | #161d19 | The page: a very dark green-grey, never pure black |
 | `--card` | #212a25 | Cards below the table and popups |
 | `--card-ink` | #ece6da | Text on the page and on cards |
+| `--on-color` | #fff | Text and marks on green and red: buttons, errors, the next-evening card |
+| `--line` | `--card-ink` at 15% | Separators and card borders on the dark cards |
+| `--line-strong` | `--card-ink` at 35% | Input borders on the dark cards |
+| `--backdrop` | #0a0e0c at 80% | The dimmed page behind popups |
 | `--warning` | #f6dc8b | Warnings, e.g. a host hosting twice in a season |
 | `--upcoming` | #7fd394 | "Kommende" on the dark cards |
 

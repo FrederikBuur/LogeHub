@@ -49,7 +49,7 @@
   padding: 0 1rem;
   text-align: center;
   font-weight: 600;
-  color: #fff;
+  color: var(--on-color);
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
 }
 
@@ -71,12 +71,12 @@
   padding: 0;
   border: none;
   border-radius: 0.75rem;
-  background: #000;
+  background: var(--floor);
   overflow: hidden;
 }
 
 .photo-dialog::backdrop {
-  background: rgb(18 14 11 / 0.85);
+  background: var(--backdrop);
 }
 
 .photo-dialog img {

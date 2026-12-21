@@ -21,6 +21,14 @@
   --card: #212a25;
   --card-ink: #ece6da;
 
+  /* Text and marks on green and red: buttons, errors, the next-evening card. */
+  --on-color: #fff;
+
+  /* Lines on the dark cards, and the dimmed page behind popups. */
+  --line: rgb(236 230 218 / 0.15);
+  --line-strong: rgb(236 230 218 / 0.35);
+  --backdrop: rgb(10 14 12 / 0.8);
+
   /* Signals. */
   --warning: #f6dc8b;
   --upcoming: #7fd394;
