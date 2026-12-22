@@ -1,0 +1,99 @@
+/* The sign-in page: two equal ways to sign in, compact enough to fit a phone without scrolling. */
+
+.sign-in {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.sign-in .pong-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.7rem 1rem;
+}
+
+.sign-in-icon {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--wood-light);
+}
+
+/* "eller" between two painted lines. */
+.sign-in-or {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sign-in-or::before,
+.sign-in-or::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.sign-in-mail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+
+.sign-in-mail .pong-input {
+  box-sizing: border-box;
+  padding-block: 0.65rem;
+}
+
+.sign-in-mail .pong-input::placeholder {
+  color: var(--ink);
+  opacity: 0.65;
+}
+
+.sign-in-mail .pong-error {
+  grid-column: 1 / -1;
+}
+
+.sign-in-restart {
+  justify-self: start;
+}
+
+@media (max-width: 55.99rem) {
+  /* The cups shrink with the screen's height, so the table and form fit. 26.6rem is everything but the rack. */
+  .pong-floor:has(.sign-in) {
+    --cup: clamp(1.7rem, calc((100svh - 26.6rem) / 3.25), 20.5vw);
+  }
+
+  .pong-floor:has(.sign-in) .pong-table {
+    gap: 0.9rem;
+    padding-block: 1.6rem;
+  }
+
+  .pong-floor:has(.sign-in) .pong-banner {
+    width: 70%;
+    margin-top: calc(var(--cup) * 0.3);
+  }
+
+  .pong-floor:has(.sign-in) .pong-near-end {
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .pong-floor:has(.sign-in) .pong-title {
+    font-size: 1.7rem;
+  }
+
+  /* Next to the heading, clear of the buttons. */
+  .pong-floor:has(.sign-in) .pong-ball {
+    top: 0.35rem;
+    bottom: auto;
+  }
+}

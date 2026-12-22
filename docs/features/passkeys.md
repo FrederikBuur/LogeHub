@@ -18,19 +18,21 @@ LogeHub never sees the biometric data. The device keeps the private key, and Sup
 UI text is in Danish; the strings to use are shown in quotes.
 
 **Sign-in page**
-- A second button, "Log ind med adgangsnøgle", below "Send login-link". It reads "Logger ind…" while waiting.
-- Hidden if the browser does not support passkeys.
+- Two equal green buttons with icons. First "Log ind med adgangsnøgle" (a person with a key), then "eller", then the mail field ("Din mail") with "Send link" on the same line. The passkey button reads "Logger ind…" while waiting.
+- Fits a phone without scrolling: the cups shrink with the height of the screen. An error message can make the page taller. The table is therefore smaller than on the signed-in page.
+- The passkey button and "eller" are hidden if the browser does not support passkeys.
 - The member cancels the prompt, or has no passkey on the device (browsers do not tell these apart): "Du blev ikke logget ind. Prøv igen, eller få et login-link på mail."
 - The passkey is no longer known by Supabase, or Supabase rejects it: "Adgangsnøglen virker ikke længere. Få et login-link på mail i stedet."
 - Anything else: "Noget gik galt. Prøv igen."
 - Errors are announced to screen readers, as on the rest of the page.
 
 **Home page**
-- A card at the top of the board: heading "Log hurtigere ind næste gang", text "Brug Face ID, fingeraftryk eller pinkode i stedet for at vente på en mail.", and the buttons "Tilføj adgangsnøgle" and "Ikke nu".
-- Added: "Klar. Næste gang kan du logge ind med adgangsnøgle."
+- A full-width bar fixed to the bottom of the screen: heading "Log hurtigere ind næste gang", text "Brug Face ID, fingeraftryk eller pinkode i stedet for at vente på en mail.", and the buttons "Tilføj adgangsnøgle" and "Ikke nu".
+- "Ny aften" / "Nyt spil" floats above the bar, and the page can be scrolled clear of it.
+- Added: "Klar. Næste gang kan du logge ind med adgangsnøgle." The bar goes away after 6 seconds.
 - Already added on this device: treated as added.
-- Cancelled: the card stays, without an error. Any other error: "Noget gik galt. Prøv igen."
-- The card is hidden on this device after adding a passkey, after "Ikke nu", and after signing in with a passkey. This is remembered in `localStorage`. Requesting a new login link on the device clears it, so the offer returns.
+- Cancelled: the bar stays, without an error. Any other error: "Noget gik galt. Prøv igen."
+- The bar is hidden on this device after adding a passkey, after "Ikke nu", and after signing in with a passkey. This is remembered in `localStorage`. Requesting a new login link on the device clears it, so the offer returns.
 - Hidden if the browser does not support passkeys.
 
 ## Technical
@@ -63,7 +65,8 @@ Production must be configured **before** the code is deployed; until then the ne
 - [x] After signing out, they can sign in with the passkey without typing an email.
 - [x] Cancelling either prompt leaves the page usable, and the login link still works.
 - [x] The offer is hidden after adding, after "Ikke nu" and after a passkey sign-in, and returns after requesting a new login link.
-- [x] In a browser without passkey support, the sign-in and home pages look as they do today.
+- [x] In a browser without passkey support, the sign-in page only offers the login link, and the home page has no bar.
+- [x] The sign-in page fits a phone without scrolling (checked from 360 × 640 and 375 × 553).
 - [ ] Works locally against local Supabase.
 - [ ] Works in production on an iPhone and on a computer.
 - [ ] `dotnet test` and `npm run build` pass.
