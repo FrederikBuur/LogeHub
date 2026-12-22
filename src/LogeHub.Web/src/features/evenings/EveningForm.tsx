@@ -124,7 +124,8 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
     try {
       const saved = evening ? await updateEvening(evening.id, input) : await createEvening(input)
       onChanged()
-      navigate(paths.evening(saved.id), { replace: true })
+      // A new one is shown in the popup. After an edit the popup closes.
+      navigate(evening ? paths.evenings() : paths.evening(saved.id), { replace: true })
     } catch (e) {
       setSaving(false)
       if (!(e instanceof ApiError)) {
@@ -318,7 +319,7 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
           <button type="submit" className="pong-button" disabled={saving}>
             {saving ? 'Gemmer…' : 'Gem'}
           </button>
-          <Link className="pong-button pong-button-secondary" href={evening ? paths.evening(evening.id) : paths.evenings()}>
+          <Link className="pong-button pong-button-secondary" href={paths.evenings()}>
             Fortryd
           </Link>
         </div>
