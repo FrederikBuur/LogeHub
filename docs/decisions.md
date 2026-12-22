@@ -10,6 +10,8 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **Start over with a pragmatic vertical slice** (2026-12-18). The first skeleton had separate Domain/Application/Infrastructure layers. It was removed ("no layers for their own sake"), and the backend is now organized by feature with shared per-entity repositories. See "Backend design" in [`CLAUDE.md`](../CLAUDE.md).
 - **No frontend tests for now** (2026-12-18). Backend integration tests against a real PostgreSQL cover the business logic, and the frontend is thin. See [foundation.md](features/foundation.md), "Out of scope".
+- **Approval only for what matters** (2026-12-22). Approval is needed for new features, database changes, new packages and anything hard to undo. Fixes and small changes go straight to a pull request, which the user merges. This replaces "plan first, always", which made a one-line fix wait as long as a new feature. Spec approval stays, since it has caught real changes of direction. See "How Claude should work" in [`CLAUDE.md`](../CLAUDE.md).
+- **One feature per branch, instead of one feature at a time** (2026-12-22). Several features were already being built in parallel, each in its own pull request.
 
 ## Membership and auth
 

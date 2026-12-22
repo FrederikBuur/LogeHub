@@ -1,6 +1,6 @@
 # Backlog
 
-One feature at a time. The top item under "Next" is what we work on.
+One feature per branch and pull request. The top item under "Next" is what we work on next.
 Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 
 ## 🔨 In progress
