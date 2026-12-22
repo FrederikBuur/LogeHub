@@ -53,7 +53,7 @@ UI text is in Danish. The beer pong table stays at the top, as on the other page
 
 - **List** (the "Spilleregler" tab): the heading "Spilleregler" and the number of games ("{n} spil"), then one plain list of all games, sorted by name, one line per game with the number of players, if set, on the right. No grouping or types: there will only be a handful of games. "Nyt spil" is the floating button in the bottom right corner, where "Ny aften" sits on the "Aftener" tab (changed 2026-12-21). No games: "Ingen spil endnu."
 - **Rules popup:** name, players, the rules with line breaks kept, "Sidst rettet {date} af {name}", and "Rediger" and "Slet". Deleting asks for confirmation, which takes over the popup and names the game ("Slet spillet?", "Ja, slet" / "Fortryd").
-- **Create / edit:** "Navn", "Antal spillere", "Regler" (large text field), "Gem" and "Fortryd". "Gem" closes the popup and goes back to the list. Errors: "Skriv et navn.", "Navnet må højst være 60 tegn.", "Der findes allerede et spil med det navn.", "Skriv reglerne.", "Reglerne må højst være 10.000 tegn."
+- **Create / edit:** "Navn", "Antal spillere", "Regler" (a text field that takes the height left on the screen), "Gem" and "Fortryd", which always stay in view. "Gem" closes the popup and goes back to the list. Errors: "Skriv et navn.", "Navnet må højst være 60 tegn.", "Der findes allerede et spil med det navn.", "Skriv reglerne.", "Reglerne må højst være 10.000 tegn."
 
 Mobile-friendly, since the rules will mostly be read on a phone at the table.
 

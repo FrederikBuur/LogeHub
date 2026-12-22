@@ -29,8 +29,11 @@
   line-height: 1.5;
 }
 
+/* Takes the height left in the popup (92svh), so the buttons below it show without scrolling.
+   28.5rem is everything else in the form. */
 .game-rules-input {
-  min-height: 12rem;
+  height: clamp(5rem, calc(92svh - 28.5rem), 19rem);
+  min-height: 5rem;
   resize: vertical;
   line-height: 1.45;
 }

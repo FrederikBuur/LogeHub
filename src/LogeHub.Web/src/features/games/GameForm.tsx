@@ -123,7 +123,6 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
           {...fieldProps('rules')}
           className="pong-input game-rules-input"
           maxLength={10000}
-          rows={12}
           autoCapitalize="sentences"
           value={rules}
           onChange={(e) => setRules(e.target.value)}

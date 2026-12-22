@@ -560,7 +560,10 @@ a.pong-link {
 /* The popups for evenings, games and the name: a plain dark card. */
 .evening-dialog {
   width: min(94vw, 34rem);
-  max-height: 92vh;
+  /* svh: the height with a phone's browser bars showing. */
+  max-height: 92svh;
+  /* A focused field scrolls clear of the buttons at the bottom. */
+  scroll-padding-bottom: 6rem;
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 1rem;
@@ -679,6 +682,16 @@ a.pong-link {
 .evening-dialog .pong-form .evening-actions,
 .evening-dialog .pong-form > .pong-button {
   margin-top: 0.9rem;
+}
+
+/* A form taller than the screen scrolls behind its buttons, which stay in view at the bottom. */
+.evening-dialog .pong-form .evening-actions {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  margin-bottom: -1.5rem;
+  padding: 0.5rem 0 1.5rem;
+  background: var(--card);
 }
 
 .pong-select {
