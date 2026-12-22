@@ -601,9 +601,10 @@ a.pong-link {
   background: var(--line);
 }
 
+/* The cross has focus when a popup opens, so keyboard focus is a green cross rather than a ring. */
 .evening-dialog-close:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: -3px;
+  outline: none;
+  color: var(--upcoming);
 }
 
 /* Before a delete, "Fortryd" is the way back. */
