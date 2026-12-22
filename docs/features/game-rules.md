@@ -42,7 +42,7 @@ All endpoints require a signed-in member with a name. Invalid input returns 400 
 Game response: `{ "id": "…", "name": "Beer pong", "players": "4", "rules": "…", "updatedAt": "…", "updatedBy": { "id": "…", "name": "Frederik Buur" } }`. The list leaves out `rules`.
 
 ## Pages
-UI text is in Danish. The beer pong table stays at the top, as on the other pages. The dark board below it gets two tabs, "Aftener" (the evening lists, selected by default) and "Spilleregler" (the games; a third, "Billeder", came with [photo-upload.md](photo-upload.md)), so the header keeps only "Logen", the name and "Log ud" (changed 2026-12-21).
+UI text is in Danish. The beer pong table stays at the top, as on the other pages. The dark board below it gets two tabs, "Aftener" (the evening lists, selected by default) and "Spilleregler" (the games; a third, now "Minder", came with [photo-upload.md](photo-upload.md)), so the header keeps only "Logen", the name and "Log ud" (changed 2026-12-21).
 
 | Route | Page |
 |---|---|

@@ -13,6 +13,10 @@ export type Route =
   | { page: 'new-game' }
   | { page: 'game'; id: string }
   | { page: 'edit-game'; id: string }
+  | { page: 'jokes' }
+  /** With `eveningId`, the joke is for that evening, and the popup goes back to it. */
+  | { page: 'new-joke'; eveningId?: string }
+  | { page: 'edit-joke'; id: string }
   | { page: 'photos' }
   | { page: 'not-found' }
 
@@ -25,6 +29,9 @@ export const paths = {
   newGame: () => '/spil/ny',
   game: (id: string) => `/spil/${id}`,
   editGame: (id: string) => `/spil/${id}/rediger`,
+  jokes: () => '/jokes',
+  newJoke: (eveningId?: string) => (eveningId ? `/jokes/ny/${eveningId}` : '/jokes/ny'),
+  editJoke: (id: string) => `/jokes/${id}/rediger`,
   photos: () => '/billeder',
 }
 
@@ -41,6 +48,11 @@ export function parseRoute(pathname: string): Route {
     if (parts.length === 2 && parts[1] === 'ny') return { page: 'new-game' }
     if (parts.length === 2) return { page: 'game', id: parts[1] }
     if (parts.length === 3 && parts[2] === 'rediger') return { page: 'edit-game', id: parts[1] }
+  }
+  if (parts[0] === 'jokes') {
+    if (parts.length === 1) return { page: 'jokes' }
+    if (parts.length <= 3 && parts[1] === 'ny') return { page: 'new-joke', eveningId: parts[2] }
+    if (parts.length === 3 && parts[2] === 'rediger') return { page: 'edit-joke', id: parts[1] }
   }
   if (parts[0] === 'billeder' && parts.length === 1) return { page: 'photos' }
   return { page: 'not-found' }

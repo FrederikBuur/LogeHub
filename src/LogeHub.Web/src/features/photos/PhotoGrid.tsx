@@ -14,7 +14,7 @@ type Props = {
 
 const count = (n: number) => `${n} ${n === 1 ? 'billede' : 'billeder'}`
 
-/** Below the table, under the "Billeder" tab: all photos, newest first. A photo opens large, with "Slet". */
+/** Below the table, under "Minder": all photos, newest first. A photo opens large, with "Slet". */
 export function PhotoGrid({ photos, upload, onDelete }: Props) {
   const [open, setOpen] = useState<Photo | null>(null)
   const [confirming, setConfirming] = useState(false)
