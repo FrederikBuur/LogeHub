@@ -1,8 +1,8 @@
-const MAX_SIDE = 2000
+const MAX_SIDE = 3000
 const JPEG_QUALITY = 0.85
 
 /**
- * Shrinks a photo to at most 2000 pixels on the longest side and saves it as a JPEG. Drawing it anew
+ * Shrinks a photo to at most 3000 pixels on the longest side and saves it as a JPEG. Drawing it anew
  * also drops the location and other details a phone stores in the file.
  * Throws if the browser cannot read the file as an image.
  */

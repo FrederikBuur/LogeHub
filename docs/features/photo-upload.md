@@ -34,7 +34,7 @@ UI text is in Danish. The board below the table gets a third tab, "Billeder" (`/
 - **Tab:** the heading "Billeder", the number of photos ("{n} billeder") and all photos in a grid of squares, newest first. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
 - **Large photo:** clicking a photo opens it in the same popup as the cups use, with a "Slet" button. Deleting asks first ("Slet billedet?", "Ja, slet" / "Fortryd"), since it cannot be undone. The popup from the cups has no "Slet".
 - **Adding:** the floating button in the bottom right corner is "Tilføj billeder" on this tab. It opens the device's own photo picker, where several photos can be chosen.
-  - The browser shrinks each photo to at most 2000 pixels on the longest side and saves it as a JPEG before sending it. This keeps uploads quick on mobile data, saves room in the free 1 GB of storage, and removes the location and other details a phone stores in the file.
+  - The browser shrinks each photo to at most 3000 pixels on the longest side and saves it as a JPEG before sending it. This keeps uploads quick on mobile data, saves room in the free 1 GB of storage, and removes the location and other details a phone stores in the file.
   - Photos are sent one at a time, and the button shows "Tilføjer 2 af 5…". It carries on if the member changes tab. Afterwards: "5 billeder tilføjet."
   - A photo that fails does not stop the others: "1 fil kunne ikke læses som billede." or "2 billeder kunne ikke tilføjes. Prøv igen."
 - **Cups:** new photos join the ones the cups pick from, and a deleted photo leaves its cup at once. Other members see changes the next time their photos are fetched (on page load, or within 45 minutes).
