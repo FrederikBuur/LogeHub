@@ -39,14 +39,14 @@ Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a
 | Variable | Value | Use |
 |---|---|---|
 | `--wood` | #d29b62 | The table's oak plywood |
-| `--wood-light` | #f1d3a2 | The banner's rim and lettering, the logo |
-| `--green` | #1f8a3b | The table's edge, the banner, the next-evening card |
-| `--green-dark` | #17672c | Buttons, rotation checks |
+| `--wood-light` | #f1d3a2 | The banner's rim and lettering, the logo, "Log ud", short dates on phones |
+| `--green` | #1f8a3b | The table's edge, the banner, the thin border on buttons |
+| `--green-dark` | #17672c | Buttons, the next-evening card, rotation checks, input borders on the wood |
 | `--cup-red` | #d3262e | The cups |
 | `--cup-red-dark` | #8c1219 | Inside the cups, errors, the delete button |
 | `--paint` | #17110b | The table's black paint: band, triangle, outlines, text on the wood |
 | `--ink` | `--paint` | Text and lines. Turns into `--card-ink` on the dark cards |
-| `--cream` | #fbf3e4 | Inputs and light fills on the wood |
+| `--cream` | #fbf3e4 | Inputs, the season card and light fills on the wood |
 | `--floor` | #161d19 | The page: a very dark green-grey, never pure black |
 | `--card` | #212a25 | Cards below the table and popups |
 | `--card-ink` | #ece6da | Text on the page and on cards |
@@ -55,8 +55,8 @@ Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a
 | `--line-strong` | `--card-ink` at 35% | Input borders on the dark cards |
 | `--backdrop` | #0a0e0c at 80% | The dimmed page behind popups |
 | `--warning` | #f6dc8b | Warnings, e.g. a host hosting twice in a season |
-| `--upcoming` | #7fd394 | "Kommende" on the dark cards |
-| `--event` | #f2ab5c | Events (the "Arrangement" label and the name) on the dark cards |
+| `--upcoming` | #7fd394 | "Kommende", the selected tab and icons on the dark cards |
+| `--event` | #f2ab5c | Events ("Arrangement" and the name) on the dark cards |
 
 ## Evidence on Hand
 About 54 photos and memes from previous evenings, uploaded to the `photos` bucket (not in the repository). Portrait and landscape, phone photos, a scanned instant photo, screenshots and memes with Danish captions.
