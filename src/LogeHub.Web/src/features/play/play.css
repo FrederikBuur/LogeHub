@@ -1,0 +1,569 @@
+/* The games to play, and Meyer on its own page. Shares the evening and game rules styles. */
+
+/* Picking the players */
+
+.meyer-players {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meyer-player {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--floor);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.meyer-player[aria-pressed='true'] {
+  border-color: var(--upcoming);
+}
+
+.meyer-player:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* The place in the turn order. */
+.meyer-place {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.meyer-player[aria-pressed='true'] .meyer-place {
+  border-color: var(--upcoming);
+  background: var(--upcoming);
+  color: var(--paint);
+}
+
+/* The page */
+
+.meyer {
+  --ink: var(--card-ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: min(100%, 30rem);
+  padding: 0 0.25rem 1rem;
+  color: var(--ink);
+}
+
+.meyer .pong-button {
+  margin: 0;
+}
+
+.meyer-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.meyer-setup .pong-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.meyer-play,
+.meyer-side {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+/* The lodge's table, where the dice land. */
+.meyer-table {
+  --ink: var(--paint);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: clamp(20rem, 48svh, 27rem);
+  padding: 1.1rem 1rem 0.75rem;
+  border: 0.45rem solid var(--green);
+  border-radius: 1.5rem;
+  background: var(--grain), var(--wood);
+  box-shadow: inset 0 0 0 0.35rem var(--paint), 0 1rem 2rem rgb(0 0 0 / 0.4);
+  color: var(--ink);
+  text-align: center;
+}
+
+.meyer-table .pong-title {
+  font-size: 1.6rem;
+  overflow-wrap: anywhere;
+}
+
+.meyer-count {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+}
+
+.meyer-dice {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Three lines, so nothing moves when a roll adds a drink or a panic. */
+.meyer-result {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  min-height: 5.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.meyer-result strong {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.meyer-alarm {
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.7rem;
+  border-radius: 0.4rem;
+  background: var(--cup-red-dark);
+  color: var(--on-color);
+}
+
+.meyer-drink {
+  margin: 0.75rem 0 0;
+  max-width: 22ch;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.meyer-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.meyer-actions .pong-button {
+  flex: 1;
+  min-height: 3.5rem;
+  font-size: 1.1rem;
+}
+
+.meyer-pot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0;
+}
+
+.meyer-pot dt {
+  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  font-size: 0.9rem;
+}
+
+.meyer-pot dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.meyer-standings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meyer-standings li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.8rem;
+}
+
+.meyer-standings li + li {
+  border-top: 1px solid var(--line);
+}
+
+.meyer-standings li[aria-current] {
+  background: color-mix(in srgb, var(--upcoming) 16%, transparent);
+}
+
+.meyer-standing-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.meyer-held {
+  font-weight: 600;
+  text-align: right;
+}
+
+.meyer-losing {
+  color: var(--warning);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (min-width: 56rem) {
+  .meyer {
+    width: min(100%, 72rem);
+  }
+
+  .meyer:not(.meyer-setup) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 1rem 2rem;
+  }
+
+  .meyer-setup {
+    width: min(100%, 30rem);
+  }
+
+  .meyer-top {
+    grid-column: 1 / -1;
+  }
+
+  .meyer-table .pong-title {
+    font-size: 2.4rem;
+  }
+
+  .meyer-table {
+    height: clamp(22rem, calc(100svh - 17rem), 36rem);
+  }
+}
+
+/* The dice: cubes, seen almost from above. */
+
+.dice {
+  --die: 4.2rem;
+  display: flex;
+  gap: 2rem;
+}
+
+@media (min-width: 56rem) {
+  .dice {
+    --die: 6rem;
+    gap: 3rem;
+  }
+}
+
+.die {
+  position: relative;
+  width: var(--die);
+  height: var(--die);
+  z-index: 1;
+}
+
+.die-tilt {
+  width: 100%;
+  height: 100%;
+  transform: perspective(40rem) rotateZ(-9deg) rotateX(-13deg) rotateY(15deg);
+  transform-style: preserve-3d;
+}
+
+.die:last-child .die-tilt {
+  transform: perspective(40rem) rotateZ(12deg) rotateX(-13deg) rotateY(-15deg);
+}
+
+.die-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.die-shadow {
+  position: absolute;
+  inset: 0.3rem -0.3rem -0.5rem 0.2rem;
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.55);
+  filter: blur(0.45rem);
+}
+
+.die-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 15%;
+  /* Fills the rounded corners, so there are no holes along the edges. */
+  background: color-mix(in srgb, var(--cream) 82%, var(--paint));
+}
+
+.die-face rect {
+  fill: var(--cream);
+  stroke: color-mix(in srgb, var(--cream) 72%, var(--wood));
+  stroke-width: 2.5;
+}
+
+.die-face circle {
+  fill: var(--paint);
+}
+
+.die-face-1 {
+  transform: translateZ(calc(var(--die) / 2));
+}
+.die-face-6 {
+  transform: rotateY(180deg) translateZ(calc(var(--die) / 2));
+}
+.die-face-3 {
+  transform: rotateY(90deg) translateZ(calc(var(--die) / 2));
+}
+.die-face-4 {
+  transform: rotateY(-90deg) translateZ(calc(var(--die) / 2));
+}
+.die-face-2 {
+  transform: rotateX(90deg) translateZ(calc(var(--die) / 2));
+}
+.die-face-5 {
+  transform: rotateX(-90deg) translateZ(calc(var(--die) / 2));
+}
+
+/* The effects. Flashes stay under three a second, so they are safe for people with photosensitive epilepsy. */
+
+.effect {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.effect canvas,
+.effect-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.effect-word {
+  position: absolute;
+  top: 17%;
+  display: flex;
+  justify-content: center;
+  font-size: clamp(3rem, 15vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--on-color);
+  text-shadow: 0 0.06em 0 var(--paint), 0 0 0.35em rgb(0 0 0 / 0.7);
+}
+
+.effect-word span {
+  display: inline-block;
+}
+
+/* 32: the light goes blue, and the letters sob. */
+.effect-boo-hoo .effect-backdrop {
+  background: linear-gradient(rgb(20 50 95 / 0.75), rgb(30 80 140 / 0.35));
+  animation: effect-in-out 3s both;
+}
+
+.effect-boo-hoo .effect-word {
+  color: #a9dbff;
+  animation: effect-in-out 3s both;
+}
+
+.effect-boo-hoo .effect-word span {
+  animation: sob 0.55s ease-in-out infinite alternate;
+}
+
+.meyer-shake-boo-hoo .die {
+  animation: droop 2.8s ease-in-out;
+}
+
+/* Pairs: the word charges upwards, and the dice glow. */
+.effect-pair .effect-word {
+  color: #c9f7a5;
+  text-shadow: 0 0.06em 0 var(--green-dark), 0 0 0.4em var(--green);
+  animation: power-up 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.meyer-shake-pair .die {
+  animation: power-pulse 0.5s ease-in-out 3;
+}
+
+/* Lille Meyer: thunder, beer and a shaking table. */
+.effect-lille-meyer .effect-backdrop {
+  background: radial-gradient(circle at 50% 35%, rgb(255 197 61 / 0.55), rgb(20 10 0 / 0.75) 75%);
+  animation: effect-in-out 3.6s both;
+}
+
+.effect-lille-meyer .effect-word {
+  font-size: clamp(2.6rem, 13vw, 8rem);
+  color: #ffe08a;
+  text-shadow: 0 0.06em 0 #8a4b08, 0 0 0.4em #f59f1b;
+  animation: slam 3.6s both;
+}
+
+.effect-lille-meyer .effect-word span {
+  animation: hop 0.5s ease-in-out infinite alternate;
+}
+
+.meyer-shake-lille-meyer .meyer-play {
+  animation: shake 0.55s linear 3;
+}
+
+/* Meyer: everything goes dark, then everything goes off. */
+.effect-meyer .effect-backdrop {
+  background: #000;
+  animation: blackout 0.9s both;
+}
+
+.effect-meyer .effect-word {
+  font-size: clamp(5rem, 25vw, 16rem);
+  text-shadow: 0 0.05em 0 var(--paint), 0 0 0.3em #ff4d5e;
+  animation: meyer-slam 6.5s both;
+}
+
+.effect-meyer .effect-word span {
+  animation:
+    hop 0.4s ease-in-out infinite alternate,
+    rainbow 2.4s linear infinite;
+}
+
+.meyer-shake-meyer .meyer-play,
+.meyer-shake-meyer .meyer-side {
+  animation: shake 0.5s linear 0.7s 7;
+}
+
+.meyer-shake-meyer .die {
+  animation: dance 0.9s ease-in-out 0.7s 6;
+}
+
+/* Being the lowest: a red alarm that lasts until the player rolls again or gives up. */
+.meyer-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  box-shadow: inset 0 0 5rem 0.75rem var(--cup-red);
+  pointer-events: none;
+  animation: alarm 0.7s ease-in-out infinite alternate;
+}
+
+.meyer-panic .meyer-table {
+  border-color: var(--cup-red);
+}
+
+.meyer-panic .meyer-alarm {
+  animation: tremble 0.25s linear infinite;
+}
+
+.meyer-panic .die-tilt {
+  animation: sweat 0.18s linear infinite;
+}
+
+@keyframes effect-in-out {
+  0%, 100% { opacity: 0; }
+  12%, 75% { opacity: 1; }
+}
+
+@keyframes sob {
+  from { transform: translateY(-0.06em) rotate(-5deg); }
+  to { transform: translateY(0.14em) rotate(5deg); }
+}
+
+@keyframes droop {
+  25%, 75% { transform: translateY(0.7rem) scale(1.06, 0.82); }
+  50% { transform: translateY(0.4rem) scale(1.02, 0.92); }
+}
+
+@keyframes power-up {
+  0% { opacity: 0; transform: translateY(45vh) scale(0.3); }
+  25% { opacity: 1; transform: translateY(0) scale(1.15); }
+  40%, 70% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-20vh) scale(1.3); }
+}
+
+@keyframes power-pulse {
+  50% { transform: translateY(-0.6rem) scale(1.22); filter: drop-shadow(0 0 1.2rem #c9f7a5); }
+}
+
+@keyframes slam {
+  0% { opacity: 0; transform: scale(5); }
+  9% { opacity: 1; transform: scale(0.9); }
+  14%, 80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+@keyframes hop {
+  from { transform: translateY(-0.09em) rotate(-3deg); }
+  to { transform: translateY(0.09em) rotate(3deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: none; }
+  15% { transform: translate(-0.6rem, 0.35rem) rotate(-0.8deg); }
+  30% { transform: translate(0.55rem, -0.4rem) rotate(0.7deg); }
+  45% { transform: translate(-0.45rem, -0.3rem) rotate(0.5deg); }
+  60% { transform: translate(0.4rem, 0.3rem) rotate(-0.5deg); }
+  80% { transform: translate(-0.2rem, 0.15rem); }
+}
+
+@keyframes blackout {
+  0% { opacity: 0; }
+  30%, 75% { opacity: 0.93; }
+  100% { opacity: 0; }
+}
+
+@keyframes meyer-slam {
+  0%, 9% { opacity: 0; transform: scale(9) rotate(-25deg); }
+  12% { opacity: 1; transform: scale(0.85) rotate(4deg); }
+  15% { transform: scale(1.08) rotate(-3deg); }
+  18%, 84% { opacity: 1; transform: none; }
+  50% { transform: scale(1.12) rotate(-4deg); }
+  100% { opacity: 0; transform: scale(3) rotate(15deg); }
+}
+
+@keyframes rainbow {
+  0%, 100% { color: #ffe08a; }
+  25% { color: #ff8ad1; }
+  50% { color: #7fe0ff; }
+  75% { color: #a8ff9e; }
+}
+
+@keyframes dance {
+  25% { transform: translateY(-1.6rem) rotate(-20deg) scale(1.25); }
+  50% { transform: none; }
+  75% { transform: translateY(-1.6rem) rotate(20deg) scale(1.25); }
+}
+
+@keyframes alarm {
+  from { opacity: 0.25; }
+  to { opacity: 0.85; }
+}
+
+@keyframes tremble {
+  25% { transform: translate(-2px, 1px); }
+  75% { transform: translate(2px, -1px); }
+}
+
+@keyframes sweat {
+  25% { translate: -1.5px 1px; }
+  75% { translate: 1.5px -1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meyer-vignette,
+  .meyer-panic .meyer-alarm,
+  .meyer-panic .die-tilt {
+    animation: none;
+  }
+}

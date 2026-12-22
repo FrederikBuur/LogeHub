@@ -33,7 +33,7 @@ The evenings revolve around competitive drinking games, funny themes and a lot o
 The name "Logen". There is no logo, motto or other brand asset. The colours below come from the lodge's own beer pong table, set in a dark room.
 
 ## Colours
-Defined once, as CSS variables in `src/LogeHub.Web/src/index.css`. Component CSS uses the variables, never hex values. The exceptions are shadows (black with transparency) and the beer and ball gradients in `pong.css`, which are drawings of real things.
+Defined once, as CSS variables in `src/LogeHub.Web/src/index.css`. Component CSS uses the variables, never hex values. The exceptions are shadows (black with transparency) and the beer and ball gradients in `pong.css` and the effects in Meyer (`features/play/`), which are drawings of real things.
 
 Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a destructive action adds `.pong-button-danger` (`--cup-red-dark`), a second choice in a popup or the passkey bar adds `.pong-button-secondary` (outlined), and a quiet second choice on the table is `.pong-link` (underlined `--ink`).
 

@@ -60,6 +60,12 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **Game rules are stored in the database and every member can edit them** (2026-12-21). House rules change at the table, so all six should be able to fix them without a commit. One plain list sorted by name, no types or grouping, since there will only be a handful of games. Plain text with line breaks rather than Markdown, to avoid a package. "Last edited by" instead of an edit history. See [game-rules.md](features/game-rules.md).
 
+## Playable games
+
+- **Meyer runs only in the browser, on one shared screen** (2026-12-22). With open dice nobody has anything to hide, so the players do not need a phone each. Nothing is stored or shared between devices, so the rules of the game are in the frontend, as an exception to "all business logic goes through the backend": the API would only add a cold start and a wait on every roll. A game played from separate phones, or saved results, would move the rules to the API. See [playable-games.md](features/playable-games.md).
+- **The dice and the effects are drawn with CSS and a small canvas engine** (2026-12-22). A 3D or animation library would be a new package for one page. They are left out when the device asks for reduced motion.
+- **Games and their rules share the "Spil" tab** (2026-12-22). A fourth tab is too wide for a phone. The list of rules moved from `/spil` to `/spil/regler`; links to a single game's rules are unchanged.
+
 ## Jokes
 
 - **Jokes and photos share one tab, "Minder", with a switch** (2026-12-22). Both are memories, and a fourth tab does not fit on a phone. They are not mixed per evening, since photos are not linked to evenings. That can still come later. See [jokes.md](features/jokes.md).

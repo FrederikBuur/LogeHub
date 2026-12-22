@@ -28,7 +28,7 @@ UI text is in Danish; the strings to use are shown in quotes.
 
 **Home page**
 - A full-width bar fixed to the bottom of the screen: heading "Log hurtigere ind næste gang", text "Brug Face ID, fingeraftryk eller pinkode i stedet for at vente på en mail.", and the buttons "Tilføj adgangsnøgle" and "Ikke nu".
-- "Ny aften" / "Nyt spil" floats above the bar, and the page can be scrolled clear of it.
+- "Ny aften" / "Nye regler" floats above the bar, and the page can be scrolled clear of it.
 - Added: "Klar. Næste gang kan du logge ind med adgangsnøgle." The bar goes away after 6 seconds.
 - Already added on this device: treated as added.
 - Cancelled: the bar stays, without an error. Any other error: "Noget gik galt. Prøv igen."

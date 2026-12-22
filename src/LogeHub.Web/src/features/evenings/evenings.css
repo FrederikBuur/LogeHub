@@ -178,7 +178,7 @@ a.pong-link {
   color: var(--event);
 }
 
-/* "Logeaften" or "Arrangement" at the top of the create form, and "Jokes" or "Billeder" under "Minder". */
+/* "Logeaften" or "Arrangement" at the top of the create form, and the views under "Spil" and "Minder". */
 .type-choice {
   display: flex;
   width: 100%;
@@ -212,7 +212,7 @@ a.pong-link {
   outline-offset: 3px;
 }
 
-/* "Ny aften" / "Nyt spil" / "Ny joke" / "Tilføj billeder": floats in the bottom right corner, lined up with the board's right edge on wide screens. */
+/* "Ny aften" / "Nye regler" / "Ny joke" / "Tilføj billeder": floats in the bottom right corner, lined up with the board's right edge on wide screens. */
 .pong-button.board-add {
   position: fixed;
   right: 1.25rem;
@@ -229,7 +229,7 @@ a.pong-link {
 }
 
 /* Room below the board, so the button and the passkey offer never cover the last row. */
-.pong-floor-page:has(.board-add) {
+.pong-floor-page:has(.board-add, .passkey-offer) {
   padding-bottom: calc(5.5rem + var(--passkey-offer-height, 0px));
 }
 
@@ -347,7 +347,7 @@ a.pong-link {
   }
 }
 
-/* Tabs across the top of the board: "Aftener" (the default), "Spilleregler" and "Minder". */
+/* Tabs across the top of the board: "Aftener" (the default), "Spil" and "Minder". */
 .board-tabs {
   align-self: stretch;
   margin: 0 -1rem 0.5rem;

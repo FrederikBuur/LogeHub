@@ -9,6 +9,8 @@ export type Route =
   | { page: 'new-evening' }
   | { page: 'evening'; id: string }
   | { page: 'edit-evening'; id: string }
+  | { page: 'play' }
+  | { page: 'meyer' }
   | { page: 'games' }
   | { page: 'new-game' }
   | { page: 'game'; id: string }
@@ -25,7 +27,9 @@ export const paths = {
   newEvening: () => '/aftener/ny',
   evening: (id: string) => `/aftener/${id}`,
   editEvening: (id: string) => `/aftener/${id}/rediger`,
-  games: () => '/spil',
+  play: () => '/spil',
+  meyer: () => '/spil/meyer',
+  games: () => '/spil/regler',
   newGame: () => '/spil/ny',
   game: (id: string) => `/spil/${id}`,
   editGame: (id: string) => `/spil/${id}/rediger`,
@@ -44,7 +48,9 @@ export function parseRoute(pathname: string): Route {
     if (parts.length === 3 && parts[2] === 'rediger') return { page: 'edit-evening', id: parts[1] }
   }
   if (parts[0] === 'spil') {
-    if (parts.length === 1) return { page: 'games' }
+    if (parts.length === 1) return { page: 'play' }
+    if (parts.length === 2 && parts[1] === 'meyer') return { page: 'meyer' }
+    if (parts.length === 2 && parts[1] === 'regler') return { page: 'games' }
     if (parts.length === 2 && parts[1] === 'ny') return { page: 'new-game' }
     if (parts.length === 2) return { page: 'game', id: parts[1] }
     if (parts.length === 3 && parts[2] === 'rediger') return { page: 'edit-game', id: parts[1] }

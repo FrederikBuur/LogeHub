@@ -88,7 +88,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
 
   return (
     <>
-      <DialogHeader section="Spilleregler" title={game ? 'Rediger spil' : 'Nyt spil'} />
+      <DialogHeader section="Spilleregler" title={game ? 'Rediger regler' : 'Nye regler'} />
       <form onSubmit={handleSubmit} className="pong-form" noValidate>
         <label className="pong-label" htmlFor="name">
           Navn
