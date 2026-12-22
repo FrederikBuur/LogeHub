@@ -734,6 +734,45 @@ a.pong-link {
   pointer-events: none;
 }
 
+/* With a mouse the browser draws the open list itself, with a blue highlight that CSS cannot reach.
+   Where the browser supports it (Chrome and Edge), the list takes the site's colours instead.
+   Touch screens keep the phone's own picker. */
+@media (hover: hover) and (pointer: fine) {
+  @supports (appearance: base-select) {
+    .pong-select select,
+    .pong-select ::picker(select) {
+      appearance: base-select;
+    }
+
+    /* The select has its own chevron beside it. */
+    .pong-select select::picker-icon {
+      display: none;
+    }
+
+    .pong-select ::picker(select) {
+      margin-block: 0.35rem;
+      padding: 0.35rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 0.6rem;
+      background: var(--card);
+      box-shadow: 0 0.6rem 1.5rem rgb(0 0 0 / 0.45);
+      color: var(--card-ink);
+    }
+
+    .pong-select option {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.35rem;
+    }
+
+    .pong-select option:hover,
+    .pong-select option:focus-visible {
+      outline: none;
+      background: var(--green-dark);
+      color: var(--on-color);
+    }
+  }
+}
+
 .pong-warning {
   display: flex;
   align-items: center;
