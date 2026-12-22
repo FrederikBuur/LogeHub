@@ -70,7 +70,7 @@ The page has three parts on a very dark green-grey background, never pure black 
 
 The header and table stay in place when moving between the pages below, so the photos do not reload. The header is on every page, signed in or not, and stays at the top while the page scrolls. The table has the same size and position on every page, including sign-in. On phones the cups shrink with the height of the screen, so the whole table fits below the header. The sign-in page needs less room at the near end, so its cups are bigger. On very short phones (iPhone SE) the sign-in table is lower than the others, so that page still fits without scrolling. A long error message can still make the table taller.
 
-**Loading:** while the API answers (it can take several seconds to start from cold), the table shows straight away with "Henter…" and a small bouncing ball. After 3 seconds the text changes to "Serveren vågner. Det tager lige et øjeblik…".
+**Loading:** while the API answers (it can take several seconds to start from cold), the table shows straight away with "Henter…" and a small ball bouncing on the table, seen from above: it grows and shrinks. The table's own ball is hidden meanwhile. After 3 seconds the text changes to "Serveren vågner. Det tager lige et øjeblik…".
 
 | Route | Page |
 |---|---|

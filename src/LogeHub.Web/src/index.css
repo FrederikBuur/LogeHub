@@ -40,6 +40,8 @@
   /* The dark page around the pong table, also behind it, so there is no flash before it renders. */
   background: var(--floor);
   -webkit-text-size-adjust: 100%;
+  /* The flash on a tapped or held link or button; the browser's own is blue on Android. */
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--wood-light) 35%, transparent);
 }
 
 * {
