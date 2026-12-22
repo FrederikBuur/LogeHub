@@ -1,0 +1,84 @@
+/* Jokes: the list under "Minder", and an evening's jokes in its popup. Shares the evening styles. */
+
+.joke-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.joke {
+  border-top: 1px solid var(--line);
+}
+
+/* Clickable in the list, plain in the evening popup. */
+.joke-link,
+.joke-plain {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.65rem 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.joke-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+  border-radius: 0.6rem;
+}
+
+@media (hover: hover) {
+  .joke-link:hover {
+    background: var(--line);
+  }
+}
+
+/* Jokes keep their line breaks, as they were typed. */
+.joke-text {
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.joke-input {
+  min-height: 6rem;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.evening-jokes {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.evening-jokes-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.evening-jokes-top h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.evening-jokes .joke:first-child {
+  border-top: none;
+}
+
+@media (min-width: 56rem) {
+  .joke-heading,
+  .joke-link {
+    padding-inline: 1rem;
+  }
+}

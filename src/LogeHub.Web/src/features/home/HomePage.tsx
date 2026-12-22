@@ -14,6 +14,9 @@ import { GameList } from '../games/GameList'
 import { GamePage } from '../games/GamePage'
 import '../games/games.css'
 import { useGames } from '../games/useGames'
+import { JokeForm } from '../jokes/JokeForm'
+import { JokeList } from '../jokes/JokeList'
+import { useJokes } from '../jokes/useJokes'
 import { AddPhotosButton } from '../photos/AddPhotosButton'
 import { PhotoGrid } from '../photos/PhotoGrid'
 import { usePhotos } from '../photos/usePhotos'
@@ -29,21 +32,27 @@ import { PhotoTable } from './PhotoTable'
 
 /**
  * The signed-in page: a header, the beer pong table with photos and the overview, and a board below
- * with the evening lists, the games to play and their rules, or the photos. Evenings and rules open, are created and are edited in a popup.
- * "Ny aften", "Nye regler" or "Tilføj billeder" floats in the bottom right corner, following the selected tab.
- * Meyer is played in the popup too.
- * The header and table stay mounted between pages. See docs/features/evenings.md, game-rules.md, playable-games.md and photo-upload.md.
+ * with the evening lists, the games to play and their rules, or the memories (jokes and photos).
+ * Evenings, rules and jokes open in a popup, and Meyer is played in one.
+ * One button, e.g. "Ny aften", floats in the bottom right corner, following what the board shows.
+ * The header and table stay mounted between pages.
+ * See docs/features/evenings.md, game-rules.md, playable-games.md, photo-upload.md and jokes.md.
  */
 export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: (me: Me) => void; onSignOut: () => void }) {
   const [changingName, setChangingName] = useState(false)
   const route = useRoute()
   const { overview, reload } = useOverview()
   const { games, reload: reloadGames } = useGames()
+  const { jokes, reload: reloadJokes } = useJokes()
   const { photos, upload, add: addPhotos, remove: removePhoto } = usePhotos()
   const { game: meyer, setGame: setMeyer } = useMeyer()
   const onPlay = route.page === 'play' || route.page === 'meyer'
   const onGames = route.page === 'games' || route.page === 'new-game' || route.page === 'game' || route.page === 'edit-game'
+  const onJokes = route.page === 'jokes' || route.page === 'new-joke' || route.page === 'edit-joke'
   const onPhotos = route.page === 'photos'
+  const onMemories = onJokes || onPhotos
+  // A joke added from an evening's popup goes back to it.
+  const jokeBackHref = route.page === 'new-joke' && route.eveningId ? paths.evening(route.eveningId) : paths.jokes()
 
   const board =
     route.page === 'not-found' ? (
@@ -53,18 +62,12 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           ← Alle aftener
         </Link>
       </>
-    ) : onPlay || onGames ? (
-      <>
-        <nav className="board-switch" aria-label="Spil">
-          <Link href={paths.play()} aria-current={onPlay ? 'page' : undefined}>
-            Spil
-          </Link>
-          <Link href={paths.games()} aria-current={onGames ? 'page' : undefined}>
-            Regler
-          </Link>
-        </nav>
-        {onPlay ? <PlayList meyerInProgress={meyer !== null} /> : <GameList games={games} />}
-      </>
+    ) : onPlay ? (
+      <PlayList meyerInProgress={meyer !== null} />
+    ) : onGames ? (
+      <GameList games={games} />
+    ) : onJokes ? (
+      <JokeList jokes={jokes} overview={overview} />
     ) : onPhotos ? (
       <PhotoGrid photos={photos} upload={upload} onDelete={removePhoto} />
     ) : (
@@ -72,8 +75,8 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
     )
 
   // One floating button, which adds to the selected tab.
-  const addHref = onGames ? paths.newGame() : paths.newEvening()
-  const addLabel = onGames ? 'Nye regler' : 'Ny aften'
+  const addHref = onGames ? paths.newGame() : onJokes ? paths.newJoke() : paths.newEvening()
+  const addLabel = onGames ? 'Nye regler' : onJokes ? 'Ny joke' : 'Ny aften'
 
   let dialog: { key: string; content: ReactNode } | null = null
   if (route.page === 'new-evening') {
@@ -85,7 +88,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
         route.page === 'edit-evening' ? (
           <EveningForm key="edit" id={route.id} meId={me.id} overview={overview} onChanged={reload} />
         ) : (
-          <EveningPage key="view" id={route.id} overview={overview} onChanged={reload} />
+          <EveningPage key="view" id={route.id} overview={overview} jokes={jokes} onChanged={reload} />
         ),
     }
   } else if (route.page === 'meyer') {
@@ -102,6 +105,20 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           <GamePage key="view" id={route.id} onChanged={reloadGames} />
         ),
     }
+  } else if (route.page === 'new-joke' || route.page === 'edit-joke') {
+    dialog = {
+      key: route.page,
+      content: (
+        <JokeForm
+          id={route.page === 'edit-joke' ? route.id : undefined}
+          eveningId={route.page === 'new-joke' ? route.eveningId : undefined}
+          jokes={jokes}
+          overview={overview}
+          backHref={jokeBackHref}
+          onChanged={reloadJokes}
+        />
+      ),
+    }
   }
 
   return (
@@ -110,22 +127,42 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
       header={<SiteHeader name={me.name} onChangeName={() => setChangingName(true)} onSignOut={onSignOut} />}
       nearEnd={<TableOverview overview={overview} />}
       below={
-        <section className="pong-board" aria-label={onPlay || onGames ? 'Spil' : onPhotos ? 'Billeder' : 'Aftener'}>
+        <section className="pong-board" aria-label={onPlay || onGames ? 'Spil' : onMemories ? 'Minder' : 'Aftener'}>
           <PasskeyOffer />
           {route.page !== 'not-found' && (
             <div className="board-tabs">
               <nav className="board-tabs-links" aria-label="Sider">
-                <Link className="board-tab" href={paths.evenings()} aria-current={onPlay || onGames || onPhotos ? undefined : 'page'}>
+                <Link className="board-tab" href={paths.evenings()} aria-current={onPlay || onGames || onMemories ? undefined : 'page'}>
                   <CalendarIcon /> Aftener
                 </Link>
                 <Link className="board-tab" href={paths.play()} aria-current={onPlay || onGames ? 'page' : undefined}>
                   <DiceIcon /> Spil
                 </Link>
-                <Link className="board-tab" href={paths.photos()} aria-current={onPhotos ? 'page' : undefined}>
-                  <PhotoIcon /> Billeder
+                <Link className="board-tab" href={paths.jokes()} aria-current={onMemories ? 'page' : undefined}>
+                  <PhotoIcon /> Minder
                 </Link>
               </nav>
             </div>
+          )}
+          {(onPlay || onGames) && (
+            <nav className="type-choice" aria-label="Spil">
+              <Link className="type-choice-option" href={paths.play()} aria-current={onPlay ? 'page' : undefined}>
+                Spil
+              </Link>
+              <Link className="type-choice-option" href={paths.games()} aria-current={onGames ? 'page' : undefined}>
+                Regler
+              </Link>
+            </nav>
+          )}
+          {onMemories && (
+            <nav className="type-choice" aria-label="Minder">
+              <Link className="type-choice-option" href={paths.jokes()} aria-current={onJokes ? 'page' : undefined}>
+                Jokes
+              </Link>
+              <Link className="type-choice-option" href={paths.photos()} aria-current={onPhotos ? 'page' : undefined}>
+                Billeder
+              </Link>
+            </nav>
           )}
           {board}
           {onPhotos ? (
@@ -141,8 +178,10 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           {dialog && (
             <EveningDialog
               key={dialog.key}
-              label={onPlay ? 'Meyer' : onGames ? 'Spilleregler' : 'Aften'}
-              onClose={() => navigate(onPlay ? paths.play() : onGames ? paths.games() : paths.evenings())}
+              label={onPlay ? 'Meyer' : onGames ? 'Spilleregler' : onJokes ? 'Joke' : 'Aften'}
+              onClose={() =>
+                navigate(onPlay ? paths.play() : onGames ? paths.games() : onJokes ? jokeBackHref : paths.evenings())
+              }
             >
               {dialog.content}
             </EveningDialog>
@@ -154,8 +193,9 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
                 initialName={me.name ?? ''}
                 onSaved={(updated) => {
                   onMeChanged(updated)
-                  // The evenings and the rotation show the name too.
+                  // The evenings, the rotation and the jokes show the name too.
                   reload()
+                  reloadJokes()
                   setChangingName(false)
                 }}
               />

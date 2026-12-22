@@ -12,6 +12,7 @@ public static class ErrorCodes
     public const string NameRequired = "name_required";
     public const string DateTaken = "date_taken";
     public const string EveningInPast = "evening_in_past";
+    public const string EveningHasJokes = "evening_has_jokes";
     public const string NameTaken = "name_taken";
     public const string PhotoInvalid = "photo_invalid";
     public const string PhotoTooLarge = "photo_too_large";
@@ -31,4 +32,5 @@ public static class ValidationCodes
     public const string NotFound = "not_found";
     public const string Min = "min";
     public const string NotAllowed = "not_allowed";
+    public const string InFuture = "in_future";
 }

@@ -48,13 +48,13 @@ There are no lives and no final winner. The game goes on until the players end i
 - Dice are rolled with `crypto.getRandomValues`, with every face equally likely.
 
 ## Pages
-UI text is in Danish. The "Spilleregler" tab becomes "Spil", with a choice between "Spil" and "Regler" at the top, so the number of tabs stays the same.
+UI text is in Danish. The "Spilleregler" tab becomes "Spil", with a choice between "Spil" and "Regler" at the top, like "Minder", so the number of tabs stays the same.
 
 | Route | Page |
 |---|---|
 | `/spil` | Games to play, for now only Meyer |
 | `/spil/meyer` | Meyer, in a popup over the list |
-| `/spil/regler` | The list of rules, which is at `/spil` today |
+| `/spil/regler` | The list of rules, which was at `/spil` before |
 
 The other rules pages (`/spil/ny`, `/spil/{id}`, `/spil/{id}/rediger`) keep their addresses. "Nyt spil" becomes "Nye regler" and shows only on "Regler".
 
@@ -62,7 +62,7 @@ The other rules pages (`/spil/ny`, `/spil/{id}`, `/spil/{id}/rediger`) keep thei
 - **Start:** tap the players in turn order, at least 2. The first one starts. "Start spillet".
 - **Before a round:** the starting player's name, "Du starter runden. Hæld op i den fælles kop." and "Der er hældt op".
 - **A turn:** whose turn it is, the two dice, the name of the roll, rolls used and allowed, "Slå" / "Slå igen" and "Behold". After the last allowed roll there is only "Videre til næste" or "Se hvem der taber". A roll that adds a drink says so, e.g. "Hæld en tår i koppen."
-- **Always in view:** each player's held roll, who is losing right now ("Taber lige nu"), and what has been added to the cup and the losers' pool this round.
+- **Below the buttons:** each player's held roll, who is losing right now ("Taber lige nu"), and what has been added to the cup and the losers' pool this round.
 - **After a round:** "{name} taber", what they have to drink, and "Næste runde".
 - **Closing the popup** keeps the game, and the list shows "I gang".
 - **"Afslut spillet"** asks first, then goes back to picking players.

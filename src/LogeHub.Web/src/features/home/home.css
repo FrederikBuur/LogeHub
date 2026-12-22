@@ -103,7 +103,7 @@
   box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.35);
 }
 
-/* Only from the "Billeder" tab. */
+/* Only from "Billeder" under "Minder". */
 .pong-button.photo-dialog-delete {
   position: absolute;
   right: 0.75rem;

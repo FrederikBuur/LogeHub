@@ -36,7 +36,7 @@ This runs Postgres, Auth and Storage in Docker, and creates the private `photos`
 
 Sign-up is disabled: only invited users can sign in, locally as in production.
 
-Photos are added on the site, in the "Billeder" tab. Photos are never committed, because the repository is public. Without photos, the home page says "Ingen billeder endnu."
+Photos are added on the site, under "Minder" > "Billeder". Photos are never committed, because the repository is public. Without photos, the home page says "Ingen billeder endnu."
 
 ### 2. Configure and start the API
 ```bash

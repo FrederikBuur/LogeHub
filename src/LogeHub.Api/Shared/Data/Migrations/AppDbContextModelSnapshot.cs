@@ -138,6 +138,49 @@ namespace LogeHub.Api.Shared.Data.Migrations
                     b.ToTable("games", (string)null);
                 });
 
+            modelBuilder.Entity("LogeHub.Api.Shared.Jokes.Joke", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid>("CreatedByMemberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by_member_id");
+
+                    b.Property<Guid>("EveningId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("evening_id");
+
+                    b.Property<Guid?>("SaidByMemberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("said_by_member_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("text");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByMemberId");
+
+                    b.HasIndex("EveningId");
+
+                    b.HasIndex("SaidByMemberId");
+
+                    b.ToTable("jokes", (string)null);
+                });
+
             modelBuilder.Entity("LogeHub.Api.Shared.Members.Member", b =>
                 {
                     b.Property<Guid>("Id")
@@ -204,6 +247,28 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("LogeHub.Api.Shared.Jokes.Joke", b =>
+                {
+                    b.HasOne("LogeHub.Api.Shared.Members.Member", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByMemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LogeHub.Api.Shared.Evenings.Evening", null)
+                        .WithMany()
+                        .HasForeignKey("EveningId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LogeHub.Api.Shared.Members.Member", "SaidBy")
+                        .WithMany()
+                        .HasForeignKey("SaidByMemberId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("SaidBy");
                 });
 #pragma warning restore 612, 618
         }

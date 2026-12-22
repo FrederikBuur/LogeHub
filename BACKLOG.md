@@ -19,12 +19,13 @@ Pick the next feature from the ideas below.
 - **Leaderboard:** overall standings from the games across the year
 - **Photo gallery:** photos for each evening
 - **Multiple hosts per evening:** co-hosted evenings, like Bøye and Kahlke's "tour de loge pt3" in season 8
-- **Joke and notes:** the evening's joke ("dagens joke") and funny notes from the evening, like in the old spreadsheet
+- **Notes and joke of the evening:** pick the evening's best joke ("dagens joke") and write funny notes from the evening, like in the old spreadsheet
 - **Calendar:** .ics invitation for the next evening
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
 - **Playable games:** a "Spil" tab with games to play on the site, next to the rules. The first is the lodge's Meyer with open dice, on one shared screen. Spec: [docs/features/playable-games.md](docs/features/playable-games.md)
+- **Jokes:** the jokes said during an evening or event, in a "Minder" tab together with the photos and in the evening's popup. Spec: [docs/features/jokes.md](docs/features/jokes.md)
 - **Photo upload:** a "Billeder" tab with all the photos from the cups, where every member can add and delete them. Spec: [docs/features/photo-upload.md](docs/features/photo-upload.md)
 - **Events:** things the lodge does outside the seasons, such as the yearly Christmas dinner, with a name, date and place, in the same list as the evenings. Spec: [docs/features/events.md](docs/features/events.md)
 - **Passkey sign-in:** sign in with Face ID, a fingerprint or a PIN, with the magic link as backup. Spec: [docs/features/passkeys.md](docs/features/passkeys.md)

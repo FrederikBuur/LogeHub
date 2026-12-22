@@ -1,35 +1,5 @@
 /* The games to play, and Meyer in the popup. Shares the evening and game rules styles. */
 
-/* "Spil" or "Regler", below the tabs. */
-.board-switch {
-  display: flex;
-  width: 100%;
-  max-width: 22rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 0.6rem;
-}
-
-.board-switch a {
-  flex: 1;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  color: var(--ink);
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-}
-
-.board-switch a[aria-current='page'] {
-  background: var(--card-ink);
-  color: var(--paint);
-}
-
-.board-switch a:focus-visible,
-.meyer-player:focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: 3px;
-}
-
 /* Picking the players */
 
 .meyer-players {
@@ -59,6 +29,11 @@
 
 .meyer-player[aria-pressed='true'] {
   border-color: var(--upcoming);
+}
+
+.meyer-player:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
 }
 
 /* The place in the turn order. */

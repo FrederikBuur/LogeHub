@@ -7,7 +7,8 @@ namespace LogeHub.Api.Features.Evenings;
 
 /// <summary>
 /// Deletes an evening created by mistake. Past evenings are the lodge's history and cannot be deleted;
-/// an evening can still be deleted on its own date.
+/// an evening can still be deleted on its own date,
+/// unless it has jokes.
 /// </summary>
 public static class DeleteEvening
 {
@@ -25,7 +26,11 @@ public static class DeleteEvening
             return ErrorCodes.Problem(StatusCodes.Status409Conflict, ErrorCodes.EveningInPast);
         }
 
-        await evenings.DeleteAsync(evening, cancellationToken);
+        if (!await evenings.DeleteAsync(evening, cancellationToken))
+        {
+            return ErrorCodes.Problem(StatusCodes.Status409Conflict, ErrorCodes.EveningHasJokes);
+        }
+
         return TypedResults.NoContent();
     }
 }
