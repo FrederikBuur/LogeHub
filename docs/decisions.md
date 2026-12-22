@@ -60,6 +60,11 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **Game rules are stored in the database and every member can edit them** (2026-12-21). House rules change at the table, so all six should be able to fix them without a commit. One plain list sorted by name, no types or grouping, since there will only be a handful of games. Plain text with line breaks rather than Markdown, to avoid a package. "Last edited by" instead of an edit history. See [game-rules.md](features/game-rules.md).
 
+## Playable games
+
+- **Meyer runs only in the browser, on one shared screen** (2026-12-22). With open dice nobody has anything to hide, so the players do not need a phone each. Nothing is stored or shared between devices, so the rules of the game are in the frontend, as an exception to "all business logic goes through the backend": the API would only add a cold start and a wait on every roll. A game played from separate phones, or saved results, would move the rules to the API. See [playable-games.md](features/playable-games.md).
+- **Games and their rules share the "Spil" tab** (2026-12-22). A fourth tab is too wide for a phone. The list of rules moved from `/spil` to `/spil/regler`; links to a single game's rules are unchanged.
+
 ## Hosting and cost
 
 - **Free tiers only, with a budget alert** (2026-12-18). It is a hobby site for six people. A budget on the resource group sends an email as soon as actual cost exceeds 0. See [foundation.md](features/foundation.md), Part 2.

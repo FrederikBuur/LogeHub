@@ -3,7 +3,7 @@ import { Waiting } from '../../components/Waiting'
 import { Link, paths } from '../../lib/router'
 import type { Games } from './useGames'
 
-/** Below the table, under the "Spilleregler" tab: all games in one list, sorted by name, "Nyt spil" sits in the tab row (see HomePage). */
+/** Below the table, under "Regler" in the "Spil" tab: the rules of all games in one list, sorted by name. */
 export function GameList({ games }: { games: Games }) {
   return (
     <>

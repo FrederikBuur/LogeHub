@@ -19,9 +19,9 @@ export const CalendarIcon = () => (
     <path d="M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5" />
   </Icon>
 )
-export const BookIcon = () => (
+export const DiceIcon = () => (
   <Icon>
-    <path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14" />
+    <path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8.5 8.5v.01M15.5 8.5v.01M12 12v.01M8.5 15.5v.01M15.5 15.5v.01" />
   </Icon>
 )
 export const PhotoIcon = () => (

@@ -1,0 +1,222 @@
+/* The games to play, and Meyer in the popup. Shares the evening and game rules styles. */
+
+/* "Spil" or "Regler", below the tabs. */
+.board-switch {
+  display: flex;
+  width: 100%;
+  max-width: 22rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.6rem;
+}
+
+.board-switch a {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.board-switch a[aria-current='page'] {
+  background: var(--card-ink);
+  color: var(--paint);
+}
+
+.board-switch a:focus-visible,
+.meyer-player:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Picking the players */
+
+.meyer-players {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meyer-player {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--floor);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.meyer-player[aria-pressed='true'] {
+  border-color: var(--upcoming);
+}
+
+/* The place in the turn order. */
+.meyer-place {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.meyer-player[aria-pressed='true'] .meyer-place {
+  border-color: var(--upcoming);
+  background: var(--upcoming);
+  color: var(--paint);
+}
+
+/* A turn */
+
+.meyer-turn {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: center;
+}
+
+.dice {
+  display: flex;
+  gap: 1rem;
+}
+
+.die {
+  width: 5rem;
+  height: 5rem;
+}
+
+.die rect {
+  fill: var(--cream);
+}
+
+.die circle {
+  fill: var(--paint);
+}
+
+.die-blank rect {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.dice-rolling .die {
+  animation: die-shake 0.3s linear infinite;
+}
+
+.dice-rolling .die:last-child {
+  animation-direction: reverse;
+}
+
+@keyframes die-shake {
+  25% {
+    transform: translateY(-0.4rem) rotate(9deg);
+  }
+  75% {
+    transform: translateY(0.2rem) rotate(-9deg);
+  }
+}
+
+/* Two lines, so the buttons do not move when a roll adds a drink. */
+.meyer-result {
+  display: grid;
+  align-content: center;
+  min-height: 4.25rem;
+}
+
+.meyer-result strong {
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.meyer-pour {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.meyer-actions {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.evening-dialog .meyer-actions .pong-button {
+  flex: 1;
+  min-height: 3.25rem;
+}
+
+.meyer-drink {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.meyer-pot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+}
+
+.meyer-pot dt {
+  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  font-size: 0.9rem;
+}
+
+.meyer-pot dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.meyer-standings {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meyer-standings li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.8rem;
+}
+
+.meyer-standings li + li {
+  border-top: 1px solid var(--line);
+}
+
+.meyer-standings li[aria-current] {
+  background: color-mix(in srgb, var(--upcoming) 16%, transparent);
+}
+
+.meyer-standing-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.meyer-held {
+  font-weight: 600;
+  text-align: right;
+}
+
+.meyer-losing {
+  color: var(--warning);
+  font-size: 0.85rem;
+  font-weight: 600;
+}

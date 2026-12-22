@@ -24,6 +24,7 @@ Pick the next feature from the ideas below.
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Playable games:** a "Spil" tab with games to play on the site, next to the rules. The first is the lodge's Meyer with open dice, on one shared screen. Spec: [docs/features/playable-games.md](docs/features/playable-games.md)
 - **Photo upload:** a "Billeder" tab with all the photos from the cups, where every member can add and delete them. Spec: [docs/features/photo-upload.md](docs/features/photo-upload.md)
 - **Events:** things the lodge does outside the seasons, such as the yearly Christmas dinner, with a name, date and place, in the same list as the evenings. Spec: [docs/features/events.md](docs/features/events.md)
 - **Passkey sign-in:** sign in with Face ID, a fingerprint or a PIN, with the magic link as backup. Spec: [docs/features/passkeys.md](docs/features/passkeys.md)

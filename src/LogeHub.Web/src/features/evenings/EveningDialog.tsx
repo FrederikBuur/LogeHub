@@ -30,7 +30,7 @@ export function EveningDialog({ label, onClose, children }: { label: string; onC
 }
 
 /** The top of a popup: the part of the site it belongs to, and its heading, above a line. */
-export function DialogHeader({ section, title }: { section?: 'Aftener' | 'Spilleregler'; title: string }) {
+export function DialogHeader({ section, title }: { section?: 'Aftener' | 'Spil' | 'Spilleregler' | 'Meyer'; title: string }) {
   return (
     <header className="dialog-header">
       {section && <p className="dialog-section">{section}</p>}
