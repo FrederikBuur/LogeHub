@@ -30,7 +30,9 @@ export function RotationStatus({ rotation }: { rotation: Rotation }) {
         {members.map((member) => (
           <li key={member.id} className="rotation-member">
             <Mark status={member.status} />
-            <span className="rotation-name">{member.name}</span>
+            <span className="rotation-name" title={member.name}>
+              {member.name}
+            </span>
             <span className="visually-hidden">: {labels[member.status]}</span>
           </li>
         ))}

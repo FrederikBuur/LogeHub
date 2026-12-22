@@ -24,8 +24,8 @@
 .pong-floor {
   /* The colours are the palette in index.css. */
   /* On phones the cups shrink with the screen's height, so the whole table fits below the header.
-     34.6rem is everything but the rack, including the near end. The sign-in page has bigger cups (sign-in.css). */
-  --cup: clamp(1.5rem, calc((100svh - 34.6rem) / 3.25), min(13vw, 4.5rem));
+     29.5rem is everything but the rack, including the near end. The sign-in page has bigger cups (sign-in.css). */
+  --cup: clamp(1.5rem, calc((100svh - 29.5rem) / 3.55), min(17vw, 5.6rem));
   /* Wood grain, drawn with SVG noise stretched along the board. Runs down the table on phones. */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.07 0.0035' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.22 0 0 0 0 0.07 2.6 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 
@@ -79,7 +79,8 @@
 
 .pong-rack {
   position: relative;
-  margin-top: calc(var(--cup) * 0.15);
+  /* Room for the tip of the triangle below. */
+  margin-block: calc(var(--cup) * 0.15) calc(var(--cup) * 0.6);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -147,58 +148,6 @@
   display: none;
 }
 
-/* The curved green banner across the middle, with "LOGEN" painted on it */
-
-.pong-banner {
-  align-self: stretch;
-  display: block;
-  width: 70%;
-  max-width: 24rem;
-  /* Room for the tip of the triangle. */
-  margin: calc(var(--cup) * 0.3) auto 0;
-  overflow: visible;
-}
-
-.pong-banner use {
-  fill: none;
-  stroke-linejoin: miter;
-}
-
-.pong-banner-shadow {
-  stroke: var(--ink);
-  stroke-width: 20;
-  filter: blur(3px);
-  opacity: 0.85;
-}
-
-/* A black outline around a thin wood-coloured edge, like the paint on the table. */
-.pong-banner-outline {
-  stroke: var(--ink);
-  stroke-width: 14;
-}
-
-.pong-banner-rim {
-  stroke: var(--wood-light);
-  stroke-width: 8;
-}
-
-.pong-banner .pong-banner-band {
-  fill: var(--green);
-  stroke: none;
-}
-
-.pong-banner-text {
-  fill: var(--wood-light);
-  stroke: var(--ink);
-  stroke-width: 2.5px;
-  paint-order: stroke;
-  font-family: 'Jost', system-ui, sans-serif;
-  font-size: 46px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 /* The near end: where you stand and throw from */
 
 .pong-near-end {
@@ -252,12 +201,12 @@
     padding: 2rem;
   }
 
-  /* The near end on the left, the banner in the middle, the rack at the far right. */
+  /* The near end on the left, the rack at the far right. */
   .pong-table {
     width: min(100%, 80rem);
     display: grid;
-    /* The near end keeps room for its cards and controls; the banner gives way first. */
-    grid-template-columns: clamp(20.5rem, 29vw, 26rem) minmax(0, 1fr) auto;
+    /* The near end keeps room for its cards and controls. */
+    grid-template-columns: clamp(20.5rem, 29vw, 26rem) minmax(0, 1fr);
     align-items: center;
     gap: 2.5rem;
     padding: 4.5rem 3.5rem;
@@ -274,17 +223,8 @@
     padding: 0 0 0 1rem;
   }
 
-  .pong-banner {
-    width: 100%;
-    max-width: 22rem;
-    margin: 0 auto;
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-  }
-
   .pong-rack {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
     justify-self: end;
     /* Room for the tip of the triangle. */

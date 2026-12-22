@@ -27,8 +27,8 @@ type Props = {
 }
 
 /**
- * The lodge's own beer pong table seen from above, on a dark floor: a rack of cups at the far end,
- * the "LOGEN" banner across the middle and the page's content at the near end.
+ * The lodge's own beer pong table seen from above, on a dark floor: a rack of cups at the far end
+ * and the page's content at the near end.
  * See docs/features/home-page.md and docs/features/sign-in-page.md.
  */
 export function PongTable({ pong, renderCup, rackLabel, rackMessage, nearEnd, showBall = true, children, header, below }: Props) {
@@ -60,26 +60,6 @@ export function PongTable({ pong, renderCup, rackLabel, rackMessage, nearEnd, sh
           ))}
           {rackMessage}
         </div>
-
-        <svg className="pong-banner" viewBox="0 -5 430 130" aria-hidden="true">
-          <defs>
-            {/* One full wave, dipping on the left and rising on the right, with straight ends. The top and bottom edges are the centre line moved up and down. */}
-            <path
-              id="pong-banner-shape"
-              d="M 15 28 C 45 35, 75 44, 98 44 C 175 44, 250 7, 327 7 C 365 7, 395 15, 415 26 L 415 96 C 395 85, 365 77, 327 77 C 250 77, 175 114, 98 114 C 75 114, 45 105, 15 98 Z"
-            />
-            <path id="pong-banner-centre" d="M 15 63 C 45 70, 75 79, 98 79 C 175 79, 250 42, 327 42 C 365 42, 395 50, 415 61" />
-          </defs>
-          <use href="#pong-banner-shape" className="pong-banner-shadow" />
-          <use href="#pong-banner-shape" className="pong-banner-outline" />
-          <use href="#pong-banner-shape" className="pong-banner-rim" />
-          <use href="#pong-banner-shape" className="pong-banner-band" />
-          <text className="pong-banner-text" dominantBaseline="central">
-            <textPath href="#pong-banner-centre" startOffset="50%" textAnchor="middle">
-              Logen
-            </textPath>
-          </text>
-        </svg>
 
         <div className="pong-near-end">
           {nearEnd}

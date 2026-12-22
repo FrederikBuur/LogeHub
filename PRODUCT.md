@@ -40,8 +40,8 @@ Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a
 | Variable | Value | Use |
 |---|---|---|
 | `--wood` | #d29b62 | The table's oak plywood |
-| `--wood-light` | #f1d3a2 | The banner's rim and lettering, the logo, "Log ud", the dates in the list |
-| `--green` | #1f8a3b | The table's edge, the banner, the thin border on buttons |
+| `--wood-light` | #f1d3a2 | The logo, "Log ud", the dates in the list |
+| `--green` | #1f8a3b | The table's edge, the thin border on buttons |
 | `--green-dark` | #17672c | Buttons, the next-evening card, rotation checks, input borders on the wood |
 | `--cup-red` | #d3262e | The cups |
 | `--cup-red-dark` | #8c1219 | Inside the cups, errors, the delete button |
@@ -66,4 +66,4 @@ About 54 photos and memes from previous evenings, uploaded to the `photos` bucke
 - The members' own content leads; the interface stays out of its way.
 - Built for six people: simple over scalable, personal over generic.
 - Phone first.
-- Names as the members chose them, never shortened.
+- Names as the members chose them, never shortened. The one exception is the season card, where a name that does not fit on one line ends in "…".
