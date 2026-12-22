@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Beer } from '../../components/pong/Beer'
 import { PongTable } from '../../components/pong/PongTable'
 import { usePongThrow, type PongThrow } from '../../components/pong/usePongThrow'
 import { SiteHeader } from '../../components/SiteHeader'
@@ -24,7 +25,8 @@ export function BeerTable({ nearEnd, pong, hitCup = null, onSignOut }: Props) {
       pong={pong ?? ownPong}
       header={<SiteHeader onSignOut={onSignOut} />}
       renderCup={(index, ref) => (
-        <div className="pong-cup pong-cup-beer" ref={ref}>
+        <div className="pong-cup" ref={ref}>
+          <Beer />
           {index === hitCup && <span className="pong-cup-ball" />}
         </div>
       )}
