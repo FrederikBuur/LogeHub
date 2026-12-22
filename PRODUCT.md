@@ -10,9 +10,9 @@ web
 The six members of Logen ("the lodge"), a fixed group of friends: Frederik Buur, Frederik Bæk, Frederik Bøye, Frederik Larsen, Martin Jensen and Andreas Kahlke. They open the site mostly on their phones, often around an evening: before one, to see what is coming, or after one, to look back. Nobody else ever uses it.
 
 ## Product Purpose
-LogeHub is the lodge's shared hub for its evenings. A few times a year a member hosts an evening with food, drinks and games around a theme they pick in advance. The site keeps track of who hosts, when, and the theme, and will grow features such as RSVP, voting, games and a leaderboard (see `BACKLOG.md`).
+LogeHub is the lodge's shared hub for its evenings. A few times a year a member hosts an evening with food, drinks and games around a theme they pick in advance. The site keeps track of who hosts, when, and the theme, and holds the rules of the games the lodge plays. It will grow features such as RSVP, voting and a leaderboard (see `BACKLOG.md`).
 
-Right now only sign-in exists, so the signed-in home page is temporary. Success for that page: members enjoy the photos from previous evenings and are excited for the site to be built out.
+Members can sign in, see and edit evenings and events, follow the host rotation, and look up and edit game rules. Success for the home page: members see at a glance what is coming and who hosts, and enjoy the photos from previous evenings.
 
 ## Positioning
 It is made by and for six specific friends. Its content is their own: their photos, their inside jokes, their themes, their names. No other product could carry it.
@@ -24,7 +24,8 @@ The evenings revolve around competitive drinking games, funny themes and a lot o
 - Invite-only sign-in with a magic link, or a passkey added after the first sign-in; members enter their name on first sign-in.
 - Members choose the name the others see, which can be a nickname, and can change it. Four are called Frederik, so the form asks for a name the others can recognise.
 - All UI text is Danish; code and documentation are English.
-- Home page (temporary): a changing selection of the lodge's photos, each opens large in a popup, and "Log ud". These behaviours must stay; the look is open.
+- Home page: the lodge's beer pong table with a changing selection of its photos, each opens large in a popup, the next evening or event, and the host rotation. Below the table are the lists of evenings (with events) and games. "Log ud" is in the header.
+- An evening's theme is secret to everyone but the host until the day after.
 - Photos live in a private Supabase Storage bucket and are served through signed URLs. The repository is public, so photos are never committed.
 - Stack: React + TypeScript (Vite) frontend, no UI library. New packages need approval.
 

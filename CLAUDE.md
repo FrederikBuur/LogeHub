@@ -6,17 +6,18 @@ A private website for "Logen" (the lodge): a group of 6 friends who take turns h
 The users are always the same 6 people. Build for that scale: simple over scalable.
 
 ## Workflow (important)
-- **One feature at a time.** Features are picked from `BACKLOG.md` and specified in `docs/features/<feature>.md` before any code is written.
-- Before writing code: read the feature spec, write a short plan (files, endpoints, data model changes) and get it approved.
+- **One feature per branch and pull request.** Separate features may be worked on in parallel. Features are picked from `BACKLOG.md` and specified in `docs/features/<feature>.md` before any code is written.
+- Before writing code for a feature: read the feature spec, write a short plan (files, endpoints, data model changes) and get it approved.
 - Build only what the spec describes. Do not build anything listed under "Out of scope". New ideas go into `BACKLOG.md`.
 - A feature is done when its acceptance criteria are met, tests pass and `BACKLOG.md` is updated.
 - Small, focused commits.
 
 ## How Claude should work
 - **Be concise and clear** in questions, status updates and responses.
-- **Never assume.** If anything is unclear, ask before acting.
+- **Ask when the answer changes the result.** Otherwise pick the sensible option and say which.
 - **Be critical of instructions.** If an instruction seems wrong, risky or at odds with the spec or these rules, say so before following it.
-- **Plan first, always.** Before adding, editing or deleting anything, propose a plan and wait for the user's approval.
+- **Get approval for what matters:** new features, database changes, new packages, and anything that is hard to undo. For fixes and small changes, go ahead and explain them in the pull request.
+- **The user merges.** Every merge to `main` deploys the site, so never merge a pull request without being asked.
 - **No new packages or libraries without asking.** Explain why it is needed and why it cannot be done with what the project already uses.
 
 ## Language
@@ -40,7 +41,7 @@ The users are always the same 6 people. Build for that scale: simple over scalab
 - The frontend signs in through `supabase-js` (magic link or passkey) and calls the backend API with the Supabase JWT as `Authorization: Bearer <token>`.
 - **Membership is invite only.** Public sign-up is disabled in Supabase; being invited is what makes someone a member. Same flow locally and in production.
 - The backend validates the JWT (Supabase JWKS/issuer) and looks the user up in the `members` table by Supabase user id, creating the row on first use if the user was invited. A valid Supabase user who was not invited gets `403`.
-- All business logic and data access go through the backend. The frontend talks to Supabase only for sign-in, never for data.
+- All business logic and data access go through the backend. The frontend talks to Supabase only for sign-in, never for data. The one exception is photos: the API hands out signed URLs, and the browser loads the images straight from Supabase Storage.
 - The database schema is managed by EF Core migrations from the backend. Do not make manual changes in the Supabase dashboard, and do not use Supabase CLI migrations (`supabase/migrations`); the CLI is only used to run Supabase locally.
 
 ## Folder structure (planned)
@@ -75,7 +76,7 @@ docs/
 - Cover at least: happy path, validation and access (not signed in → 401, not a member → 403).
 
 ## Skills
-Project skills live in `.claude/skills/` and are copied from public repositories (see `.claude/skills/SOURCES.md`). This file wins over any skill: if a skill says otherwise (e.g. on migrations, packages, layers or skipping the plan), follow CLAUDE.md.
+Project skills live in `.claude/skills/` and are copied from public repositories (see `.claude/skills/SOURCES.md`). This file wins over any skill: if a skill says otherwise (e.g. on migrations, packages, layers or approval), follow CLAUDE.md. An approved spec also replaces a skill's own question rounds: ask only about what the spec leaves open.
 
 ## Commands
 See `README.md` for first-time setup (user-secrets, `.env.local`).
