@@ -23,28 +23,64 @@ public static class EveningsEndpoints
     }
 }
 
+/// <param name="Type">See <see cref="EveningTypes"/>. Events have a name and a place; evenings have a theme, a season and a host.</param>
 /// <param name="Theme">Null when there is none, or when it is hidden from the viewer.</param>
 /// <param name="ThemeHidden">True when the theme is a secret the viewer may not see yet.</param>
-public sealed record EveningResponse(Guid Id, DateOnly Date, string? Theme, bool ThemeHidden, int Season, MemberResponse Host)
+public sealed record EveningResponse(
+    Guid Id, string Type, DateOnly Date, string? Name, string? Place, string? Theme, bool ThemeHidden, int? Season, MemberResponse? Host)
 {
     public static EveningResponse For(Evening evening, Guid viewerId, DateOnly today)
     {
         var visible = evening.IsThemeVisibleTo(viewerId, today);
         return new(
             evening.Id,
+            evening.Type,
             evening.Date,
+            evening.Name,
+            evening.Place,
             visible ? evening.Theme : null,
             !visible,
             evening.Season,
-            new MemberResponse(evening.Host.Id, evening.Host.Name!));
+            evening.Host is null ? null : new MemberResponse(evening.Host.Id, evening.Host.Name!));
     }
 }
 
-/// <summary>The body of create and update.</summary>
-public sealed record EveningRequest(DateOnly? Date, Guid? HostMemberId, string? Theme, int? Season)
+/// <summary>The body of create and update. Fields that belong to the other type are ignored.</summary>
+/// <param name="Type">See <see cref="EveningTypes"/>. Left out, it is an evening on create, and the existing type on update.</param>
+public sealed record EveningRequest(
+    DateOnly? Date, Guid? HostMemberId, string? Theme, int? Season, string? Type = null, string? Name = null, string? Place = null)
 {
+    /// <summary>Checks the fields of an event. Returns the errors per field, or the valid values.</summary>
+    public (Dictionary<string, string[]>? Errors, ValidEventRequest? Valid) ValidateEvent()
+    {
+        var errors = new Dictionary<string, string[]>();
+
+        if (Date is null)
+        {
+            errors["date"] = [ValidationCodes.Required];
+        }
+
+        var name = Name?.Trim();
+        if (string.IsNullOrEmpty(name))
+        {
+            errors["name"] = [ValidationCodes.Required];
+        }
+        else if (name.Length > Evening.NameMaxLength)
+        {
+            errors["name"] = [ValidationCodes.MaxLength];
+        }
+
+        var place = string.IsNullOrWhiteSpace(Place) ? null : Place.Trim();
+        if (place?.Length > Evening.PlaceMaxLength)
+        {
+            errors["place"] = [ValidationCodes.MaxLength];
+        }
+
+        return errors.Count > 0 ? (errors, null) : (null, new ValidEventRequest(Date!.Value, name!, place));
+    }
+
     /// <summary>
-    /// Checks the fields. Returns the errors per field, or the valid values with the host loaded.
+    /// Checks the fields of an evening. Returns the errors per field, or the valid values with the host loaded.
     /// The host must be a member who has entered a name, so the UI can always show a name.
     /// </summary>
     public async Task<(Dictionary<string, string[]>? Errors, ValidEveningRequest? Valid)> ValidateAsync(
@@ -91,6 +127,15 @@ public sealed record EveningRequest(DateOnly? Date, Guid? HostMemberId, string? 
 }
 
 public sealed record ValidEveningRequest(DateOnly Date, Member Host, string? Theme, int Season);
+
+public sealed record ValidEventRequest(DateOnly Date, string Name, string? Place);
+
+public static class TypeErrors
+{
+    /// <summary>The type is unknown, or differs from the one chosen on creation.</summary>
+    public static ValidationProblem NotAllowed() =>
+        TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["type"] = [ValidationCodes.NotAllowed] });
+}
 
 public static class ThemeErrors
 {

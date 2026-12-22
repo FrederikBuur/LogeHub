@@ -467,6 +467,51 @@ a.pong-link {
   color: var(--upcoming);
 }
 
+/* Events, e.g. the Christmas dinner, stand out from the season's evenings. */
+.event-name {
+  color: var(--event);
+}
+
+.event-tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--event);
+  color: var(--paint);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* "Logeaften" or "Arrangement", at the top of the create form. */
+.type-choice {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--line-strong);
+  border-radius: 0.5rem;
+}
+
+.type-choice-option {
+  position: relative;
+  flex: 1;
+  padding: 0.55rem 0.5rem;
+  border-radius: 0.35rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.type-choice-option:has(:checked) {
+  background: var(--card-ink);
+  color: var(--paint);
+}
+
+.type-choice-option:has(:focus-visible) {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .evening-season-summary::before {
     transition: none;

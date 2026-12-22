@@ -7,10 +7,10 @@ import { Link, navigate, paths } from '../../lib/router'
 import type { Overview } from './useOverview'
 
 const deleteErrors: Record<string, string> = {
-  evening_in_past: 'Aftenen er overstået og kan ikke slettes.',
+  evening_in_past: 'Datoen er gået, så den kan ikke slettes.',
 }
 
-/** One evening in the popup, with edit and delete. Past evenings cannot be deleted. */
+/** One evening or event in the popup, with edit and delete. Past ones cannot be deleted. */
 export function EveningPage({ id, overview, onChanged }: { id: string; overview: Overview; onChanged: () => void }) {
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
@@ -33,7 +33,7 @@ export function EveningPage({ id, overview, onChanged }: { id: string; overview:
       navigate(paths.evenings(), { replace: true })
     } catch (e) {
       const code = e instanceof ApiError ? e.code : undefined
-      setDeleteError((code && deleteErrors[code]) ?? 'Aftenen kunne ikke slettes. Prøv igen.')
+      setDeleteError((code && deleteErrors[code]) ?? 'Det kunne ikke slettes. Prøv igen.')
       setDeleting(false)
       setConfirming(false)
     }
@@ -41,19 +41,35 @@ export function EveningPage({ id, overview, onChanged }: { id: string; overview:
 
   return (
     <>
-      <p className="evening-kicker">
-        {formatDanishDate(evening.date)} · Sæson {evening.season}
-      </p>
-      <h1 className="pong-title evening-theme">{themeLabel(evening)}</h1>
-      {evening.themeHidden && <p className="pong-lead">Temaet afsløres dagen efter aftenen.</p>}
-      <p className="pong-lead">
-        Vært: <strong>{evening.host.name}</strong>
-      </p>
+      {evening.type === 'event' ? (
+        <>
+          <p className="evening-kicker">
+            {formatDanishDate(evening.date)} · <span className="event-name">Arrangement</span>
+          </p>
+          <h1 className="pong-title evening-theme">{evening.name}</h1>
+          {evening.place && (
+            <p className="pong-lead">
+              Sted: <strong>{evening.place}</strong>
+            </p>
+          )}
+        </>
+      ) : (
+        <>
+          <p className="evening-kicker">
+            {formatDanishDate(evening.date)} · Sæson {evening.season}
+          </p>
+          <h1 className="pong-title evening-theme">{themeLabel(evening)}</h1>
+          {evening.themeHidden && <p className="pong-lead">Temaet afsløres dagen efter aftenen.</p>}
+          <p className="pong-lead">
+            Vært: <strong>{evening.host.name}</strong>
+          </p>
+        </>
+      )}
 
       {confirming ? (
         <div className="evening-confirm" role="group" aria-labelledby="confirm-delete">
           <p id="confirm-delete" className="evening-confirm-text">
-            Slet aftenen?
+            {evening.type === 'event' ? 'Slet arrangementet?' : 'Slet aftenen?'}
           </p>
           <div className="evening-actions">
             <button type="button" className="pong-button pong-button-danger" onClick={handleDelete} disabled={deleting}>

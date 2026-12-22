@@ -24,6 +24,7 @@ Pick the next feature from the ideas below.
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Events:** things the lodge does outside the seasons, such as the yearly Christmas dinner, with a name, date and place, in the same list as the evenings. Spec: [docs/features/events.md](docs/features/events.md)
 - **Passkey sign-in:** sign in with Face ID, a fingerprint or a PIN, with the magic link as backup. Spec: [docs/features/passkeys.md](docs/features/passkeys.md)
 - **Choose your own name:** members enter any name, such as a nickname, and can change it from the header. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 - **Game rules:** a list of the games the lodge plays (card games, dice games, beer pong) with their rules and house rules, which every member can add, edit and delete. Spec: [docs/features/game-rules.md](docs/features/game-rules.md)

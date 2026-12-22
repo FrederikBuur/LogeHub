@@ -40,11 +40,21 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         .HasColumnType("date")
                         .HasColumnName("date");
 
-                    b.Property<Guid>("HostMemberId")
+                    b.Property<Guid?>("HostMemberId")
                         .HasColumnType("uuid")
                         .HasColumnName("host_member_id");
 
-                    b.Property<int>("Season")
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Place")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("place");
+
+                    b.Property<int?>("Season")
                         .HasColumnType("integer")
                         .HasColumnName("season");
 
@@ -52,6 +62,14 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("theme");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("evening")
+                        .HasColumnName("type");
 
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -66,7 +84,10 @@ namespace LogeHub.Api.Shared.Data.Migrations
 
                     b.HasIndex("HostMemberId");
 
-                    b.ToTable("evenings", (string)null);
+                    b.ToTable("evenings", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_evenings_type", "(type = 'evening' AND host_member_id IS NOT NULL AND season IS NOT NULL AND name IS NULL AND place IS NULL)\nOR (type = 'event' AND name IS NOT NULL AND host_member_id IS NULL AND season IS NULL AND theme IS NULL)");
+                        });
                 });
 
             modelBuilder.Entity("LogeHub.Api.Shared.Games.Game", b =>
@@ -163,8 +184,7 @@ namespace LogeHub.Api.Shared.Data.Migrations
                     b.HasOne("LogeHub.Api.Shared.Members.Member", "Host")
                         .WithMany()
                         .HasForeignKey("HostMemberId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Host");
                 });
