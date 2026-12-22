@@ -85,7 +85,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         // A new host picks their own theme, and it is their secret, so the creator no longer sees it.
-        var expected = new EveningResponse(created.Id, newDate, null, true, 1, new MemberResponse(newHostId, "Frederik Bøye"));
+        var expected = new EveningResponse(created.Id, "evening", newDate, null, null, null, true, 1, new MemberResponse(newHostId, "Frederik Bøye"));
         Assert.Equal(expected, await response.Content.ReadFromJsonAsync<EveningResponse>(_ct));
         Assert.Equal(expected, await client.GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct));
         var newHostView = await (await api.ClientForAsync(newHostId, _ct)).GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct);
@@ -376,6 +376,146 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync($"/api/evenings/{created.Id}", _ct)).StatusCode);
     }
 
+    [Fact]
+    public async Task CreateEvent_ReturnsNameAndPlaceWithoutHostSeasonOrTheme()
+    {
+        var (_, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+        var (_, other) = await api.CreateMemberAsync("Martin Jensen", _ct);
+        var date = FutureDate();
+
+        var response = await client.PostAsJsonAsync("/api/evenings", new { type = "event", date, name = "  Julefrokost  ", place = " Tivoli " }, _ct);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var created = await response.Content.ReadFromJsonAsync<EveningResponse>(_ct);
+        Assert.Equal(new EveningResponse(created!.Id, "event", date, "Julefrokost", "Tivoli", null, false, null, null), created);
+        // Nothing about an event is secret, and it is in the same list as the evenings.
+        var otherList = await other.GetFromJsonAsync<List<EveningResponse>>("/api/evenings", _ct);
+        Assert.Equal(created, Assert.Single(otherList!, e => e.Id == created.Id));
+    }
+
+    [Fact]
+    public async Task CreateEvent_IgnoresTheFieldsOfAnEvening()
+    {
+        var (memberId, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+
+        var response = await client.PostAsJsonAsync(
+            "/api/evenings", new { type = "event", date = FutureDate(), name = "Julefrokost", hostMemberId = memberId, theme = "Jul", season = 1 }, _ct);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var created = await response.Content.ReadFromJsonAsync<EveningResponse>(_ct);
+        Assert.Equal((null, null, null), (created!.Host, created.Theme, created.Season));
+    }
+
+    [Fact]
+    public async Task CreateEvent_MissingFields_Returns400()
+    {
+        var (_, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+
+        var response = await client.PostAsJsonAsync("/api/evenings", new { type = "event", name = "  " }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var errors = await ValidationErrorsAsync(response);
+        Assert.Equal(["date", "name"], errors.Keys.Order());
+        Assert.Equal(["required"], errors["date"]);
+        Assert.Equal(["required"], errors["name"]);
+    }
+
+    [Fact]
+    public async Task CreateEvent_NameAndPlaceTooLong_Returns400()
+    {
+        var (_, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+        var tooLong = new string('x', 101);
+
+        var response = await client.PostAsJsonAsync("/api/evenings", new { type = "event", date = FutureDate(), name = tooLong, place = tooLong }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var errors = await ValidationErrorsAsync(response);
+        Assert.Equal(["max_length"], errors["name"]);
+        Assert.Equal(["max_length"], errors["place"]);
+    }
+
+    [Fact]
+    public async Task Create_UnknownType_Returns400()
+    {
+        var (_, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+
+        var response = await client.PostAsJsonAsync("/api/evenings", new { type = "party", date = FutureDate(), name = "Fest" }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(["not_allowed"], (await ValidationErrorsAsync(response))["type"]);
+    }
+
+    [Fact]
+    public async Task CreateEvent_OnTheDateOfAnEvening_Returns409DateTaken()
+    {
+        var (hostId, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+        var evening = await CreateAsync(client, FutureDate(), hostId, "Tema");
+
+        var response = await client.PostAsJsonAsync("/api/evenings", new { type = "event", date = evening.Date, name = "Julefrokost" }, _ct);
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Equal("date_taken", await ProblemCodeAsync(response));
+    }
+
+    [Fact]
+    public async Task UpdateEvent_ByOtherMember_ChangesDateNameAndPlace()
+    {
+        var (_, creator) = await api.CreateMemberAsync("Frederik Buur", _ct);
+        var (_, other) = await api.CreateMemberAsync("Martin Jensen", _ct);
+        var created = await CreateEventAsync(creator, FutureDate());
+        var newDate = PastDate();
+
+        var response = await other.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = newDate, name = "Nytårskur" }, _ct);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var expected = created with { Date = newDate, Name = "Nytårskur", Place = null };
+        Assert.Equal(expected, await response.Content.ReadFromJsonAsync<EveningResponse>(_ct));
+        Assert.Equal(expected, await creator.GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct));
+    }
+
+    [Fact]
+    public async Task UpdateEvent_MissingName_Returns400()
+    {
+        var (_, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+        var created = await CreateEventAsync(client, FutureDate());
+
+        var response = await client.PutAsJsonAsync($"/api/evenings/{created.Id}", new { date = created.Date }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(["required"], (await ValidationErrorsAsync(response))["name"]);
+    }
+
+    [Fact]
+    public async Task Update_ToTheOtherType_Returns400()
+    {
+        var (hostId, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+        var evening = await CreateAsync(client, FutureDate(), hostId, "Tema");
+        var lodgeEvent = await CreateEventAsync(client, FutureDate());
+
+        var toEvent = await client.PutAsJsonAsync($"/api/evenings/{evening.Id}", new { type = "event", date = evening.Date, name = "Julefrokost" }, _ct);
+        var toEvening = await client.PutAsJsonAsync($"/api/evenings/{lodgeEvent.Id}", new { type = "evening", date = lodgeEvent.Date, hostMemberId = hostId, season = 1 }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, toEvent.StatusCode);
+        Assert.Equal(["not_allowed"], (await ValidationErrorsAsync(toEvent))["type"]);
+        Assert.Equal(HttpStatusCode.BadRequest, toEvening.StatusCode);
+        Assert.Equal(["not_allowed"], (await ValidationErrorsAsync(toEvening))["type"]);
+    }
+
+    [Fact]
+    public async Task DeleteEvent_OnlyWhenNotPast()
+    {
+        var (_, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+        var upcoming = await CreateEventAsync(client, FutureDate());
+        var past = await CreateEventAsync(client, PastDate());
+
+        var deleteUpcoming = await client.DeleteAsync($"/api/evenings/{upcoming.Id}", _ct);
+        var deletePast = await client.DeleteAsync($"/api/evenings/{past.Id}", _ct);
+
+        Assert.Equal(HttpStatusCode.NoContent, deleteUpcoming.StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, deletePast.StatusCode);
+        Assert.Equal("evening_in_past", await ProblemCodeAsync(deletePast));
+    }
+
     [Theory]
     [InlineData("GET")]
     [InlineData("PUT")]
@@ -443,6 +583,13 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
     private async Task<EveningResponse> CreateAsync(HttpClient client, DateOnly date, Guid hostId, string theme)
     {
         var response = await client.PostAsJsonAsync("/api/evenings", new { date, hostMemberId = hostId, theme, season = 1 }, _ct);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<EveningResponse>(_ct))!;
+    }
+
+    private async Task<EveningResponse> CreateEventAsync(HttpClient client, DateOnly date)
+    {
+        var response = await client.PostAsJsonAsync("/api/evenings", new { type = "event", date, name = "Julefrokost", place = "Tivoli" }, _ct);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<EveningResponse>(_ct))!;
     }

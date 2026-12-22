@@ -85,6 +85,23 @@ public sealed class RotationEndpointsTests(ApiFactory api)
     }
 
     [Fact]
+    public async Task Get_IgnoresEvents()
+    {
+        var season = ++_nextSeason;
+        var (hostId, client) = await api.CreateMemberAsync("Only Host", _ct);
+        var (creatorId, creator) = await api.CreateMemberAsync("Event Creator", _ct);
+        await CreateAsync(client, PastDate(), hostId, season);
+        var response = await creator.PostAsJsonAsync("/api/evenings", new { type = "event", date = FutureDate(), name = "Julefrokost" }, _ct);
+        response.EnsureSuccessStatusCode();
+
+        var rotation = await client.GetFromJsonAsync<RotationResponse>("/api/rotation", _ct);
+
+        Assert.Equal(season, rotation!.Season);
+        Assert.Equal("held", StatusOf(rotation, hostId));
+        Assert.Equal("not_held", StatusOf(rotation, creatorId));
+    }
+
+    [Fact]
     public async Task Get_NoToken_Returns401()
     {
         var response = await api.CreateClient().GetAsync("/api/rotation", _ct);

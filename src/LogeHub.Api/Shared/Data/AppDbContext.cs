@@ -30,11 +30,18 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
         modelBuilder.Entity<Evening>(evening =>
         {
-            evening.ToTable("evenings");
+            evening.ToTable("evenings", table => table.HasCheckConstraint("CK_evenings_type", """
+                (type = 'evening' AND host_member_id IS NOT NULL AND season IS NOT NULL AND name IS NULL AND place IS NULL)
+                OR (type = 'event' AND name IS NOT NULL AND host_member_id IS NULL AND season IS NULL AND theme IS NULL)
+                """));
             evening.HasKey(e => e.Id);
             evening.Property(e => e.Id).HasColumnName("id").ValueGeneratedNever();
+            // The default gave the rows from before events their type.
+            evening.Property(e => e.Type).HasColumnName("type").HasMaxLength(20).HasDefaultValue(EveningTypes.Evening);
             evening.Property(e => e.Date).HasColumnName("date");
             evening.HasIndex(e => e.Date).IsUnique();
+            evening.Property(e => e.Name).HasColumnName("name").HasMaxLength(Evening.NameMaxLength);
+            evening.Property(e => e.Place).HasColumnName("place").HasMaxLength(Evening.PlaceMaxLength);
             evening.Property(e => e.HostMemberId).HasColumnName("host_member_id");
             evening.HasOne(e => e.Host).WithMany().HasForeignKey(e => e.HostMemberId).OnDelete(DeleteBehavior.Restrict);
             evening.Property(e => e.Theme).HasColumnName("theme").HasMaxLength(Evening.ThemeMaxLength);

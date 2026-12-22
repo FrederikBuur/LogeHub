@@ -41,7 +41,8 @@ public static class GetRotation
         var all = await evenings.GetAllAsync(cancellationToken);
         var today = DanishTime.Today(timeProvider);
 
-        var season = all.Count == 0 ? 1 : all.Max(e => e.Season);
+        // Events have no season, so they never count here.
+        var season = all.Max(e => e.Season) ?? 1;
         var inSeason = all.Where(e => e.Season == season).ToList();
 
         var rotation = named
