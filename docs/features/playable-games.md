@@ -52,7 +52,7 @@ UI text is in Danish. The "Spilleregler" tab becomes "Spil", with a choice betwe
 
 | Route | Page |
 |---|---|
-| `/spil` | Games to play, for now only Meyer |
+| `/spil` | Games to play, for now only Meyer, which is called "Psyko Majer" on the site |
 | `/spil/meyer` | Meyer, on a page of its own without the beer pong table and the tabs |
 | `/spil/regler` | The list of rules, which was at `/spil` before |
 
