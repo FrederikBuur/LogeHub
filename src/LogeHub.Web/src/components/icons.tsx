@@ -24,6 +24,12 @@ export const BookIcon = () => (
     <path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14" />
   </Icon>
 )
+export const PhotoIcon = () => (
+  <Icon>
+    <path d="M3 5h18v14H3zM3.5 17l5.5-5.5 4 4 2.5-2.5 5 5" />
+    <circle cx="15.5" cy="9" r="1.2" />
+  </Icon>
+)
 export const LockIcon = () => (
   <Icon>
     <path d="M5 11h14v9.5H5zM8 11V7.5a4 4 0 0 1 8 0V11" />

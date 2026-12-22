@@ -14,24 +14,29 @@ import { GameList } from '../games/GameList'
 import { GamePage } from '../games/GamePage'
 import '../games/games.css'
 import { useGames } from '../games/useGames'
+import { AddPhotosButton } from '../photos/AddPhotosButton'
+import { PhotoGrid } from '../photos/PhotoGrid'
+import { usePhotos } from '../photos/usePhotos'
 import { Link, navigate, paths, useRoute } from '../../lib/router'
-import { BookIcon, CalendarIcon, PlusIcon } from '../../components/icons'
+import { BookIcon, CalendarIcon, PhotoIcon, PlusIcon } from '../../components/icons'
 import { SiteHeader } from '../../components/SiteHeader'
 import './home.css'
 import { PhotoTable } from './PhotoTable'
 
 /**
  * The signed-in page: a header, the beer pong table with photos and the overview, and a board below
- * with the evening lists or the games. Evenings and games open, are created and are edited in a popup.
- * "Ny aften" or "Nyt spil" floats in the bottom right corner, following the selected tab.
- * The header and table stay mounted between pages. See docs/features/evenings.md and game-rules.md.
+ * with the evening lists, the games or the photos. Evenings and games open, are created and are edited in a popup.
+ * "Ny aften", "Nyt spil" or "Tilføj billeder" floats in the bottom right corner, following the selected tab.
+ * The header and table stay mounted between pages. See docs/features/evenings.md, game-rules.md and photo-upload.md.
  */
 export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: (me: Me) => void; onSignOut: () => void }) {
   const [changingName, setChangingName] = useState(false)
   const route = useRoute()
   const { overview, reload } = useOverview()
   const { games, reload: reloadGames } = useGames()
+  const { photos, upload, add: addPhotos, remove: removePhoto } = usePhotos()
   const onGames = route.page === 'games' || route.page === 'new-game' || route.page === 'game' || route.page === 'edit-game'
+  const onPhotos = route.page === 'photos'
 
   const board =
     route.page === 'not-found' ? (
@@ -43,6 +48,8 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
       </>
     ) : onGames ? (
       <GameList games={games} />
+    ) : onPhotos ? (
+      <PhotoGrid photos={photos} upload={upload} onDelete={removePhoto} />
     ) : (
       <EveningLists overview={overview} />
     )
@@ -80,28 +87,36 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
 
   return (
     <PhotoTable
+      photos={photos}
       header={<SiteHeader name={me.name} onChangeName={() => setChangingName(true)} onSignOut={onSignOut} />}
       nearEnd={<TableOverview overview={overview} />}
       below={
-        <section className="pong-board" aria-label={onGames ? 'Spilleregler' : 'Aftener'}>
+        <section className="pong-board" aria-label={onGames ? 'Spilleregler' : onPhotos ? 'Billeder' : 'Aftener'}>
           <PasskeyOffer />
           {route.page !== 'not-found' && (
             <div className="board-tabs">
               <nav className="board-tabs-links" aria-label="Sider">
-                <Link className="board-tab" href={paths.evenings()} aria-current={onGames ? undefined : 'page'}>
+                <Link className="board-tab" href={paths.evenings()} aria-current={onGames || onPhotos ? undefined : 'page'}>
                   <CalendarIcon /> Aftener
                 </Link>
                 <Link className="board-tab" href={paths.games()} aria-current={onGames ? 'page' : undefined}>
                   <BookIcon /> Spilleregler
                 </Link>
+                <Link className="board-tab" href={paths.photos()} aria-current={onPhotos ? 'page' : undefined}>
+                  <PhotoIcon /> Billeder
+                </Link>
               </nav>
             </div>
           )}
           {board}
-          {route.page !== 'not-found' && (
-            <Link className="pong-button board-add" href={addHref}>
-              <PlusIcon /> {addLabel}
-            </Link>
+          {onPhotos ? (
+            <AddPhotosButton upload={upload} onAdd={addPhotos} />
+          ) : (
+            route.page !== 'not-found' && (
+              <Link className="pong-button board-add" href={addHref}>
+                <PlusIcon /> {addLabel}
+              </Link>
+            )
           )}
           {dialog && (
             <EveningDialog

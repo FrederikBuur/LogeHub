@@ -29,7 +29,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   if (data.session) {
     headers.set('Authorization', `Bearer ${data.session.access_token}`)
   }
-  if (init.body) {
+  if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
 

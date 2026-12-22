@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net.Http.Json;
 using LogeHub.Api.Features.Photos;
 using LogeHub.Api.Tests;
@@ -120,4 +121,16 @@ public sealed class FakePhotoStorage : IPhotoStorage
         LastUrlLifetime = urlLifetime;
         return Task.FromResult(Photos);
     }
+
+    /// <summary>The photos that were added, by name.</summary>
+    public ConcurrentDictionary<string, byte[]> Added { get; } = new();
+
+    public Task<Photo> AddPhotoAsync(string name, byte[] jpeg, TimeSpan urlLifetime, CancellationToken cancellationToken)
+    {
+        Added[name] = jpeg;
+        return Task.FromResult(new Photo(name, $"http://supabase.test/{name}?token=new"));
+    }
+
+    public Task<bool> DeletePhotoAsync(string name, CancellationToken cancellationToken) =>
+        Task.FromResult(Added.TryRemove(name, out _));
 }

@@ -1,3 +1,5 @@
+using System.Net.Http.Headers;
+
 namespace LogeHub.Api.Features.Photos;
 
 public sealed record Photo(string Name, string Url);
@@ -8,12 +10,18 @@ public sealed record Photo(string Name, string Url);
 /// </summary>
 public interface IPhotoStorage
 {
-    /// <summary>All photos at the root of the bucket, sorted by name, with signed URLs.</summary>
+    /// <summary>All photos at the root of the bucket, newest first, with signed URLs.</summary>
     Task<IReadOnlyList<Photo>> GetPhotosAsync(TimeSpan urlLifetime, CancellationToken cancellationToken);
+
+    /// <summary>Stores a JPEG at the root of the bucket and returns it with a signed URL.</summary>
+    Task<Photo> AddPhotoAsync(string name, byte[] jpeg, TimeSpan urlLifetime, CancellationToken cancellationToken);
+
+    /// <summary>Deletes a photo for good. Returns false if there is no photo with that name.</summary>
+    Task<bool> DeletePhotoAsync(string name, CancellationToken cancellationToken);
 }
 
 /// <summary>
-/// Reads the private <c>photos</c> bucket through Supabase Storage's REST API, authenticated with
+/// Reads and changes the private <c>photos</c> bucket through Supabase Storage's REST API, authenticated with
 /// the Supabase secret key. The secret key never leaves the backend; the browser only gets
 /// short-lived signed URLs.
 /// </summary>
@@ -33,9 +41,9 @@ public sealed class SupabasePhotoStorage(HttpClient client, IConfiguration confi
             prefix = "",
             limit = ListLimit,
             offset = 0,
-            sortBy = new { column = "name", order = "asc" },
+            sortBy = new { column = "created_at", order = "desc" },
         };
-        using var listResponse = await SendAsync($"{storageUrl}/object/list/{Bucket}", listRequest, cancellationToken);
+        using var listResponse = await SendJsonAsync(HttpMethod.Post, $"{storageUrl}/object/list/{Bucket}", listRequest, cancellationToken);
         var objects = await listResponse.Content.ReadFromJsonAsync<List<StorageObject>>(cancellationToken) ?? [];
 
         // Folders have no id; Supabase creates .emptyFolderPlaceholder files when a folder is made in the dashboard.
@@ -43,20 +51,50 @@ public sealed class SupabasePhotoStorage(HttpClient client, IConfiguration confi
             .Where(o => o.Id is not null && !o.Name.StartsWith('.'))
             .Select(o => o.Name)
             .ToList();
+
+        return await SignAsync(names, urlLifetime, cancellationToken);
+    }
+
+    public async Task<Photo> AddPhotoAsync(string name, byte[] jpeg, TimeSpan urlLifetime, CancellationToken cancellationToken)
+    {
+        var content = new ByteArrayContent(jpeg);
+        content.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
+        using var response = await SendAsync(
+            HttpMethod.Post, $"{StorageUrl()}/object/{Bucket}/{Uri.EscapeDataString(name)}", content, cancellationToken);
+
+        return (await SignAsync([name], urlLifetime, cancellationToken)).Single();
+    }
+
+    public async Task<bool> DeletePhotoAsync(string name, CancellationToken cancellationToken)
+    {
+        // Despite the name, "prefixes" are exact file names. Supabase answers with the files it deleted.
+        using var response = await SendJsonAsync(
+            HttpMethod.Delete, $"{StorageUrl()}/object/{Bucket}", new { prefixes = new[] { name } }, cancellationToken);
+        var deleted = await response.Content.ReadFromJsonAsync<List<StorageObject>>(cancellationToken) ?? [];
+        return deleted.Count > 0;
+    }
+
+    /// <summary>Signs the URLs of the named photos, in the same order.</summary>
+    private async Task<IReadOnlyList<Photo>> SignAsync(
+        IReadOnlyList<string> names, TimeSpan urlLifetime, CancellationToken cancellationToken)
+    {
         if (names.Count == 0)
         {
             return [];
         }
 
+        var storageUrl = StorageUrl();
         var signRequest = new { expiresIn = (int)urlLifetime.TotalSeconds, paths = names };
-        using var signResponse = await SendAsync($"{storageUrl}/object/sign/{Bucket}", signRequest, cancellationToken);
+        using var signResponse = await SendJsonAsync(HttpMethod.Post, $"{storageUrl}/object/sign/{Bucket}", signRequest, cancellationToken);
         var signed = await signResponse.Content.ReadFromJsonAsync<List<SignedUrl>>(cancellationToken) ?? [];
 
         // signedURL is relative to /storage/v1, e.g. "/object/sign/photos/a.jpg?token=...".
-        return signed
+        var urls = signed
             .Where(s => s.Error is null && s.Path is not null && s.SignedURL is not null)
-            .Select(s => new Photo(s.Path!, storageUrl + s.SignedURL))
-            .OrderBy(p => p.Name, StringComparer.Ordinal)
+            .ToDictionary(s => s.Path!, s => storageUrl + s.SignedURL);
+        return names
+            .Where(urls.ContainsKey)
+            .Select(name => new Photo(name, urls[name]))
             .ToList();
     }
 
@@ -67,7 +105,12 @@ public sealed class SupabasePhotoStorage(HttpClient client, IConfiguration confi
         return $"{supabaseUrl}/storage/v1";
     }
 
-    private async Task<HttpResponseMessage> SendAsync(string url, object body, CancellationToken cancellationToken)
+    private Task<HttpResponseMessage> SendJsonAsync(
+        HttpMethod method, string url, object body, CancellationToken cancellationToken) =>
+        SendAsync(method, url, JsonContent.Create(body), cancellationToken);
+
+    private async Task<HttpResponseMessage> SendAsync(
+        HttpMethod method, string url, HttpContent content, CancellationToken cancellationToken)
     {
         var secretKey = configuration["Supabase:SecretKey"];
         if (string.IsNullOrEmpty(secretKey))
@@ -75,7 +118,7 @@ public sealed class SupabasePhotoStorage(HttpClient client, IConfiguration confi
             throw new InvalidOperationException("Supabase:SecretKey is not configured.");
         }
 
-        using var request = new HttpRequestMessage(HttpMethod.Post, url) { Content = JsonContent.Create(body) };
+        using var request = new HttpRequestMessage(method, url) { Content = content };
         request.Headers.Add("apikey", secretKey);
 
         var response = await client.SendAsync(request, cancellationToken);

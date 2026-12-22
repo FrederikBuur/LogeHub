@@ -14,14 +14,15 @@ Sign-in, the member check and the name requirement from [foundation.md](foundati
 
 ## Photos
 - Stored in a **private** Supabase Storage bucket named `photos`. The repository is public, so the photos are never committed.
-- Production: the bucket is created and the photos are uploaded once, by hand, in the Supabase dashboard (Storage). This is content, not schema, so it does not conflict with "EF Core migrations own the schema".
-- Local: the bucket is declared in `supabase/config.jsonc`, so `supabase start` creates it empty. Photos are uploaded by hand in Studio, the same way as in production. See `README.md`.
+- Members add and delete photos in the "Billeder" tab, see [photo-upload.md](photo-upload.md).
+- Production: the bucket is created by hand in the Supabase dashboard (Storage), and the first photos were uploaded there. This is content, not schema, so it does not conflict with "EF Core migrations own the schema".
+- Local: the bucket is declared in `supabase/config.jsonc`, so `supabase start` creates it empty. See `README.md`.
 - Only files at the root of the bucket are shown. Supabase's `.emptyFolderPlaceholder` files and folders are skipped.
 
 ## API
 | Method | Route | Description |
 |---|---|---|
-| GET | `/api/photos` | All photos in the bucket, sorted by name, each with a signed URL valid for 1 hour |
+| GET | `/api/photos` | All photos in the bucket, newest first, each with a signed URL valid for 1 hour |
 
 Response: `{ "photos": [{ "name": "a.jpg", "url": "https://<project>.supabase.co/storage/v1/object/sign/photos/a.jpg?token=..." }] }`.
 
@@ -39,7 +40,7 @@ Replaces the placeholder home page shown after sign-in. UI text is in Danish. Th
 - The signed URLs are fetched again every 45 minutes, before they expire.
 
 ## Out of scope
-- Uploading, deleting or captioning photos from the site.
+- Captioning photos. Uploading and deleting came later, see [photo-upload.md](photo-upload.md).
 - Photos per evening (that is the "Photo gallery" idea in `BACKLOG.md`).
 - Image resizing or thumbnails (Supabase's image transformations need a paid plan; ~50 photos of a few hundred KB each are fine).
 - Browsing between photos in the popup.

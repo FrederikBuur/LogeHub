@@ -10,6 +10,8 @@ public static class PhotosEndpoints
         var group = app.MapGroup("/api/photos").RequireMember().RequireName();
 
         group.MapGet("/", GetPhotos.Handle);
+        group.MapPost("/", AddPhoto.Handle);
+        group.MapDelete("/{name}", DeletePhoto.Handle);
 
         return app;
     }
@@ -17,7 +19,7 @@ public static class PhotosEndpoints
 
 public sealed record PhotosResponse(IReadOnlyList<Photo> Photos);
 
-/// <summary>The home page's photos, with signed URLs the browser loads straight from Supabase.</summary>
+/// <summary>All photos for the cups and the "Billeder" tab, newest first, with signed URLs the browser loads straight from Supabase.</summary>
 public static class GetPhotos
 {
     /// <summary>How long a signed URL works. The web app fetches new URLs before they expire.</summary>
