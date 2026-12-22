@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Me } from '../../api/me'
+import { NameForm } from '../auth/NameForm'
 import { PasskeyOffer } from '../auth/PasskeyOffer'
 import { EveningDialog } from '../evenings/EveningDialog'
 import { EveningForm } from '../evenings/EveningForm'
@@ -24,7 +25,8 @@ import { PhotoTable } from './PhotoTable'
  * "Ny aften" or "Nyt spil" floats in the bottom right corner, following the selected tab.
  * The header and table stay mounted between pages. See docs/features/evenings.md and game-rules.md.
  */
-export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
+export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: (me: Me) => void; onSignOut: () => void }) {
+  const [changingName, setChangingName] = useState(false)
   const route = useRoute()
   const { overview, reload } = useOverview()
   const { games, reload: reloadGames } = useGames()
@@ -77,7 +79,7 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
 
   return (
     <PhotoTable
-      header={<SiteHeader name={me.name} onSignOut={onSignOut} />}
+      header={<SiteHeader name={me.name} onChangeName={() => setChangingName(true)} onSignOut={onSignOut} />}
       nearEnd={<TableOverview overview={overview} />}
       below={
         <section className="pong-board" aria-label={onGames ? 'Spilleregler' : 'Aftener'}>
@@ -107,6 +109,20 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
               onClose={() => navigate(onGames ? paths.games() : paths.evenings())}
             >
               {dialog.content}
+            </EveningDialog>
+          )}
+          {changingName && (
+            <EveningDialog label="Skift navn" onClose={() => setChangingName(false)}>
+              <NameForm
+                title="Skift navn"
+                initialName={me.name ?? ''}
+                onSaved={(updated) => {
+                  onMeChanged(updated)
+                  // The evenings and the rotation show the name too.
+                  reload()
+                  setChangingName(false)
+                }}
+              />
             </EveningDialog>
           )}
         </section>

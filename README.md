@@ -60,7 +60,7 @@ npm run dev
 Open http://localhost:5173. Calls to `/api` are forwarded to the API.
 
 ### 4. Sign in
-1. Open the invite in Mailpit and click "Accept invitation". The first time, you are asked for your full name.
+1. Open the invite in Mailpit and click "Accept invitation". The first time, you are asked for your name.
 2. Later sign-ins: enter your email on the sign-in page and click the link in the new email in Mailpit, or use a passkey if you added one on the home page. Passkeys only work on `http://localhost:5173`, not `127.0.0.1`.
 
 ### Tests

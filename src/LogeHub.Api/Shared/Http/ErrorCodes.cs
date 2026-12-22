@@ -10,7 +10,6 @@ public static class ErrorCodes
 {
     public const string NotInvited = "not_invited";
     public const string NameRequired = "name_required";
-    public const string NameAlreadySet = "name_already_set";
     public const string DateTaken = "date_taken";
     public const string EveningInPast = "evening_in_past";
     public const string NameTaken = "name_taken";

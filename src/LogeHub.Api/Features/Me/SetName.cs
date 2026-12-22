@@ -5,12 +5,12 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace LogeHub.Api.Features.Me;
 
-/// <summary>Sets the member's full name. Only allowed once, while the name is still empty.</summary>
+/// <summary>Sets the member's own name: on first sign-in, and when they change it later.</summary>
 public static class SetName
 {
     public sealed record Request(string? Name);
 
-    public static async Task<Results<Ok<MeResponse>, ValidationProblem, ProblemHttpResult>> Handle(
+    public static async Task<Results<Ok<MeResponse>, ValidationProblem>> Handle(
         Request request,
         CurrentMember currentMember,
         MemberRepository members,
@@ -29,11 +29,6 @@ public static class SetName
         }
 
         var member = currentMember.Member;
-        if (member.Name is not null)
-        {
-            return ErrorCodes.Problem(StatusCodes.Status409Conflict, ErrorCodes.NameAlreadySet);
-        }
-
         await members.SetNameAsync(member, name!, cancellationToken);
         return TypedResults.Ok(new MeResponse(member.Id, member.Name, member.Email));
     }

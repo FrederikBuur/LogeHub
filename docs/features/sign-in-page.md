@@ -17,7 +17,7 @@ The lodge's beer pong table from [home-page.md](home-page.md), before the game: 
   - A failed invite or login link leads back to this page, with the error shown on load in the same place. Expired or already used: "Linket er udløbet eller allerede brugt. Har du logget ind før, så skriv din mail for at få et nyt login-link. Ellers skal du bede om en ny invitation." (a new login link only works once the invite has been accepted; otherwise a new invitation is needed). Any other link error: "Noget gik galt. Prøv igen." The error is removed from the URL, so a reload shows the normal page.
 - **Passkey:** "Log ind med adgangsnøgle" above the mail field, and the compact layout, were added later. See [passkeys.md](passkeys.md).
 - **Link sent:** the ball is thrown into the front cup and stays there. Heading "Tjek din mail" (gets focus), "Vi har sendt et login-link til {email}. Åbn mailen og tryk på linket for at komme ind." and "Brug en anden mail", which returns to an empty form. With "reduce motion" there is no throw; the ball just lies in the cup.
-- **Enter your name:** heading "Hvad hedder du?", "Fire af os hedder Frederik, så skriv dit fulde navn.", the field "Fulde navn" and the button "Gem" ("Gemmer…" while saving). Errors as in foundation.md.
+- **Enter your name:** heading "Hvad hedder du?", "Fire af os hedder Frederik, så skriv et navn, vi kan kende dig på.", the field "Navn" and the button "Gem" ("Gemmer…" while saving). Errors as in foundation.md.
 - **Not invited:** heading "Logen er kun for Logen.", "Den mail, du er logget ind med, er ikke inviteret." and "Log ud".
 - **Error:** heading "Noget gik galt", "Prøv igen senere." and "Log ud".
 

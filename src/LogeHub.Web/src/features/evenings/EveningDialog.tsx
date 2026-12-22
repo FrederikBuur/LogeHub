@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
-/** A popup for one evening. Closes with "Luk", Escape or a click outside it, like the photo popup. */
+/** A popup, e.g. for one evening. Closes with "Luk", Escape or a click outside it, like the photo popup. */
 export function EveningDialog({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
 

@@ -91,5 +91,5 @@ Deployment: every push to `main` that passes CI is deployed by `.github/workflow
 
 ## Members
 Frederik Buur, Frederik Bæk, Frederik Bøye, Frederik Larsen, Martin Jensen, Andreas Kahlke.
-Four of them are called Frederik, so always show full names in the UI.
-The repository is public: member emails are never committed and there is no member seed data. Members are invited in Supabase (locally, the emails to invite come from user-secrets) and enter their full name on first sign-in. See `docs/features/foundation.md`.
+Four of them are called Frederik, so always show the name a member has chosen (which may be a nickname) as it is, never shortened.
+The repository is public: member emails are never committed and there is no member seed data. Members are invited in Supabase (locally, the emails to invite come from user-secrets) and enter their name on first sign-in; they can change it later. See `docs/features/foundation.md`.
