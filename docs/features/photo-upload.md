@@ -29,7 +29,7 @@ The private `photos` bucket, the cups and `GET /api/photos` from [home-page.md](
 No database changes and no new packages.
 
 ## Page
-UI text is in Danish. The board below the table gets a third tab, "Billeder" (`/billeder`), next to "Aftener" and "Spilleregler".
+UI text is in Danish. The board below the table gets a third tab, "Billeder" (`/billeder`), next to "Aftener" and "Spilleregler". The tab is now called "Minder" and shares its room with the jokes, see [jokes.md](jokes.md) (changed 2026-12-22).
 
 - **Tab:** the heading "Billeder", the number of photos ("{n} billeder") and all photos in a grid of squares, newest first. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
 - **Large photo:** clicking a photo opens it in the same popup as the cups use, with a "Slet" button. Deleting asks first ("Slet billedet?", "Ja, slet" / "Fortryd"), since it cannot be undone. The popup from the cups has no "Slet".

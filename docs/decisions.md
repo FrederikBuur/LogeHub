@@ -60,6 +60,11 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **Game rules are stored in the database and every member can edit them** (2026-12-21). House rules change at the table, so all six should be able to fix them without a commit. One plain list sorted by name, no types or grouping, since there will only be a handful of games. Plain text with line breaks rather than Markdown, to avoid a package. "Last edited by" instead of an edit history. See [game-rules.md](features/game-rules.md).
 
+## Jokes
+
+- **Jokes and photos share one tab, "Minder", with a switch** (2026-12-22). Both are memories, and a fourth tab does not fit on a phone. They are not mixed per evening, since photos are not linked to evenings. That can still come later. See [jokes.md](features/jokes.md).
+- **An evening with jokes cannot be deleted** (2026-12-22). Enforced by the foreign key, so jokes never disappear with an evening by accident.
+
 ## Hosting and cost
 
 - **Free tiers only, with a budget alert** (2026-12-18). It is a hobby site for six people. A budget on the resource group sends an email as soon as actual cost exceeds 0. See [foundation.md](features/foundation.md), Part 2.

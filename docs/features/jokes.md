@@ -1,6 +1,6 @@
 # Feature: Jokes
 
-**Status:** 📋 Awaiting approval
+**Status:** ✅ Done
 
 ## Purpose
 Keep the jokes said during an evening or an event, so they are not forgotten. The jokes share a tab with the photos: both are memories from what the lodge has done together.
@@ -56,9 +56,9 @@ UI text is in Danish.
 - **Tab:** "Billeder" is renamed "Minder". At the top is a choice between "Jokes" (`/jokes`) and "Billeder" (`/billeder`, unchanged). The tab opens on "Jokes".
 - **Jokes:** the heading "Jokes" and "{n} jokes", then one box per evening or event that has jokes, newest first, with its theme or name and its date. Each joke shows its text and, if set, who said it. No jokes: "Ingen jokes endnu." Error: "Jokes kunne ikke hentes."
 - **Floating button:** "Ny joke" on "Jokes", "Tilføj billeder" on "Billeder".
-- **Form** (`/jokes/ny`, `/jokes/{id}/rediger`), in the usual popup: "Joke", "Aften eller arrangement" (the latest held is selected), "Sagt af (valgfrit)", "Gem" and "Fortryd".
+- **Form** (`/jokes/ny`, `/jokes/ny/{eveningId}` from an evening's popup, `/jokes/{id}/rediger`), in the usual popup: "Joke", "Aften eller arrangement" (the latest held is selected), "Sagt af (valgfrit)", "Gem" and "Fortryd".
 - **Edit and delete:** clicking a joke opens the form, which also has "Slet". Deleting asks first ("Slet joken?").
-- **Evening popup:** an evening or event that is today or earlier lists its jokes, with "Tilføj joke", which opens the form with it selected.
+- **Evening popup:** an evening or event that is today or earlier lists its jokes, with "Tilføj joke", which opens the form with it selected and goes back to the popup afterwards. Jokes are edited from the tab, not from here.
 - Errors: "Skriv en joke.", "Joken må højst være 500 tegn.", "Vælg en aften eller et arrangement.", "Der er jokes fra aftenen, så den kan ikke slettes."
 
 ## Out of scope
@@ -68,10 +68,13 @@ UI text is in Danish.
 - Importing jokes from the old spreadsheet.
 
 ## Acceptance criteria
-- [ ] A member can add, edit and delete a joke on a held evening or event.
-- [ ] All jokes are listed by evening or event under "Minder", and in that evening's popup.
-- [ ] Photos work as before under "Minder".
-- [ ] Future evenings and events cannot get jokes, and secret themes stay secret.
-- [ ] An evening or event with jokes cannot be deleted.
-- [ ] Integration tests cover CRUD, validation, the rules, 401, 403 and 404.
-- [ ] The pages work on mobile.
+- [x] A member can add, edit and delete a joke on a held evening or event.
+- [x] All jokes are listed by evening or event under "Minder", and in that evening's popup.
+- [x] Photos work as before under "Minder".
+- [x] Future evenings and events cannot get jokes, and secret themes stay secret.
+- [x] An evening or event with jokes cannot be deleted.
+- [x] Integration tests cover CRUD, validation, the rules, 401, 403 and 404.
+- [x] The pages work on mobile.
+
+## Decided questions
+- Together with the photos, or a tab of their own? One tab, "Minder", with a switch between jokes and photos (decided 2026-12-22, see [decisions.md](../decisions.md)).
