@@ -94,11 +94,13 @@ a.pong-link {
   font-weight: 500;
 }
 
-/* A long name wraps; names are never shortened. */
+/* One line per member; a name that is too long ends in "…". */
 .rotation-name {
   min-width: 0;
+  overflow: hidden;
   line-height: 1.35;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rotation-mark {
