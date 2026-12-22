@@ -21,7 +21,7 @@ import { AddPhotosButton } from '../photos/AddPhotosButton'
 import { PhotoGrid } from '../photos/PhotoGrid'
 import { usePhotos } from '../photos/usePhotos'
 import { Link, navigate, paths, useRoute } from '../../lib/router'
-import { BookIcon, CalendarIcon, PhotoIcon, PlusIcon } from '../../components/icons'
+import { BookIcon, CalendarIcon, LaughIcon, PlusIcon } from '../../components/icons'
 import { SiteHeader } from '../../components/SiteHeader'
 import './home.css'
 import { PhotoTable } from './PhotoTable'
@@ -127,7 +127,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
                   <BookIcon /> Spilleregler
                 </Link>
                 <Link className="board-tab" href={paths.jokes()} aria-current={onMemories ? 'page' : undefined}>
-                  <PhotoIcon /> Minder
+                  <LaughIcon /> Minder
                 </Link>
               </nav>
             </div>
