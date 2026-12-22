@@ -128,7 +128,7 @@ function PlayerPicker({ onStart }: { onStart: (players: MeyerPlayer[]) => void }
           ← Spil
         </Link>
       </div>
-      <h1 className="pong-title">Meyer</h1>
+      <h1 className="pong-title">Psyko Majer</h1>
       {members === 'loading' ? (
         <Waiting text="Henter spillere…" />
       ) : members === 'error' ? (

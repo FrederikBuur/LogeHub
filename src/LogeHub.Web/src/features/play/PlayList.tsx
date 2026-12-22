@@ -11,7 +11,7 @@ export function PlayList({ meyerInProgress }: { meyerInProgress: boolean }) {
       <ul className="evening-list board-box games-list">
         <li>
           <Link className="evening-row" href={paths.meyer()}>
-            <span className="evening-row-theme">Meyer med åbne terninger</span>
+            <span className="evening-row-theme">Psyko Majer</span>
             <span className="evening-row-small">{meyerInProgress ? 'I gang' : '2-6 spillere'}</span>
             <ChevronIcon />
           </Link>
