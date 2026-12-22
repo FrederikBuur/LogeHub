@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { PlusIcon } from '../../components/icons'
 import type { Upload } from './usePhotos'
 
-/** The floating button on the "Billeder" tab. Opens the device's own photo picker. */
+/** The floating button on "Billeder" under "Minder". Opens the device's own photo picker. */
 export function AddPhotosButton({ upload, onAdd }: { upload: Upload | null; onAdd: (files: File[]) => void }) {
   const input = useRef<HTMLInputElement>(null)
   const uploading = upload?.status === 'uploading'

@@ -1,4 +1,4 @@
-/* The "Billeder" tab: all photos in squares, and the popup that asks before a photo is deleted. */
+/* "Billeder" under "Minder": all photos in squares, and the popup that asks before a photo is deleted. */
 
 .photo-grid {
   display: grid;
