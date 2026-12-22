@@ -63,7 +63,7 @@ Evening response: `{ "id": "…", "date": "2026-03-14", "theme": "…", "themeHi
 UI text is in Danish; the Danish strings to use are shown in quotes.
 
 The page has three parts on a very dark green-grey background, never pure black (changed 2026-12-21):
-- **Header:** "Logen" on the left (links home), the member's name and "Log ud" (an icon and text, without a border) on the right. Clicking the name opens a popup for changing it (see [foundation.md](foundation.md)).
+- **Header:** "Logen" on the left (links home), the member's name on the right. Clicking the name opens a menu with "Profilindstillinger" (see [foundation.md](foundation.md)) and "Log ud" (changed 2026-12-22; "Log ud" was next to the name before). Until the member has entered a name, "Log ud" is there on its own.
 - **The beer pong table:** the photos in the cups, and at the near end two cards: the next evening ("Næste aften") with season, date, host and theme ("Hemmeligt tema" with a lock while it is secret), and the current season's host rotation (see [host-rotation.md](host-rotation.md)) (changed 2026-12-22). "Ny aften" is a floating button in the bottom right corner while the "Aftener" tab is selected (changed 2026-12-21).
 - **Below the table:** a plain dark card with light text, with the tabs across the top and the evenings grouped by season.
 - **Popup:** clicking an evening (the "Næste aften" card or a row) opens it in a popup (a plain dark card), and editing happens in the same popup. "Ny aften" opens the create form in a popup too. It has "Aftener" and the heading above a line, and closes with a cross in the corner (named "Luk" for screen readers), Escape or a click outside it, and the lists stay behind it.

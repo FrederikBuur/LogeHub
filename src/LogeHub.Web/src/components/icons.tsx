@@ -51,6 +51,12 @@ export const ChevronIcon = () => (
     <path d="M9 5l7 7-7 7" />
   </Icon>
 )
+export const ProfileIcon = () => (
+  <Icon>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20.5c0-4 3-6.5 7.5-6.5s7.5 2.5 7.5 6.5" />
+  </Icon>
+)
 /** A person with a key: the passkey. */
 export const PasskeyIcon = () => (
   <Icon>
