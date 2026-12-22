@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import type { Photo } from '../../api/photos'
+import { CrossIcon } from '../../components/icons'
 
 /**
  * Shows one photo large in a modal dialog. It gets a copy of the photo when opened, so it keeps
- * showing that photo while the mosaic behind it changes. Closes with "Luk", Escape or a click outside the photo.
+ * showing that photo while the mosaic behind it changes. Closes with the cross, Escape or a click outside the photo.
  */
 export function PhotoDialog({ photo, onClose }: { photo: Photo; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -23,8 +24,8 @@ export function PhotoDialog({ photo, onClose }: { photo: Photo; onClose: () => v
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
       <img src={photo.url} alt="" />
-      <button type="button" className="photo-dialog-close" onClick={onClose}>
-        Luk
+      <button type="button" className="photo-dialog-close" onClick={onClose} aria-label="Luk">
+        <CrossIcon />
       </button>
     </dialog>
   )

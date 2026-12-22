@@ -29,15 +29,8 @@
   line-height: 1.5;
 }
 
-.game-updated {
-  margin: 0;
-  font-size: 0.9rem;
-  opacity: 0.75;
-}
-
 .game-rules-input {
   min-height: 12rem;
   resize: vertical;
   line-height: 1.45;
 }
-

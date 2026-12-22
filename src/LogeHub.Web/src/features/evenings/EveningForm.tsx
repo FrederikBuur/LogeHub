@@ -2,9 +2,11 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
 import { createEvening, updateEvening, type Evening, type EveningInput, type EveningType } from '../../api/evenings'
 import { getMembers, type Member } from '../../api/members'
+import { ChevronIcon, WarningIcon } from '../../components/icons'
 import { Waiting } from '../../components/Waiting'
 import { todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
+import { DialogHeader } from './EveningDialog'
 import type { Overview } from './useOverview'
 
 type Field = 'date' | 'name' | 'place' | 'hostMemberId' | 'theme' | 'season'
@@ -158,7 +160,7 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
 
   return (
     <>
-      <h1 className="pong-title">{!evening ? 'Ny aften' : type === 'event' ? 'Rediger arrangement' : 'Rediger aften'}</h1>
+      <DialogHeader section="Aftener" title={!evening ? 'Ny aften' : type === 'event' ? 'Rediger arrangement' : 'Rediger aften'} />
       <form onSubmit={handleSubmit} className="pong-form" noValidate>
         {!evening && (
           <fieldset className="type-choice">
@@ -238,27 +240,46 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
             <label className="pong-label" htmlFor="host">
               Vært
             </label>
-            <select
-              id="host"
-              className="pong-input"
-              value={hostMemberId}
-              onChange={(e) => setHostMemberId(e.target.value)}
-              aria-invalid={errors.hostMemberId !== undefined}
-              aria-describedby={describedBy('hostMemberId', hostsTwice ? 'host-warning' : undefined)}
-            >
-              <option value="">Vælg vært</option>
-              {members.map((member) => (
-                <option key={member.id} value={member.id}>
-                  {member.name}
-                </option>
-              ))}
-            </select>
+            <span className="pong-select">
+              <select
+                id="host"
+                className="pong-input"
+                value={hostMemberId}
+                onChange={(e) => setHostMemberId(e.target.value)}
+                aria-invalid={errors.hostMemberId !== undefined}
+                aria-describedby={describedBy('hostMemberId', hostsTwice ? 'host-warning' : undefined)}
+              >
+                <option value="">Vælg vært</option>
+                {members.map((member) => (
+                  <option key={member.id} value={member.id}>
+                    {member.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronIcon />
+            </span>
             {fieldError('hostMemberId')}
             {hostsTwice && (
               <p id="host-warning" className="pong-warning">
-                {hostName} er allerede vært i sæson {seasonNumber}.
+                <WarningIcon /> {hostName} er allerede vært i sæson {seasonNumber}.
               </p>
             )}
+
+            <label className="pong-label" htmlFor="season">
+              Sæson
+            </label>
+            <input
+              id="season"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              className="pong-input"
+              value={season}
+              onChange={(e) => setSeason(e.target.value)}
+              aria-invalid={errors.season !== undefined}
+              aria-describedby={describedBy('season')}
+            />
+            {fieldError('season')}
 
             {canSetTheme ? (
               <>
@@ -277,32 +298,13 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
                 />
               </>
             ) : (
-              <>
-                <span className="pong-label">Tema</span>
-                <p className="pong-lead">
-                  {resetsTheme
-                    ? 'Temaet nulstilles, så den nye vært kan vælge sit eget.'
-                    : 'Temaet er hemmeligt, indtil aftenen er holdt. Kun værten kan sætte det.'}
-                </p>
-              </>
+              <p className="dialog-note">
+                {resetsTheme
+                  ? 'Temaet nulstilles, så den nye vært kan vælge sit eget.'
+                  : 'Temaet er hemmeligt, indtil aftenen er holdt.'}
+              </p>
             )}
             {fieldError('theme')}
-
-            <label className="pong-label" htmlFor="season">
-              Sæson
-            </label>
-            <input
-              id="season"
-              type="number"
-              inputMode="numeric"
-              min={1}
-              className="pong-input pong-input-short"
-              value={season}
-              onChange={(e) => setSeason(e.target.value)}
-              aria-invalid={errors.season !== undefined}
-              aria-describedby={describedBy('season')}
-            />
-            {fieldError('season')}
           </>
         )}
 
@@ -316,7 +318,7 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
           <button type="submit" className="pong-button" disabled={saving}>
             {saving ? 'Gemmer…' : 'Gem'}
           </button>
-          <Link className="pong-link" href={evening ? paths.evening(evening.id) : paths.evenings()}>
+          <Link className="pong-button pong-button-secondary" href={evening ? paths.evening(evening.id) : paths.evenings()}>
             Fortryd
           </Link>
         </div>

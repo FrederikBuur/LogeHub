@@ -34,7 +34,7 @@ The name "Logen". There is no logo, motto or other brand asset. The colours belo
 ## Colours
 Defined once, as CSS variables in `src/LogeHub.Web/src/index.css`. Component CSS uses the variables, never hex values. The exceptions are shadows (black with transparency) and the beer and ball gradients in `pong.css`, which are drawings of real things.
 
-Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a destructive action adds `.pong-button-danger` (`--cup-red-dark`), and a quiet second choice is `.pong-link` (underlined `--ink`).
+Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a destructive action adds `.pong-button-danger` (`--cup-red-dark`), a second choice in a popup adds `.pong-button-secondary` (outlined), and a quiet second choice on the table is `.pong-link` (underlined `--ink`).
 
 | Variable | Value | Use |
 |---|---|---|

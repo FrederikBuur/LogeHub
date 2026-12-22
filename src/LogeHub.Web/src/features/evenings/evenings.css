@@ -14,6 +14,17 @@ a.pong-button {
   background: var(--cup-red);
 }
 
+/* A second choice beside the main button, e.g. "Fortryd". */
+.pong-button-secondary {
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--ink);
+}
+
+.pong-button-secondary:hover:not(:disabled) {
+  background: var(--line);
+}
+
 a.pong-link {
   display: inline-block;
 }
@@ -22,16 +33,7 @@ a.pong-link {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.25rem;
-}
-
-/* Small labels above a heading, such as the date in the popup. */
-.evening-kicker {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 0.6rem;
 }
 
 .evening-host {
@@ -60,21 +62,6 @@ a.pong-link {
 .evening-row:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
-}
-
-.evening-theme {
-  overflow-wrap: anywhere;
-}
-
-.evening-confirm {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.evening-confirm-text {
-  margin: 0;
-  font-weight: 700;
 }
 
 /* The card below the table, for the lists. */
@@ -156,20 +143,6 @@ a.pong-link {
   stroke-dasharray: 3 2.4;
 }
 
-.pong-warning {
-  margin: 0;
-  max-width: 34ch;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  background: var(--warning);
-  border: 2px solid var(--ink);
-  font-weight: 500;
-}
-
-.pong-input-short {
-  max-width: 7rem;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -177,43 +150,6 @@ a.pong-link {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* An evening in a popup, on a plain card. */
-.evening-dialog {
-  width: min(92vw, 30rem);
-  max-height: 92vh;
-  padding: 0;
-  border: none;
-  border-radius: 0.75rem;
-  background: var(--card);
-  color: var(--ink);
-  font-family: 'Jost', system-ui, sans-serif;
-  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
-}
-
-.evening-dialog::backdrop {
-  background: var(--backdrop);
-}
-
-.evening-dialog-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1.75rem 1.5rem 1.75rem;
-}
-
-.evening-dialog-close {
-  position: absolute;
-  top: 0.9rem;
-  right: 0.9rem;
-}
-
-/* Keep the first line clear of "Luk". */
-.evening-dialog-body > :nth-child(2) {
-  padding-right: 3rem;
 }
 
 /* On the dark cards, the table's dark "ink" turns light, and the inputs turn dark. */
@@ -225,7 +161,7 @@ a.pong-link {
 
 .pong-board .pong-input,
 .evening-dialog .pong-input {
-  border-color: var(--line-strong);
+  border: 1px solid var(--line-strong);
   background: var(--floor);
   color: var(--card-ink);
   color-scheme: dark;
@@ -233,11 +169,6 @@ a.pong-link {
 
 .evening-dialog .pong-input:focus {
   outline-color: var(--green);
-}
-
-.pong-warning {
-  border-color: var(--paint);
-  color: var(--paint);
 }
 
 /* Events, e.g. the Christmas dinner, stand out from the season's evenings. */
@@ -251,16 +182,16 @@ a.pong-link {
   width: 100%;
   margin: 0;
   padding: 0;
-  border: 2px solid var(--line-strong);
-  border-radius: 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.6rem;
 }
 
 .type-choice-option {
   position: relative;
   flex: 1;
   padding: 0.55rem 0.5rem;
-  border-radius: 0.35rem;
-  font-weight: 700;
+  border-radius: 0.5rem;
+  font-weight: 600;
   text-align: center;
   cursor: pointer;
 }
@@ -624,4 +555,155 @@ a.pong-link {
     gap: 0.3rem;
     font-size: 0.92rem;
   }
+}
+
+/* The popups for evenings, games and the name: a plain dark card. */
+.evening-dialog {
+  width: min(94vw, 34rem);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 1rem;
+  background: var(--card);
+  font-family: 'Jost', system-ui, sans-serif;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
+}
+
+.evening-dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.evening-dialog-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.evening-dialog-close {
+  position: absolute;
+  top: 1.1rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--ink);
+  font-size: 1.3rem;
+}
+
+.evening-dialog-close:hover {
+  background: var(--line);
+}
+
+.evening-dialog-close:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+/* Before a delete, "Fortryd" is the way back. */
+.evening-dialog:has(.dialog-confirm) .evening-dialog-close {
+  display: none;
+}
+
+.evening-dialog .pong-title {
+  font-size: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.dialog-header {
+  width: 100%;
+  /* Clear of the cross. */
+  padding: 0 3rem 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-section {
+  margin: 0 0 0.25rem;
+  color: var(--upcoming);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.dialog-lead,
+.dialog-text,
+.dialog-note {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dialog-lead {
+  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  font-weight: 600;
+}
+
+.dialog-note {
+  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  font-size: 0.95rem;
+}
+
+.dialog-line {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+.dialog-confirm {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.evening-dialog .pong-button {
+  margin: 0;
+  padding: 0.65rem 1rem;
+}
+
+/* Each label sits close to its field, with more room between the fields. */
+.evening-dialog .pong-form {
+  gap: 0.4rem;
+  max-width: none;
+}
+
+.evening-dialog .pong-label:not(:first-child),
+.evening-dialog .pong-form .dialog-note {
+  margin-top: 0.7rem;
+}
+
+.evening-dialog .pong-form .evening-actions,
+.evening-dialog .pong-form > .pong-button {
+  margin-top: 0.9rem;
+}
+
+.pong-select {
+  position: relative;
+  width: 100%;
+}
+
+.pong-select select {
+  appearance: none;
+  padding-right: 2.75rem;
+}
+
+.pong-select .icon {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  translate: 0 -50%;
+  rotate: 90deg;
+  pointer-events: none;
+}
+
+.pong-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0;
+  color: var(--warning);
+  font-weight: 500;
 }

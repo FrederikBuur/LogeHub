@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import type { Me } from '../../api/me'
 import { NameForm } from '../auth/NameForm'
 import { PasskeyOffer } from '../auth/PasskeyOffer'
-import { EveningDialog } from '../evenings/EveningDialog'
+import { DialogHeader, EveningDialog } from '../evenings/EveningDialog'
 import { EveningForm } from '../evenings/EveningForm'
 import { EveningLists } from '../evenings/EveningLists'
 import { EveningPage } from '../evenings/EveningPage'
@@ -114,8 +114,8 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           )}
           {changingName && (
             <EveningDialog label="Skift navn" onClose={() => setChangingName(false)}>
+              <DialogHeader title="Skift navn" />
               <NameForm
-                title="Skift navn"
                 initialName={me.name ?? ''}
                 onSaved={(updated) => {
                   onMeChanged(updated)

@@ -3,6 +3,7 @@ import { deleteGame } from '../../api/games'
 import { Waiting } from '../../components/Waiting'
 import { formatDanishDay } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
+import { ConfirmDelete, DialogHeader } from '../evenings/EveningDialog'
 import { useGame } from './useGames'
 
 /** One game's rules in the popup, with edit and delete. */
@@ -32,39 +33,35 @@ export function GamePage({ id, onChanged }: { id: string; onChanged: () => void 
     }
   }
 
+  if (confirming) {
+    return (
+      <ConfirmDelete
+        title="Slet spillet?"
+        subject={game.name}
+        deleting={deleting}
+        onDelete={handleDelete}
+        onCancel={() => setConfirming(false)}
+      />
+    )
+  }
+
   return (
     <>
-      <h1 className="pong-title evening-theme">{game.name}</h1>
-      {game.players && <p className="evening-kicker">{game.players} spillere</p>}
+      <DialogHeader section="Spilleregler" title={game.name} />
+      {game.players && <p className="dialog-lead">{game.players} spillere</p>}
       <div className="game-rules">{game.rules}</div>
-      <p className="game-updated">
+      <hr className="dialog-line" />
+      <p className="dialog-note">
         Sidst rettet {formatDanishDay(game.updatedAt)} af {game.updatedBy.name}
       </p>
-
-      {confirming ? (
-        <div className="evening-confirm" role="group" aria-labelledby="confirm-delete">
-          <p id="confirm-delete" className="evening-confirm-text">
-            Slet spillet?
-          </p>
-          <div className="evening-actions">
-            <button type="button" className="pong-button pong-button-danger" onClick={handleDelete} disabled={deleting}>
-              {deleting ? 'Sletter…' : 'Ja, slet'}
-            </button>
-            <button type="button" className="pong-link" onClick={() => setConfirming(false)} disabled={deleting} autoFocus>
-              Fortryd
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="evening-actions">
-          <Link className="pong-button" href={paths.editGame(game.id)}>
-            Rediger
-          </Link>
-          <button type="button" className="pong-link" onClick={() => setConfirming(true)}>
-            Slet
-          </button>
-        </div>
-      )}
+      <div className="evening-actions">
+        <Link className="pong-button" href={paths.editGame(game.id)}>
+          Rediger
+        </Link>
+        <button type="button" className="pong-button pong-button-danger" onClick={() => setConfirming(true)}>
+          Slet
+        </button>
+      </div>
       {deleteError && (
         <p className="pong-error" role="alert">
           {deleteError}

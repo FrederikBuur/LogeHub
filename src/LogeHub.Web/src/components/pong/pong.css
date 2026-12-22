@@ -433,7 +433,8 @@
 .pong-input {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border: 2px solid var(--green-dark);
+  /* As thin as the buttons' border. */
+  border: 1px solid var(--green-dark);
   border-radius: 0.6rem;
   background: var(--cream);
   color: var(--ink);
@@ -446,6 +447,11 @@
 .pong-input:focus {
   outline: 2px solid var(--green-dark);
   outline-offset: 0;
+}
+
+/* On the table the only field has focus from the start, so the caret shows it rather than a thick ring. */
+.pong-near-end .pong-input:focus {
+  outline: none;
 }
 
 .pong-input[aria-invalid='true'] {

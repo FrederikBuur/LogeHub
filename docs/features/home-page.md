@@ -35,7 +35,7 @@ Replaces the placeholder home page shown after sign-in. UI text is in Danish. Th
 - **Banner:** a long, gently waving green banner with straight ends across the middle of the table, outlined in black with "LOGEN" painted on it, like "CAMP PONG" on the real table (Jost, a self-hosted font).
 - **Near end:** now shows the evening pages, see [evenings.md](evenings.md). Before Evenings it showed the heading "Det der sker i Logen, bliver i Logen", "…undtagen billederne. Hej {name}! Siden er under opbygning, så kig imens på dem her." and the "Log ud" button.
 - Every 4 seconds a ball is thrown from the near end into a random cup, and that cup gets a random photo that is not already showing. The new photo is loaded before the throw. With "reduce motion" turned on there is no ball and the photo changes without animation.
-- Hovering a cup lifts it slightly, to show that it can be clicked. Clicking a cup opens the whole photo, in its original aspect ratio, in a popup (a modal dialog). The popup keeps showing that photo even if its cup gets a new one in the meantime. It closes with "Luk", Escape or a click outside the photo.
+- Hovering a cup lifts it slightly, to show that it can be clicked. Clicking a cup opens the whole photo, in its original aspect ratio, in a popup (a modal dialog). The popup keeps showing that photo even if its cup gets a new one in the meantime. It closes with a cross, Escape or a click outside the photo.
 - Fewer photos than cups: the remaining cups stay empty, with no swapping. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
 - The signed URLs are fetched again every 45 minutes, before they expire.
 

@@ -58,3 +58,13 @@ export const MailIcon = () => (
     <path d="M3 5.5h18v13H3zM3.5 6.5l8.5 6.5 8.5-6.5" />
   </Icon>
 )
+export const CrossIcon = () => (
+  <Icon>
+    <path d="M5 5l14 14M19 5L5 19" />
+  </Icon>
+)
+export const WarningIcon = () => (
+  <Icon>
+    <path d="M12 4L2.5 20h19zM12 10v4.5M12 17.4v.1" />
+  </Icon>
+)

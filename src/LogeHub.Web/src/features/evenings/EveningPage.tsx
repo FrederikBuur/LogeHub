@@ -4,6 +4,7 @@ import { deleteEvening, themeLabel } from '../../api/evenings'
 import { Waiting } from '../../components/Waiting'
 import { formatDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
+import { ConfirmDelete, DialogHeader } from './EveningDialog'
 import type { Overview } from './useOverview'
 
 const deleteErrors: Record<string, string> = {
@@ -39,59 +40,41 @@ export function EveningPage({ id, overview, onChanged }: { id: string; overview:
     }
   }
 
+  if (confirming) {
+    return (
+      <ConfirmDelete
+        title={evening.type === 'event' ? 'Slet arrangementet?' : 'Slet aftenen?'}
+        subject={`${formatDanishDate(evening.date)} · ${evening.type === 'event' ? evening.name : evening.host.name}`}
+        deleting={deleting}
+        onDelete={handleDelete}
+        onCancel={() => setConfirming(false)}
+      />
+    )
+  }
+
   return (
     <>
-      {evening.type === 'event' ? (
-        <>
-          <p className="evening-kicker">
-            {formatDanishDate(evening.date)} · <span className="event-name">Arrangement</span>
-          </p>
-          <h1 className="pong-title evening-theme">{evening.name}</h1>
-          {evening.place && (
-            <p className="pong-lead">
-              Sted: <strong>{evening.place}</strong>
-            </p>
-          )}
-        </>
-      ) : (
-        <>
-          <p className="evening-kicker">
-            {formatDanishDate(evening.date)} · Sæson {evening.season}
-          </p>
-          <h1 className="pong-title evening-theme">{themeLabel(evening)}</h1>
-          {evening.themeHidden && <p className="pong-lead">Temaet afsløres dagen efter aftenen.</p>}
-          <p className="pong-lead">
-            Vært: <strong>{evening.host.name}</strong>
-          </p>
-        </>
+      <DialogHeader section="Aftener" title={evening.type === 'event' ? evening.name : themeLabel(evening)} />
+      <p className="dialog-lead">
+        {formatDanishDate(evening.date)} ·{' '}
+        {evening.type === 'event' ? <span className="event-name">Arrangement</span> : `Sæson ${evening.season}`}
+      </p>
+      {evening.type === 'evening' && <p className="dialog-text">Vært: {evening.host.name}</p>}
+      {evening.type === 'event' && evening.place && <p className="dialog-text">Sted: {evening.place}</p>}
+      {evening.type === 'evening' && evening.themeHidden && (
+        <p className="dialog-note">Temaet afsløres dagen efter aftenen.</p>
       )}
-
-      {confirming ? (
-        <div className="evening-confirm" role="group" aria-labelledby="confirm-delete">
-          <p id="confirm-delete" className="evening-confirm-text">
-            {evening.type === 'event' ? 'Slet arrangementet?' : 'Slet aftenen?'}
-          </p>
-          <div className="evening-actions">
-            <button type="button" className="pong-button pong-button-danger" onClick={handleDelete} disabled={deleting}>
-              {deleting ? 'Sletter…' : 'Ja, slet'}
-            </button>
-            <button type="button" className="pong-link" onClick={() => setConfirming(false)} disabled={deleting} autoFocus>
-              Fortryd
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="evening-actions">
-          <Link className="pong-button" href={paths.editEvening(evening.id)}>
-            Rediger
-          </Link>
-          {canDelete && (
-            <button type="button" className="pong-link" onClick={() => setConfirming(true)}>
-              Slet
-            </button>
-          )}
-        </div>
-      )}
+      <hr className="dialog-line" />
+      <div className="evening-actions">
+        <Link className="pong-button" href={paths.editEvening(evening.id)}>
+          Rediger
+        </Link>
+        {canDelete && (
+          <button type="button" className="pong-button pong-button-danger" onClick={() => setConfirming(true)}>
+            Slet
+          </button>
+        )}
+      </div>
       {deleteError && (
         <p className="pong-error" role="alert">
           {deleteError}

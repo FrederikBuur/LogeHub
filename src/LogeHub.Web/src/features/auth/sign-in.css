@@ -45,13 +45,6 @@
 .sign-in-mail .pong-input {
   box-sizing: border-box;
   padding-block: 0.65rem;
-  /* As thin as the buttons' border. */
-  border-width: 1px;
-}
-
-/* The field has focus from the start, so the caret shows it rather than a thick ring. */
-.sign-in-mail .pong-input:focus {
-  outline: none;
 }
 
 .sign-in-mail .pong-input::placeholder {

@@ -3,6 +3,7 @@ import { ApiError } from '../../api/client'
 import { createGame, updateGame, type Game } from '../../api/games'
 import { Waiting } from '../../components/Waiting'
 import { Link, navigate, paths } from '../../lib/router'
+import { DialogHeader } from '../evenings/EveningDialog'
 import { useGame } from './useGames'
 
 type Field = 'name' | 'players' | 'rules'
@@ -87,7 +88,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
 
   return (
     <>
-      <h1 className="pong-title">{game ? 'Rediger spil' : 'Nyt spil'}</h1>
+      <DialogHeader section="Spilleregler" title={game ? 'Rediger spil' : 'Nyt spil'} />
       <form onSubmit={handleSubmit} className="pong-form" noValidate>
         <label className="pong-label" htmlFor="name">
           Navn
@@ -107,7 +108,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
         </label>
         <input
           {...fieldProps('players')}
-          className="pong-input pong-input-short"
+          className="pong-input"
           maxLength={30}
           placeholder="F.eks. 2-6"
           value={players}
@@ -139,7 +140,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
           <button type="submit" className="pong-button" disabled={saving}>
             {saving ? 'Gemmer…' : 'Gem'}
           </button>
-          <Link className="pong-link" href={game ? paths.game(game.id) : paths.games()}>
+          <Link className="pong-button pong-button-secondary" href={game ? paths.game(game.id) : paths.games()}>
             Fortryd
           </Link>
         </div>
