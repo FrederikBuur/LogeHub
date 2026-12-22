@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Photo } from '../../api/photos'
+import { Beer } from '../../components/pong/Beer'
 import { CUP_COUNT, PongTable } from '../../components/pong/PongTable'
 import { usePongThrow } from '../../components/pong/usePongThrow'
 import type { Photos } from '../photos/usePhotos'
@@ -18,10 +19,17 @@ function shuffle<T>(items: T[]): T[] {
   return result
 }
 
+/** A photo in a cup. Shows once it has loaded; until then the beer below it does. */
+function CupPhoto({ url }: { url: string }) {
+  const [loaded, setLoaded] = useState(false)
+  return <img className="pong-cup-photo" src={url} alt="" hidden={!loaded} onLoad={() => setLoaded(true)} />
+}
+
 type Props = { photos: Photos; nearEnd: ReactNode; header?: ReactNode; below?: ReactNode }
 
 /**
- * The home page as the lodge's own beer pong table seen from above. Six cups in the rack each hold a photo.
+ * The home page as the lodge's own beer pong table seen from above. Six cups in the rack each hold a photo,
+ * or beer until it has loaded.
  * Every few seconds a ball is thrown from the near end into a cup, and that cup gets a photo that
  * is not showing yet. Clicking a cup opens its photo large.
  */
@@ -131,7 +139,8 @@ export function PhotoTable({ photos, nearEnd, header, below }: Props) {
             aria-label={url ? 'Vis billedet stort' : undefined}
             onClick={() => url && setOpenPhoto({ name, url })}
           >
-            {url && <img key={name} className="pong-cup-photo" src={url} alt="" />}
+            <Beer />
+            {url && <CupPhoto key={name} url={url} />}
           </button>
         )
       }}

@@ -1,5 +1,4 @@
-/* The sign-in page: two equal ways to sign in, compact enough to fit a phone without scrolling.
-   If it grows, change the 21.5rem and 18.6rem below too. */
+/* The sign-in page: two equal ways to sign in, compact enough to fit a phone without scrolling. */
 
 .sign-in {
   display: grid;
@@ -60,16 +59,10 @@
   justify-self: start;
 }
 
-/* On phones the form is lower than the home page's two cards, so the cups grow into the room left over.
-   The near end gives up what the rack gains (3.55 cups high), so the table is as tall as on the home page.
-   21.5rem is everything but the rack; 29.5rem and 17vw are the home page's cups, in pong.css. */
+/* On very short phones, where the cups cannot shrink further, the near end gives up its spare room,
+   so the page still fits without scrolling. 16.25rem is everything but the near end. */
 @media (max-width: 55.99rem) {
-  .pong-floor:has(.sign-in) {
-    --cup: clamp(1.7rem, calc((100svh - 21.5rem) / 3.55), min(20.5vw, 6.75rem));
-    --home-cup: min(calc((100svh - 29.5rem) / 3.55), 17vw, 5.6rem);
-  }
-
   .pong-near-end:has(.sign-in) {
-    min-height: calc(18.6rem - (var(--cup) - var(--home-cup)) * 3.55);
+    min-height: min(18.6rem, calc(100svh - 16.25rem));
   }
 }

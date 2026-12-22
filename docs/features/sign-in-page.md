@@ -9,7 +9,7 @@ Give the sign-in pages the same look as the home page, and make signing in clear
 The pages a member sees before the home page: sign-in, "check your mail", enter your name (first sign-in), and the signed-in dead ends "not invited" and "something went wrong". UI text is in Danish.
 
 ## Look
-The lodge's beer pong table from [home-page.md](home-page.md), before the game: the same floor, table and rack, but the cups are full of beer, because the photos are private and only load after sign-in. The page's text and form sit at the near end. The table is shared code in `src/LogeHub.Web/src/components/pong/`.
+The lodge's beer pong table from [home-page.md](home-page.md), before the game: the same floor, table and rack, but the cups are full of beer, because the photos are private and only load after sign-in. The beer sways, its foam drifts and bubbles rise; with "reduce motion" it is still. The page's text and form sit at the near end. The table is shared code in `src/LogeHub.Web/src/components/pong/`.
 
 ## Pages
 - **Sign-in:** heading "Log ind", the field "Din mail" (focused on load) and the button "Send link" on the same line, which reads "Sender…" while sending.
@@ -31,6 +31,6 @@ The lodge's beer pong table from [home-page.md](home-page.md), before the game: 
 - [x] All pages above use the pong table and work on phone and desktop.
 - [x] Every error is shown next to the field, readable on the wood, and announced to screen readers.
 - [x] Sending shows "Sender…"; a sent link shows the address and a way to use another one.
-- [x] "Reduce motion" turns off the throw and the floating ball.
+- [x] "Reduce motion" turns off the throw, the floating ball and the moving beer.
 - [x] An expired or already used link shows what went wrong and how to get a new one; reloading shows the normal page.
 - [x] The home page looks and behaves as before.

@@ -24,7 +24,7 @@
 .pong-floor {
   /* The colours are the palette in index.css. */
   /* On phones the cups shrink with the screen's height, so the whole table fits below the header.
-     29.5rem is everything but the rack, including the near end. The sign-in page has bigger cups (sign-in.css). */
+     29.5rem is everything but the rack, including the near end. The same on every page, so the rack never changes size. */
   --cup: clamp(1.5rem, calc((100svh - 29.5rem) / 3.55), min(17vw, 5.6rem));
   /* Wood grain, drawn with SVG noise stretched along the board. Runs down the table on phones. */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.07 0.0035' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.22 0 0 0 0 0.07 2.6 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
@@ -410,16 +410,137 @@
   text-wrap: pretty;
 }
 
-/* Cups before the game: full of beer, with a ring of foam. */
-.pong-cup-beer::before {
+/* The beer in a cup without a photo (Beer.tsx). */
+.pong-beer {
+  /* Shifts each cup in time, so the six do not move as one. */
+  --shift: 0s;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f0ae36 0%, #dc8f1f 60%, #b86a10 100%);
+}
+
+.pong-rack-row:nth-of-type(2) .pong-beer {
+  --shift: -1.7s;
+}
+
+.pong-rack-row:nth-of-type(3) .pong-beer {
+  --shift: -3.1s;
+}
+
+.pong-cup:nth-child(2) .pong-beer {
+  rotate: 130deg;
+}
+
+.pong-cup:nth-child(3) .pong-beer {
+  rotate: 250deg;
+}
+
+/* The light on the beer, swaying from side to side. */
+.pong-beer::before {
   content: '';
   position: absolute;
-  inset: 9%;
+  inset: 5%;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, #ffe6a3 0%, #f2b33d 28%, #d98a1c 70%, #b86a10 100%);
-  box-shadow:
-    inset 0 0 0 calc(var(--cup) * 0.04) rgb(255 247 224 / 0.8),
-    inset 0 0.2rem 0.4rem rgb(0 0 0 / 0.25);
+  background: radial-gradient(circle at 40% 36%, #ffe9ad 0%, rgb(255 214 120 / 0.75) 24%, transparent 58%);
+  animation: pong-beer-sway 4.6s ease-in-out var(--shift) infinite alternate;
+}
+
+/* An uneven ring of foam, drifting around the edge. */
+.pong-beer::after {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  border: calc(var(--cup) * 0.055) solid rgb(255 247 224 / 0.9);
+  border-radius: 48% 52% 46% 54% / 53% 47% 52% 48%;
+  background:
+    radial-gradient(circle at 12% 30%, rgb(255 247 224 / 0.9) 9%, transparent 10%),
+    radial-gradient(circle at 24% 13%, rgb(255 247 224 / 0.9) 7%, transparent 8%),
+    radial-gradient(circle at 90% 62%, rgb(255 247 224 / 0.9) 10%, transparent 11%),
+    radial-gradient(circle at 45% 96%, rgb(255 247 224 / 0.9) 8%, transparent 9%);
+  animation: pong-beer-drift 16s linear var(--shift) infinite;
+}
+
+/* A bubble comes up, grows and pops at the surface. */
+.pong-beer-bubble {
+  position: absolute;
+  top: 34%;
+  left: 58%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  background: rgb(255 250 232 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(255 252 240 / 0.95);
+  opacity: 0;
+  animation: pong-beer-bubble 2.4s ease-out var(--shift) infinite;
+}
+
+.pong-beer-bubble:nth-child(2) {
+  top: 60%;
+  left: 32%;
+  width: 8%;
+  height: 8%;
+  animation-delay: calc(var(--shift) - 0.6s);
+  animation-duration: 3s;
+}
+
+.pong-beer-bubble:nth-child(3) {
+  top: 66%;
+  left: 62%;
+  width: 13%;
+  height: 13%;
+  animation-delay: calc(var(--shift) - 1.3s);
+  animation-duration: 3.4s;
+}
+
+.pong-beer-bubble:nth-child(4) {
+  top: 26%;
+  left: 36%;
+  animation-delay: calc(var(--shift) - 1.9s);
+  animation-duration: 2.8s;
+}
+
+.pong-beer-bubble:nth-child(5) {
+  top: 46%;
+  left: 46%;
+  width: 7%;
+  height: 7%;
+  animation-delay: calc(var(--shift) - 0.9s);
+  animation-duration: 2s;
+}
+
+@keyframes pong-beer-sway {
+  from {
+    transform: translate(-7%, 3%) scale(0.96);
+  }
+  to {
+    transform: translate(9%, 7%) scale(1.06);
+  }
+}
+
+@keyframes pong-beer-drift {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes pong-beer-bubble {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }
 
 /* A ball that landed in a cup, floating in the beer. */
@@ -443,8 +564,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pong-cup-ball {
+  .pong-cup-ball,
+  .pong-beer::before,
+  .pong-beer::after,
+  .pong-beer-bubble {
     animation: none;
+  }
+
+  /* Still beer: a few bubbles lie on the surface. */
+  .pong-beer-bubble:nth-child(-n + 3) {
+    opacity: 1;
   }
 
   .pong-button,

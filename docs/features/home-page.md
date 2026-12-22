@@ -35,8 +35,9 @@ Replaces the placeholder home page shown after sign-in. UI text is in Danish. Th
 - **Rack:** 6 red cups in the classic 3-2-1 triangle, each showing a round crop of a photo. On phones the table runs down the screen with the rack at the top; on wide screens it lies across the screen with the rack at the far right.
 - **Near end:** now shows the evening pages, see [evenings.md](evenings.md). Before Evenings it showed the heading "Det der sker i Logen, bliver i Logen", "…undtagen billederne. Hej {name}! Siden er under opbygning, så kig imens på dem her." and the "Log ud" button.
 - Every 4 seconds a ball is thrown from the near end into a random cup, and that cup gets a random photo that is not already showing. The new photo is loaded before the throw. With "reduce motion" turned on there is no ball and the photo changes without animation.
+- Until its photo has loaded, a cup is full of the same moving beer as on the [sign-in page](sign-in-page.md), and the rack has the same size on every page.
 - Hovering a cup lifts it slightly, to show that it can be clicked. Clicking a cup opens the whole photo, in its original aspect ratio, in a popup (a modal dialog). The popup keeps showing that photo even if its cup gets a new one in the meantime. It closes with a cross, Escape or a click outside the photo.
-- Fewer photos than cups: the remaining cups stay empty, with no swapping. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
+- Fewer photos than cups: the remaining cups keep their beer, with no swapping. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
 - The signed URLs are fetched again every 45 minutes, before they expire.
 
 ## Out of scope
