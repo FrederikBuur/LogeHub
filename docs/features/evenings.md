@@ -2,6 +2,8 @@
 
 **Status:** ✅ Done
 
+Evenings share their table, API and list with events, such as a Christmas dinner. This spec describes evenings; see [events.md](events.md) for events and the fields and rules they add.
+
 ## Purpose
 The core of LogeHub: a shared overview of the lodge's evenings with when they are, who is hosting and the theme.
 

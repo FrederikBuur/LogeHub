@@ -17,7 +17,7 @@ See [evenings.md](evenings.md).
 **Evening** gets one field:
 | Field | Type | Notes |
 |---|---|---|
-| Season | int | Required, 1 or more. Existing evenings get season 1 |
+| Season | int | Required, 1 or more. Existing evenings get season 1. Empty for events, which never count in the rotation (see [events.md](events.md)) |
 
 Seasons are stored on each evening rather than worked out from the dates, so a season can end and start whenever the lodge decides.
 
