@@ -22,10 +22,8 @@ export function GameList({ games }: { games: Games }) {
           {games.games.map((game) => (
             <li key={game.id}>
               <Link className="evening-row" href={paths.game(game.id)}>
-                <span className="evening-row-cell">
-                  <span className="evening-row-theme">{game.name}</span>
-                  {game.players && <span className="evening-row-small">{game.players} spillere</span>}
-                </span>
+                <span className="evening-row-theme">{game.name}</span>
+                {game.players && <span className="evening-row-small">{game.players} spillere</span>}
                 <ChevronIcon />
               </Link>
             </li>

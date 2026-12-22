@@ -602,15 +602,6 @@ a.pong-link {
   }
 }
 
-/* A game has no date. */
-.games-list .evening-row {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.games-list .evening-row > .icon {
-  grid-column: 2;
-}
-
 /* Narrow screens: keep "Hemmeligt tema" and the full names on one line. */
 @media (max-width: 55.99rem) {
   .evening-row-theme {
