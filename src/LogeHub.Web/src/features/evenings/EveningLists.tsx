@@ -1,7 +1,7 @@
 import { themeLabel, type Evening, type LodgeEvening } from '../../api/evenings'
 import { ChevronIcon, LockIcon } from '../../components/icons'
 import { Waiting } from '../../components/Waiting'
-import { formatDanishDate, formatShortDanishDate, todayInDenmark } from '../../lib/dates'
+import { formatShortDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, paths } from '../../lib/router'
 import type { Overview } from './useOverview'
 
@@ -42,23 +42,17 @@ export function EveningLists({ overview }: { overview: Overview }) {
               {evenings.map((evening) => (
                 <li key={evening.id}>
                   <Link className="evening-row" href={paths.evening(evening.id)}>
-                    <span className="evening-row-cell evening-row-short">
+                    <span className="evening-row-cell">
                       <span className="evening-row-date">{formatShortDanishDate(evening.date)}</span>
                       <span className="evening-row-small">{evening.date.slice(0, 4)}</span>
-                    </span>
-                    <span className="evening-row-cell evening-row-long">
-                      <span className="evening-row-date">{formatDanishDate(evening.date)}</span>
-                      {evening.type === 'event' ? (
-                        <span className="evening-row-small event-name">Arrangement</span>
-                      ) : (
-                        <span className="evening-row-small">Sæson {evening.season}</span>
-                      )}
                     </span>
                     {evening.type === 'event' ? (
                       <span className="evening-row-cell">
                         <span className="evening-row-theme event-name">{evening.name}</span>
-                        <span className="evening-row-small evening-row-event event-name">Arrangement</span>
-                        {evening.place && <span className="evening-row-small">Sted: {evening.place}</span>}
+                        <span className="evening-row-small">
+                          <span className="event-name">Arrangement</span>
+                          {evening.place && ` · ${evening.place}`}
+                        </span>
                       </span>
                     ) : (
                       <span className="evening-row-cell">

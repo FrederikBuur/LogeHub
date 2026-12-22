@@ -526,7 +526,7 @@ a.pong-link {
   border-top: 1px solid var(--line);
 }
 
-/* The date, the theme, "Kommende" and an arrow, in columns that line up between rows. Phones get a short date. */
+/* The date, the theme, "Kommende" and an arrow, in columns that line up between rows. */
 .evening-row {
   display: grid;
   grid-template-columns: 3.4rem minmax(0, 1fr) auto auto;
@@ -543,11 +543,6 @@ a.pong-link {
   line-height: 1.35;
 }
 
-.evening-row-small.event-name {
-  color: var(--event);
-}
-
-.evening-row-date,
 .evening-row-theme {
   font-size: 1.05rem;
   font-weight: 600;
@@ -558,13 +553,10 @@ a.pong-link {
   grid-column: 4;
 }
 
-.evening-row-long {
-  display: none;
-}
-
-.evening-row-short .evening-row-date {
+.evening-row-date {
   color: var(--wood-light);
   font-size: 0.95rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -596,23 +588,17 @@ a.pong-link {
   }
 
   .evening-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 5.5rem auto;
-    gap: 0.9rem;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto auto;
+    gap: 1rem;
     padding-inline: 1rem;
   }
 
   .evening-row-upcoming {
-    justify-self: end;
     font-size: 0.85rem;
   }
 
-  .evening-row-short,
-  .evening-row-event {
-    display: none;
-  }
-
-  .evening-row-long {
-    display: grid;
+  .evening-row-date {
+    font-size: 1.05rem;
   }
 }
 

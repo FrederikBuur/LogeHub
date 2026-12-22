@@ -23,7 +23,7 @@ export function formatDanishDate(date: string) {
     .join('')
 }
 
-/** E.g. "14. mar.", for narrow screens. The year goes on its own line. */
+/** E.g. "14. mar.", for the rows in the list. The year goes on its own line. */
 export const formatShortDanishDate = (date: string) => danishShort.format(toUtcDate(date))
 
 /** Today in Danish time, as `YYYY-MM-DD`. The Swedish locale happens to format dates that way. */
