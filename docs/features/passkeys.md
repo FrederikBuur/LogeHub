@@ -68,6 +68,6 @@ Production must be configured **before** the code is deployed; until then the ne
 - [x] In a browser without passkey support, the sign-in page only offers the login link, and the home page has no bar.
 - [x] The sign-in page fits a phone without scrolling (checked from 360 × 640 and 375 × 553).
 - [ ] Works locally against local Supabase.
-- [x] Works in production on an iPhone and on a computer.
+- [x] Works for a member (confirmed 2026-12-22; the devices were not recorded).
 - [ ] `dotnet test` and `npm run build` pass.
 - [x] `README.md` describes the production setup.
