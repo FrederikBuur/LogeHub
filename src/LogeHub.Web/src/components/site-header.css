@@ -54,17 +54,18 @@
 
 .site-sign-out {
   flex: none;
-  padding: 0.4rem 0.9rem;
-  border: 2px solid var(--card-ink);
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
   background: none;
-  color: var(--card-ink);
+  color: var(--wood-light);
   font-weight: 600;
 }
 
 .site-sign-out:hover {
-  background: var(--card-ink);
-  color: var(--floor);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .site-logo:focus-visible,

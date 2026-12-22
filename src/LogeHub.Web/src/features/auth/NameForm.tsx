@@ -7,8 +7,8 @@ const nameErrors: Record<string, string> = {
   max_length: 'Navnet må højst være 100 tegn.',
 }
 
-/** The heading, hint and form for the member's name: on first sign-in, and in the popup that changes it later. */
-export function NameForm({ title, initialName = '', onSaved }: { title: string; initialName?: string; onSaved: (me: Me) => void }) {
+/** The hint and form for the member's name: on first sign-in, and in the popup that changes it later. */
+export function NameForm({ initialName = '', onSaved }: { initialName?: string; onSaved: (me: Me) => void }) {
   const [name, setNameValue] = useState(initialName)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -29,7 +29,6 @@ export function NameForm({ title, initialName = '', onSaved }: { title: string; 
 
   return (
     <>
-      <h1 className="pong-title">{title}</h1>
       <p className="pong-lead">Fire af os hedder Frederik, så skriv et navn, vi kan kende dig på.</p>
       <form onSubmit={handleSubmit} className="pong-form" noValidate>
         <label className="pong-label" htmlFor="name">

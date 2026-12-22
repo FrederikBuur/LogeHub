@@ -54,7 +54,7 @@ export function PasskeyOffer() {
         <>
           <div className="passkey-offer-text">
             <h2>Log hurtigere ind næste gang</h2>
-            <p>Brug Face ID, fingeraftryk eller pinkode i stedet for at vente på en mail.</p>
+            <p className="dialog-note">Brug Face ID, fingeraftryk eller pinkode i stedet for at vente på en mail.</p>
             {status === 'error' && (
               <p className="pong-error" role="alert">
                 Noget gik galt. Prøv igen.
@@ -65,7 +65,7 @@ export function PasskeyOffer() {
             <button type="button" className="pong-button" onClick={add} disabled={status === 'adding'}>
               Tilføj adgangsnøgle
             </button>
-            <button type="button" className="pong-link" onClick={dismiss} disabled={status === 'adding'}>
+            <button type="button" className="pong-button pong-button-secondary" onClick={dismiss} disabled={status === 'adding'}>
               Ikke nu
             </button>
           </div>

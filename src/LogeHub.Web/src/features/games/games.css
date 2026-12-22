@@ -4,6 +4,23 @@
   width: 100%;
 }
 
+/* One line per game: the name on the left, the players and an arrow on the right. */
+.games-list .evening-row {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 1rem;
+  padding: 0.95rem 1rem;
+}
+
+.games-list .evening-row > .icon {
+  grid-column: 3;
+}
+
+/* The players are free text, so a long one wraps. */
+.games-list .evening-row-small {
+  max-width: 45vw;
+  text-align: right;
+}
+
 /* The rules keep their line breaks, as they were typed. */
 .game-rules {
   width: 100%;
@@ -12,15 +29,11 @@
   line-height: 1.5;
 }
 
-.game-updated {
-  margin: 0;
-  font-size: 0.9rem;
-  opacity: 0.75;
-}
-
+/* Takes the height left in the popup (92svh), so the buttons below it show without scrolling.
+   28.5rem is everything else in the form. */
 .game-rules-input {
-  min-height: 12rem;
+  height: clamp(5rem, calc(92svh - 28.5rem), 19rem);
+  min-height: 5rem;
   resize: vertical;
   line-height: 1.45;
 }
-

@@ -16,10 +16,8 @@ export function RotationStatus({ rotation }: { rotation: Rotation }) {
   const members = statuses.flatMap((status) => rotation.members.filter((m) => m.status === status))
 
   return (
-    <section className="rotation" aria-labelledby="rotation-heading">
-      <h2 id="rotation-heading" className="evening-kicker">
-        Sæson {rotation.season}
-      </h2>
+    <section className="rotation" aria-label={`Sæson ${rotation.season}`}>
+      <h2 className="rotation-heading">Sæson {rotation.season}</h2>
       {/* The counts double as the legend for the marks. */}
       <p className="rotation-summary">
         {statuses.map((status) => (

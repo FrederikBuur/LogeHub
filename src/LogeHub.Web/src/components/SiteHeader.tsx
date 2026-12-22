@@ -1,4 +1,5 @@
 import { Link, paths } from '../lib/router'
+import { SignOutIcon } from './icons'
 import './site-header.css'
 
 type Props = {
@@ -29,7 +30,7 @@ export function SiteHeader({ name, onChangeName, onSignOut }: Props) {
             </button>
           )}
           <button type="button" className="site-sign-out" onClick={onSignOut}>
-            Log ud
+            <SignOutIcon /> Log ud
           </button>
         </div>
       )}

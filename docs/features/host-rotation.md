@@ -43,7 +43,7 @@ Response: `{ "season": 3, "nextEveningSeason": 3, "members": [{ "id": "…", "na
 Requires a signed-in member who has entered a name (401 / 403 like the other endpoints).
 
 ## Pages
-- **"Aftener" tab:** above the evenings (moved from the table 2026-12-22), "Sæson {n}", one line of counts that doubles as the legend ("2 holdt · 2 planlagt · 2 mangler", each with its mark), and the members' names on one row (in columns on phones), sorted by held, planned and not held, then by name, each with a mark: a filled green check for held, an outlined check for planned and a dashed circle for not held. The marks have text labels for screen readers.
+- **On the table:** a light card below "Næste aften" (on the "Aftener" tab for part of 2026-12-22, then moved back), "Sæson {n}", one line of counts that doubles as the legend ("2 holdt · 2 planlagt · 2 mangler", each with its mark), and the members' names in two columns, sorted by held, planned and not held, then by name, each with a mark: a filled green check for held, an outlined check for planned and a dashed circle for not held. The marks have text labels for screen readers.
 - **Create / edit:** a "Sæson" number field, defaulting to `nextEveningSeason` on create. The hosting-twice warning shows next to the host field.
 - Evening rows and the evening page show "Sæson {n}".
 
@@ -53,6 +53,6 @@ Requires a signed-in member who has entered a name (401 / 403 like the other end
 
 ## Acceptance criteria
 - [x] Evenings have a season, chosen in the form and defaulting to the right season.
-- [x] The "Aftener" tab shows the current season with held, planned and not-held marks per member.
+- [x] The table shows the current season with held, planned and not-held marks per member.
 - [x] Picking a host who already hosts in the season shows a warning but still saves.
 - [x] Integration tests cover the rotation statuses, the default season, season validation and access.

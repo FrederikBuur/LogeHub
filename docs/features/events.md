@@ -49,8 +49,8 @@ Event in a response: `{ "id": "…", "type": "event", "date": "2026-12-18", "nam
 ## Pages
 UI text is in Danish. Events use the same routes and popup as evenings.
 
-- **List** (the "Aftener" tab): an event is listed by date among the season's evenings. It goes with the season of the latest evening before it, or of the first evening if there is none before it. It has the label "Arrangement" and its name in the event colour, and "Sted: {place}" where an evening shows its host.
-- **Table:** the card shows the next evening or event, whichever is first. For an event the heading is "Næste arrangement", with the date and name.
+- **List** (the "Aftener" tab): an event is listed by date among the season's evenings. It goes with the season of the latest evening before it, or of the first evening if there is none before it. It has the text "Arrangement" and its name in the event colour, and the place where an evening shows its host ("Arrangement · {place}").
+- **Table:** the card shows the next evening or event, whichever is first. For an event the heading is "Næste arrangement", with the date, name and place.
 - **Popup:** date, "Arrangement", name and place, with "Rediger" and "Slet" ("Slet arrangementet?").
 - **Create:** "Ny aften" opens the form with a choice at the top, "Logeaften" (selected) or "Arrangement". An event has "Navn", "Dato" and "Sted (valgfrit)".
 - **Edit:** the same fields, without the choice of type.

@@ -1,11 +1,11 @@
 /* The sign-in page: two equal ways to sign in, compact enough to fit a phone without scrolling.
-   It is the tallest near end: if it grows, change the near end's height in components/pong/pong.css too. */
+   If it grows, change the 26.6rem and 18.6rem below too. */
 
 .sign-in {
   display: grid;
   gap: 0.6rem;
   width: 100%;
-  max-width: 22rem;
+  max-width: 24rem;
 }
 
 .sign-in .pong-button {
@@ -17,20 +17,13 @@
   padding: 0.7rem 1rem;
 }
 
-.sign-in-icon {
-  flex: none;
-  width: 1.4rem;
-  height: 1.4rem;
-  color: var(--wood-light);
-}
-
 /* "eller" between two painted lines. */
 .sign-in-or {
   display: flex;
   align-items: center;
   gap: 0.8rem;
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
 }
 
@@ -38,9 +31,9 @@
 .sign-in-or::after {
   content: '';
   flex: 1;
-  height: 2px;
+  height: 1px;
   background: var(--ink);
-  opacity: 0.55;
+  opacity: 0.45;
 }
 
 .sign-in-mail {
@@ -65,4 +58,18 @@
 
 .sign-in-restart {
   justify-self: start;
+}
+
+/* On phones the form is lower than the home page's two cards, so the cups grow into the room left over.
+   The near end gives up what the rack gains (3.25 cups high), so the table is as tall as on the home page.
+   26.6rem is everything but the rack; 34.6rem and 13vw are the home page's cups, in pong.css. */
+@media (max-width: 55.99rem) {
+  .pong-floor:has(.sign-in) {
+    --cup: clamp(1.7rem, calc((100svh - 26.6rem) / 3.25), min(20.5vw, 6.75rem));
+    --home-cup: min(calc((100svh - 34.6rem) / 3.25), 13vw, 4.5rem);
+  }
+
+  .pong-near-end:has(.sign-in) {
+    min-height: calc(18.6rem - (var(--cup) - var(--home-cup)) * 3.25);
+  }
 }

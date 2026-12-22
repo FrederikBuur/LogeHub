@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import type { Me } from '../../api/me'
 import { NameForm } from '../auth/NameForm'
 import { PasskeyOffer } from '../auth/PasskeyOffer'
-import { EveningDialog } from '../evenings/EveningDialog'
+import { DialogHeader, EveningDialog } from '../evenings/EveningDialog'
 import { EveningForm } from '../evenings/EveningForm'
 import { EveningLists } from '../evenings/EveningLists'
 import { EveningPage } from '../evenings/EveningPage'
@@ -15,6 +15,7 @@ import { GamePage } from '../games/GamePage'
 import '../games/games.css'
 import { useGames } from '../games/useGames'
 import { Link, navigate, paths, useRoute } from '../../lib/router'
+import { BookIcon, CalendarIcon, PlusIcon } from '../../components/icons'
 import { SiteHeader } from '../../components/SiteHeader'
 import './home.css'
 import { PhotoTable } from './PhotoTable'
@@ -88,10 +89,10 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
             <div className="board-tabs">
               <nav className="board-tabs-links" aria-label="Sider">
                 <Link className="board-tab" href={paths.evenings()} aria-current={onGames ? undefined : 'page'}>
-                  Aftener
+                  <CalendarIcon /> Aftener
                 </Link>
                 <Link className="board-tab" href={paths.games()} aria-current={onGames ? 'page' : undefined}>
-                  Spilleregler
+                  <BookIcon /> Spilleregler
                 </Link>
               </nav>
             </div>
@@ -99,7 +100,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           {board}
           {route.page !== 'not-found' && (
             <Link className="pong-button board-add" href={addHref}>
-              <span aria-hidden="true">+</span> {addLabel}
+              <PlusIcon /> {addLabel}
             </Link>
           )}
           {dialog && (
@@ -113,8 +114,8 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           )}
           {changingName && (
             <EveningDialog label="Skift navn" onClose={() => setChangingName(false)}>
+              <DialogHeader title="Skift navn" />
               <NameForm
-                title="Skift navn"
                 initialName={me.name ?? ''}
                 onSaved={(updated) => {
                   onMeChanged(updated)
