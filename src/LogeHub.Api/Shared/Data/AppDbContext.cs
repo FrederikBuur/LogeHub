@@ -1,5 +1,6 @@
 using LogeHub.Api.Shared.Evenings;
 using LogeHub.Api.Shared.Games;
+using LogeHub.Api.Shared.Jokes;
 using LogeHub.Api.Shared.Members;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,6 +13,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Evening> Evenings => Set<Evening>();
 
     public DbSet<Game> Games => Set<Game>();
+
+    public DbSet<Joke> Jokes => Set<Joke>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -67,6 +70,23 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             game.Property(g => g.UpdatedByMemberId).HasColumnName("updated_by_member_id");
             game.HasOne(g => g.UpdatedBy).WithMany().HasForeignKey(g => g.UpdatedByMemberId).OnDelete(DeleteBehavior.Restrict);
             game.Property(g => g.UpdatedAt).HasColumnName("updated_at");
+        });
+
+        modelBuilder.Entity<Joke>(joke =>
+        {
+            joke.ToTable("jokes");
+            joke.HasKey(j => j.Id);
+            joke.Property(j => j.Id).HasColumnName("id").ValueGeneratedNever();
+            joke.Property(j => j.EveningId).HasColumnName("evening_id");
+            // An evening with jokes cannot be deleted, so jokes never disappear by accident.
+            joke.HasOne<Evening>().WithMany().HasForeignKey(j => j.EveningId).OnDelete(DeleteBehavior.Restrict);
+            joke.Property(j => j.Text).HasColumnName("text").HasMaxLength(Joke.TextMaxLength);
+            joke.Property(j => j.SaidByMemberId).HasColumnName("said_by_member_id");
+            joke.HasOne(j => j.SaidBy).WithMany().HasForeignKey(j => j.SaidByMemberId).OnDelete(DeleteBehavior.Restrict);
+            joke.Property(j => j.CreatedByMemberId).HasColumnName("created_by_member_id");
+            joke.HasOne<Member>().WithMany().HasForeignKey(j => j.CreatedByMemberId).OnDelete(DeleteBehavior.Restrict);
+            joke.Property(j => j.CreatedAt).HasColumnName("created_at");
+            joke.Property(j => j.UpdatedAt).HasColumnName("updated_at");
         });
     }
 }

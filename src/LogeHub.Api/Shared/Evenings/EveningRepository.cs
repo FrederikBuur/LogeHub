@@ -35,9 +35,22 @@ public sealed class EveningRepository(AppDbContext db)
         }
     }
 
-    public async Task DeleteAsync(Evening evening, CancellationToken cancellationToken)
+    /// <summary>Deletes an evening. Returns false if it has jokes, which the foreign key from <c>jokes</c> catches.</summary>
+    public async Task<bool> DeleteAsync(Evening evening, CancellationToken cancellationToken)
     {
         db.Evenings.Remove(evening);
-        await db.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        // PostgreSQL 18 reports a restricting foreign key as a restrict violation, earlier versions as a foreign key violation.
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.ForeignKeyViolation or PostgresErrorCodes.RestrictViolation
+        })
+        {
+            return false;
+        }
     }
 }
