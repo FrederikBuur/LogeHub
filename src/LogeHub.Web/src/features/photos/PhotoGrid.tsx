@@ -1,0 +1,115 @@
+import { useState } from 'react'
+import type { Photo } from '../../api/photos'
+import { Waiting } from '../../components/Waiting'
+import { ConfirmDelete, EveningDialog } from '../evenings/EveningDialog'
+import { PhotoDialog } from '../home/PhotoDialog'
+import './photos.css'
+import type { Photos, Upload } from './usePhotos'
+
+type Props = {
+  photos: Photos
+  upload: Upload | null
+  onDelete: (name: string) => Promise<void>
+}
+
+const count = (n: number) => `${n} ${n === 1 ? 'billede' : 'billeder'}`
+
+/** Below the table, under the "Billeder" tab: all photos, newest first. A photo opens large, with "Slet". */
+export function PhotoGrid({ photos, upload, onDelete }: Props) {
+  const [open, setOpen] = useState<Photo | null>(null)
+  const [confirming, setConfirming] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteFailed, setDeleteFailed] = useState(false)
+
+  function close() {
+    setOpen(null)
+    setConfirming(false)
+    setDeleteFailed(false)
+  }
+
+  async function handleDelete(photo: Photo) {
+    setDeleting(true)
+    setDeleteFailed(false)
+    try {
+      await onDelete(photo.name)
+      close()
+    } catch {
+      setDeleteFailed(true)
+    } finally {
+      setDeleting(false)
+    }
+  }
+
+  return (
+    <>
+      <div className="board-heading">
+        <h2>Billeder</h2>
+        {photos.status === 'loaded' && <span>{count(photos.photos.length)}</span>}
+      </div>
+      <UploadStatus upload={upload} />
+      {photos.status === 'loading' ? (
+        <Waiting text="Henter billeder…" />
+      ) : photos.status === 'error' ? (
+        <p className="pong-lead">Billederne kunne ikke hentes.</p>
+      ) : photos.photos.length === 0 ? (
+        <p className="pong-lead">Ingen billeder endnu.</p>
+      ) : (
+        <ul className="photo-grid">
+          {photos.photos.map((photo, index) => (
+            <li key={photo.name}>
+              <button type="button" onClick={() => setOpen(photo)} aria-label={`Vis billede ${index + 1} stort`}>
+                <img src={photo.url} alt="" loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {open && !confirming && <PhotoDialog photo={open} onClose={close} onDelete={() => setConfirming(true)} />}
+      {open && confirming && (
+        <EveningDialog label="Slet billedet" onClose={close}>
+          <img className="photo-confirm" src={open.url} alt="" />
+          <ConfirmDelete
+            title="Slet billedet?"
+            subject="Det forsvinder for alle og kan ikke hentes tilbage."
+            deleting={deleting}
+            onDelete={() => handleDelete(open)}
+            onCancel={() => {
+              setConfirming(false)
+              setDeleteFailed(false)
+            }}
+          />
+          {deleteFailed && (
+            <p className="pong-error" role="alert">
+              Billedet kunne ikke slettes. Prøv igen.
+            </p>
+          )}
+        </EveningDialog>
+      )}
+    </>
+  )
+}
+
+/** How the upload went. "Tilføjer 2 af 5…" shows on the button itself. */
+function UploadStatus({ upload }: { upload: Upload | null }) {
+  if (upload?.status !== 'done') return null
+  const { added, unreadable, failed } = upload
+  return (
+    <>
+      {added > 0 && (
+        <p className="dialog-lead" role="status">
+          {count(added)} tilføjet.
+        </p>
+      )}
+      {unreadable > 0 && (
+        <p className="pong-error" role="alert">
+          {unreadable === 1 ? '1 fil kunne ikke læses' : `${unreadable} filer kunne ikke læses`} som billede.
+        </p>
+      )}
+      {failed > 0 && (
+        <p className="pong-error" role="alert">
+          {count(failed)} kunne ikke tilføjes. Prøv igen.
+        </p>
+      )}
+    </>
+  )
+}

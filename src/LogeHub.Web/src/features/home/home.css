@@ -103,6 +103,16 @@
   box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.35);
 }
 
+/* Only from the "Billeder" tab. */
+.pong-button.photo-dialog-delete {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.35);
+}
+
 /* Keyboard focus is a green cross rather than a ring, as in the other popups. */
 .photo-dialog-close:focus-visible {
   outline: none;

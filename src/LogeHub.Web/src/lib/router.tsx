@@ -13,6 +13,7 @@ export type Route =
   | { page: 'new-game' }
   | { page: 'game'; id: string }
   | { page: 'edit-game'; id: string }
+  | { page: 'photos' }
   | { page: 'not-found' }
 
 export const paths = {
@@ -24,6 +25,7 @@ export const paths = {
   newGame: () => '/spil/ny',
   game: (id: string) => `/spil/${id}`,
   editGame: (id: string) => `/spil/${id}/rediger`,
+  photos: () => '/billeder',
 }
 
 export function parseRoute(pathname: string): Route {
@@ -40,6 +42,7 @@ export function parseRoute(pathname: string): Route {
     if (parts.length === 2) return { page: 'game', id: parts[1] }
     if (parts.length === 3 && parts[2] === 'rediger') return { page: 'edit-game', id: parts[1] }
   }
+  if (parts[0] === 'billeder' && parts.length === 1) return { page: 'photos' }
   return { page: 'not-found' }
 }
 

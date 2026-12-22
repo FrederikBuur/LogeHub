@@ -1,17 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { getPhotos, type Photo } from '../../api/photos'
+import type { Photo } from '../../api/photos'
 import { CUP_COUNT, PongTable } from '../../components/pong/PongTable'
 import { usePongThrow } from '../../components/pong/usePongThrow'
+import type { Photos } from '../photos/usePhotos'
 import { PhotoDialog } from './PhotoDialog'
 
 const SWAP_INTERVAL_MS = 4_000
-/** Signed URLs are valid for 1 hour; fetch new ones well before that. */
-const REFRESH_INTERVAL_MS = 45 * 60 * 1000
-
-type State =
-  | { status: 'loading' }
-  | { status: 'error' }
-  | { status: 'loaded'; photos: Photo[]; cups: string[] }
 
 const randomIndex = (length: number) => Math.floor(Math.random() * length)
 
@@ -24,75 +18,65 @@ function shuffle<T>(items: T[]): T[] {
   return result
 }
 
+type Props = { photos: Photos; nearEnd: ReactNode; header?: ReactNode; below?: ReactNode }
+
 /**
  * The home page as the lodge's own beer pong table seen from above. Six cups in the rack each hold a photo.
  * Every few seconds a ball is thrown from the near end into a cup, and that cup gets a photo that
  * is not showing yet. Clicking a cup opens its photo large.
  */
-export function PhotoTable({ nearEnd, header, below }: { nearEnd: ReactNode; header?: ReactNode; below?: ReactNode }) {
-  const [state, setState] = useState<State>({ status: 'loading' })
+export function PhotoTable({ photos, nearEnd, header, below }: Props) {
+  /** The names of the photos in the cups. */
+  const [cups, setCups] = useState<string[]>([])
   /** The photo shown large. A copy, so it stays put when its cup gets a new photo. */
   const [openPhoto, setOpenPhoto] = useState<Photo | null>(null)
-  const stateRef = useRef(state)
+  const latest = useRef({ photos, cups })
   useEffect(() => {
-    stateRef.current = state
-  }, [state])
+    latest.current = { photos, cups }
+  }, [photos, cups])
 
   const pong = usePongThrow()
   const { throwBall } = pong
   const lastCup = useRef<number | null>(null)
   const throwing = useRef(false)
 
-  // Load the photos, and fetch new signed URLs before the old ones expire. Cups keep their photos.
+  // Fill the cups when the photos arrive, and refill a cup whose photo was deleted. The others keep theirs.
   useEffect(() => {
-    let cancelled = false
-    const load = () =>
-      getPhotos()
-        .then((photos) => {
-          if (cancelled) return
-          setState((previous) =>
-            previous.status === 'loaded'
-              ? { ...previous, photos }
-              : { status: 'loaded', photos, cups: shuffle(photos).slice(0, CUP_COUNT).map((p) => p.name) },
-          )
-        })
-        .catch(() => {
-          // Keep showing what we have if a refresh fails.
-          if (!cancelled) setState((previous) => (previous.status === 'loaded' ? previous : { status: 'error' }))
-        })
+    if (photos.status !== 'loaded') return
+    setCups((current) => {
+      const names = new Set(photos.photos.map((p) => p.name))
+      const unused = shuffle([...names].filter((name) => !current.includes(name)))
+      const kept = current.map((name) => (names.has(name) ? name : unused.pop())).filter((name) => name !== undefined)
+      return [...kept, ...unused.slice(0, CUP_COUNT - kept.length)]
+    })
+  }, [photos])
 
-    load()
-    const refresh = setInterval(load, REFRESH_INTERVAL_MS)
-    return () => {
-      cancelled = true
-      clearInterval(refresh)
-    }
-  }, [])
-
-  const canSwap = state.status === 'loaded' && state.photos.length > state.cups.length
+  const canSwap = photos.status === 'loaded' && cups.length > 0 && photos.photos.length > cups.length
 
   useEffect(() => {
     if (!canSwap) return
     let cancelled = false
 
     const putInCup = (cupIndex: number, name: string) =>
-      setState((latest) => {
-        if (latest.status !== 'loaded' || latest.cups.includes(name)) return latest
-        const cups = latest.cups.map((current, i) => (i === cupIndex ? name : current))
-        return { ...latest, cups }
+      setCups((current) => {
+        // The photo may have been deleted while the ball was in the air.
+        const { photos } = latest.current
+        const exists = photos.status === 'loaded' && photos.photos.some((p) => p.name === name)
+        if (!exists || current.includes(name)) return current
+        return current.map((old, i) => (i === cupIndex ? name : old))
       })
 
     const swap = async () => {
-      const current = stateRef.current
-      if (throwing.current || current.status !== 'loaded') return
+      const { photos, cups } = latest.current
+      if (throwing.current || photos.status !== 'loaded') return
 
-      const showing = new Set(current.cups)
-      const candidates = current.photos.filter((p) => !showing.has(p.name))
+      const showing = new Set(cups)
+      const candidates = photos.photos.filter((p) => !showing.has(p.name))
       if (candidates.length === 0) return
 
-      let cupIndex = randomIndex(current.cups.length)
-      if (cupIndex === lastCup.current && current.cups.length > 1) {
-        cupIndex = (cupIndex + 1) % current.cups.length
+      let cupIndex = randomIndex(cups.length)
+      if (cupIndex === lastCup.current && cups.length > 1) {
+        cupIndex = (cupIndex + 1) % cups.length
       }
       const next = candidates[randomIndex(candidates.length)]
 
@@ -124,12 +108,11 @@ export function PhotoTable({ nearEnd, header, below }: { nearEnd: ReactNode; hea
     }
   }, [canSwap, throwBall])
 
-  const urls = new Map(state.status === 'loaded' ? state.photos.map((p) => [p.name, p.url]) : [])
-  const cups = state.status === 'loaded' ? state.cups : []
+  const urls = new Map(photos.status === 'loaded' ? photos.photos.map((p) => [p.name, p.url]) : [])
 
   let message: string | null = null
-  if (state.status === 'error') message = 'Billederne kunne ikke hentes.'
-  if (state.status === 'loaded' && state.cups.length === 0) message = 'Ingen billeder endnu.'
+  if (photos.status === 'error') message = 'Billederne kunne ikke hentes.'
+  if (photos.status === 'loaded' && photos.photos.length === 0) message = 'Ingen billeder endnu.'
 
   return (
     <PongTable

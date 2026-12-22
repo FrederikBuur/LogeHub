@@ -208,7 +208,7 @@ a.pong-link {
   outline-offset: 3px;
 }
 
-/* "Ny aften" / "Nyt spil": floats in the bottom right corner, lined up with the board's right edge on wide screens. */
+/* "Ny aften" / "Nyt spil" / "Tilføj billeder": floats in the bottom right corner, lined up with the board's right edge on wide screens. */
 .pong-button.board-add {
   position: fixed;
   right: 1.25rem;
@@ -343,7 +343,7 @@ a.pong-link {
   }
 }
 
-/* Tabs across the top of the board: "Aftener" (the default) and "Spilleregler". */
+/* Tabs across the top of the board: "Aftener" (the default), "Spilleregler" and "Billeder". */
 .board-tabs {
   align-self: stretch;
   margin: 0 -1rem 0.5rem;
@@ -543,6 +543,17 @@ a.pong-link {
 
   .evening-row-theme.with-icon {
     gap: 0.25rem;
+  }
+
+  /* Three tabs on one line. */
+  .board-tabs-links {
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .board-tab {
+    gap: 0.35rem;
+    font-size: clamp(0.85rem, 4.2vw, 1.05rem);
   }
 
   .rotation {
