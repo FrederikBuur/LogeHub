@@ -2,10 +2,11 @@ import { themeLabel, type Evening } from '../../api/evenings'
 import { Waiting } from '../../components/Waiting'
 import { formatDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, paths } from '../../lib/router'
+import { RotationStatus } from './RotationStatus'
 import type { Overview } from './useOverview'
 
 /**
- * Below the table: every evening, grouped by season with the newest season first.
+ * Below the table: the current season's rotation, and every evening, grouped by season with the newest season first.
  * Each season can be expanded and collapsed; the current season starts expanded.
  */
 export function EveningLists({ overview }: { overview: Overview }) {
@@ -23,6 +24,7 @@ export function EveningLists({ overview }: { overview: Overview }) {
 
   return (
     <div className="evening-lists">
+      <RotationStatus rotation={overview.rotation} />
       {newestFirst.map(([season, evenings]) => (
         <details key={season} className="evening-season" open={season === overview.rotation.season}>
           <summary className="evening-season-summary">

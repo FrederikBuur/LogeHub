@@ -1,4 +1,5 @@
-/* The sign-in page: two equal ways to sign in, compact enough to fit a phone without scrolling. */
+/* The sign-in page: two equal ways to sign in, compact enough to fit a phone without scrolling.
+   It is the tallest near end: if it grows, change the near end's height in components/pong/pong.css too. */
 
 .sign-in {
   display: grid;
@@ -64,36 +65,4 @@
 
 .sign-in-restart {
   justify-self: start;
-}
-
-@media (max-width: 55.99rem) {
-  /* The cups shrink with the screen's height, so the table and form fit. 26.6rem is everything but the rack. */
-  .pong-floor:has(.sign-in) {
-    --cup: clamp(1.7rem, calc((100svh - 26.6rem) / 3.25), 20.5vw);
-  }
-
-  .pong-floor:has(.sign-in) .pong-table {
-    gap: 0.9rem;
-    padding-block: 1.6rem;
-  }
-
-  .pong-floor:has(.sign-in) .pong-banner {
-    width: 70%;
-    margin-top: calc(var(--cup) * 0.3);
-  }
-
-  .pong-floor:has(.sign-in) .pong-near-end {
-    min-height: 0;
-    padding-block: 0;
-  }
-
-  .pong-floor:has(.sign-in) .pong-title {
-    font-size: 1.7rem;
-  }
-
-  /* Next to the heading, clear of the buttons. */
-  .pong-floor:has(.sign-in) .pong-ball {
-    top: 0.35rem;
-    bottom: auto;
-  }
 }

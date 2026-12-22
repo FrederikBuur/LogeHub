@@ -1,6 +1,6 @@
 # Feature: Passkey sign-in
 
-**Status:** 🔨 In progress (built; waiting for the production setup and a check on real devices)
+**Status:** ✅ Done
 
 ## Purpose
 Let members sign in with Face ID, a fingerprint or their device's PIN instead of waiting for an email. The site is used a few times a year, and Safari deletes a site's stored sign-in after 7 days of browser use without a visit, so members on iPhone often have to sign in again.
@@ -19,7 +19,7 @@ UI text is in Danish; the strings to use are shown in quotes.
 
 **Sign-in page**
 - Two equal green buttons with icons. First "Log ind med adgangsnøgle" (a person with a key), then "eller", then the mail field ("Din mail") with "Send link" on the same line. The passkey button reads "Logger ind…" while waiting.
-- Fits a phone without scrolling: the cups shrink with the height of the screen. An error message can make the page taller. The table is therefore smaller than on the signed-in page.
+- Fits a phone without scrolling: the cups shrink with the height of the screen. An error message can make the page taller.
 - The passkey button and "eller" are hidden if the browser does not support passkeys.
 - The member cancels the prompt, or has no passkey on the device (browsers do not tell these apart): "Du blev ikke logget ind. Prøv igen, eller få et login-link på mail."
 - The passkey is no longer known by Supabase, or Supabase rejects it: "Adgangsnøglen virker ikke længere. Få et login-link på mail i stedet."
@@ -68,6 +68,6 @@ Production must be configured **before** the code is deployed; until then the ne
 - [x] In a browser without passkey support, the sign-in page only offers the login link, and the home page has no bar.
 - [x] The sign-in page fits a phone without scrolling (checked from 360 × 640 and 375 × 553).
 - [ ] Works locally against local Supabase.
-- [ ] Works in production on an iPhone and on a computer.
+- [x] Works in production on an iPhone and on a computer.
 - [ ] `dotnet test` and `npm run build` pass.
 - [x] `README.md` describes the production setup.

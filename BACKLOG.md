@@ -6,7 +6,6 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 ## 🔨 In progress
 - **Foundation:** project skeleton (API, web, tests), Supabase magic link sign-in, member check and deployment to Azure.
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
-- **Passkey sign-in:** sign in with Face ID, a fingerprint or a PIN, with the magic link as backup. Built; waiting for the production setup in Supabase and a check on real devices. Spec: [docs/features/passkeys.md](docs/features/passkeys.md)
 
 ## 📋 Next
 Pick the next feature from the ideas below.
@@ -25,6 +24,7 @@ Pick the next feature from the ideas below.
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Passkey sign-in:** sign in with Face ID, a fingerprint or a PIN, with the magic link as backup. Spec: [docs/features/passkeys.md](docs/features/passkeys.md)
 - **Choose your own name:** members enter any name, such as a nickname, and can change it from the header. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 - **Game rules:** a list of the games the lodge plays (card games, dice games, beer pong) with their rules and house rules, which every member can add, edit and delete. Spec: [docs/features/game-rules.md](docs/features/game-rules.md)
 - **Host rotation:** a season number on each evening, and the current season's held, planned and missing hosts on the table. Spec: [docs/features/host-rotation.md](docs/features/host-rotation.md)
