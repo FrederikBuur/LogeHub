@@ -1,0 +1,60 @@
+import type { ReactNode } from 'react'
+
+/** Small line icons in the text's colour. Decorative: the text beside them says what they mean. */
+function Icon({ children }: { children: ReactNode }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      {children}
+    </svg>
+  )
+}
+
+export const SignOutIcon = () => (
+  <Icon>
+    <path d="M9 4H5v16h4M10 12h10M16 8l4 4-4 4" />
+  </Icon>
+)
+export const CalendarIcon = () => (
+  <Icon>
+    <path d="M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5" />
+  </Icon>
+)
+export const BookIcon = () => (
+  <Icon>
+    <path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14" />
+  </Icon>
+)
+export const LockIcon = () => (
+  <Icon>
+    <path d="M5 11h14v9.5H5zM8 11V7.5a4 4 0 0 1 8 0V11" />
+  </Icon>
+)
+export const PlusIcon = () => (
+  <Icon>
+    <path d="M12 4v16M4 12h16" />
+  </Icon>
+)
+export const ArrowIcon = () => (
+  <Icon>
+    <path d="M4 12h16M14 6l6 6-6 6" />
+  </Icon>
+)
+export const ChevronIcon = () => (
+  <Icon>
+    <path d="M9 5l7 7-7 7" />
+  </Icon>
+)
+/** A person with a key: the passkey. */
+export const PasskeyIcon = () => (
+  <Icon>
+    <circle cx="9" cy="7.5" r="4" />
+    <path d="M2 20.5c0-4 3-6.5 7-6.5 1.5 0 2.800 .3 4  .9" />
+    <circle cx="18" cy="11.5" r="3" />
+    <path d="M18 14.5v7M18 18.5h2.5" />
+  </Icon>
+)
+export const MailIcon = () => (
+  <Icon>
+    <path d="M3 5.5h18v13H3zM3.5 6.5l8.5 6.5 8.5-6.5" />
+  </Icon>
+)

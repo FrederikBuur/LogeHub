@@ -15,6 +15,7 @@ import { GamePage } from '../games/GamePage'
 import '../games/games.css'
 import { useGames } from '../games/useGames'
 import { Link, navigate, paths, useRoute } from '../../lib/router'
+import { BookIcon, CalendarIcon, PlusIcon } from '../../components/icons'
 import { SiteHeader } from '../../components/SiteHeader'
 import './home.css'
 import { PhotoTable } from './PhotoTable'
@@ -88,10 +89,10 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
             <div className="board-tabs">
               <nav className="board-tabs-links" aria-label="Sider">
                 <Link className="board-tab" href={paths.evenings()} aria-current={onGames ? undefined : 'page'}>
-                  Aftener
+                  <CalendarIcon /> Aftener
                 </Link>
                 <Link className="board-tab" href={paths.games()} aria-current={onGames ? 'page' : undefined}>
-                  Spilleregler
+                  <BookIcon /> Spilleregler
                 </Link>
               </nav>
             </div>
@@ -99,7 +100,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           {board}
           {route.page !== 'not-found' && (
             <Link className="pong-button board-add" href={addHref}>
-              <span aria-hidden="true">+</span> {addLabel}
+              <PlusIcon /> {addLabel}
             </Link>
           )}
           {dialog && (

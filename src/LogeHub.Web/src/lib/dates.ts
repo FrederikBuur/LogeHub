@@ -8,6 +8,8 @@ const danishLong = new Intl.DateTimeFormat('da-DK', {
   timeZone: 'UTC',
 })
 
+const danishShort = new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+
 function toUtcDate(date: string) {
   const [year, month, day] = date.split('-').map(Number)
   return new Date(Date.UTC(year, month - 1, day))
@@ -20,6 +22,9 @@ export function formatDanishDate(date: string) {
     .map((part) => (part.type === 'literal' && part.value.trim() === 'den' ? ' ' : part.value))
     .join('')
 }
+
+/** E.g. "14. mar.", for narrow screens. The year goes on its own line. */
+export const formatShortDanishDate = (date: string) => danishShort.format(toUtcDate(date))
 
 /** Today in Danish time, as `YYYY-MM-DD`. The Swedish locale happens to format dates that way. */
 export function todayInDenmark() {

@@ -6,6 +6,7 @@ a.pong-button {
 }
 
 .pong-button-danger {
+  border-color: var(--cup-red);
   background: var(--cup-red-dark);
 }
 
@@ -24,58 +25,13 @@ a.pong-link {
   gap: 0.75rem 1.25rem;
 }
 
-/* Small painted labels: "Næste aften", "Kommende", "Tidligere" and the date above a theme. */
+/* Small labels above a heading, such as the date in the popup. */
 .evening-kicker {
   margin: 0;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.evening-next {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  width: 100%;
-  max-width: 26rem;
-}
-
-/* The next evening, painted like the green banner: green with a black outline and a thin wood rim. */
-.evening-next-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 0.6rem 2.25rem 0.65rem 1rem;
-  border-radius: 0.4rem;
-  background: var(--green);
-  box-shadow:
-    0 0 0 2px var(--wood-light),
-    0 0 0 4px var(--ink),
-    0 0.4rem 0.8rem rgb(0 0 0 / 0.3);
-  color: var(--wood-light);
-  line-height: 1.3;
-  text-decoration: none;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.evening-next-card::after {
-  content: '›' / '';
-  position: absolute;
-  top: 50%;
-  right: 1rem;
-  translate: 0 -50%;
-  font-size: 1.4rem;
-}
-
-.evening-next-date {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--on-color);
-}
-
-.evening-next-card .evening-host {
-  color: var(--wood-light);
 }
 
 .evening-host {
@@ -86,34 +42,6 @@ a.pong-link {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.evening-list li + li {
-  border-top: 1px solid var(--line);
-}
-
-.evening-row {
-  display: grid;
-  gap: 0.05rem;
-  padding: 0.6rem 0.25rem;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.evening-row-date {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.evening-row-theme {
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.evening-row .evening-host {
-  font-size: 0.95rem;
 }
 
 @media (hover: hover) {
@@ -149,56 +77,6 @@ a.pong-link {
   font-weight: 700;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .evening-next-card,
-  .evening-next-card:hover {
-    transition: none;
-    transform: none;
-  }
-}
-
-/* Tabs at the top of the board: "Aftener" (the default) and "Spilleregler". */
-.board-tabs {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  margin-bottom: 0.25rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.board-tabs-links {
-  display: flex;
-  align-self: flex-end;
-  gap: 1.5rem;
-}
-
-.board-tab {
-  margin-bottom: -1px;
-  padding: 0.25rem 0 0.6rem;
-  border-bottom: 3px solid transparent;
-  color: var(--card-ink);
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-decoration: none;
-  opacity: 0.7;
-}
-
-.board-tab:hover {
-  opacity: 1;
-}
-
-.board-tab[aria-current='page'] {
-  border-bottom-color: var(--green);
-  opacity: 1;
-}
-
-.board-tab:focus-visible {
-  outline: 3px solid var(--card-ink);
-  outline-offset: 3px;
-}
-
 /* The card below the table, for the lists. */
 .pong-board {
   width: min(100%, 30rem);
@@ -206,62 +84,17 @@ a.pong-link {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
-  padding: 1.5rem 1.25rem 1.75rem;
+  padding: 0 1rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   background: var(--card);
   box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.3);
 }
 
-.evening-lists {
-  display: grid;
-  gap: 1rem;
-  width: 100%;
-}
-
 @media (min-width: 56rem) {
   .pong-board {
     width: min(100%, 80rem);
-  }
-
-  .pong-board {
-    padding: 2rem 2.5rem 2.25rem;
-  }
-
-}
-
-/* The season's rotation, above the evening lists. */
-.rotation {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  width: 100%;
-}
-
-.rotation-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 1rem;
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.rotation-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
-  gap: 0.15rem 0.75rem;
-  margin: 0.15rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Wide screens have room for all the members on one row. */
-@media (min-width: 56rem) {
-  .rotation-list {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1rem;
+    padding: 0 2rem 2rem;
   }
 }
 
@@ -274,10 +107,11 @@ a.pong-link {
   font-weight: 500;
 }
 
+/* A long name wraps; names are never shortened. */
 .rotation-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .rotation-mark {
@@ -393,7 +227,6 @@ a.pong-link {
 .evening-dialog .pong-input {
   border-color: var(--line-strong);
   background: var(--floor);
-  box-shadow: none;
   color: var(--card-ink);
   color-scheme: dark;
 }
@@ -407,79 +240,9 @@ a.pong-link {
   color: var(--paint);
 }
 
-/* Seasons in the list, each one expandable. */
-.evening-lists {
-  gap: 0;
-}
-
-.evening-season {
-  max-width: 40rem;
-}
-
-.evening-season + .evening-season {
-  border-top: 1px solid var(--line);
-}
-
-.evening-season-summary {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0.25rem;
-  list-style: none;
-  cursor: pointer;
-}
-
-.evening-season-summary::-webkit-details-marker {
-  display: none;
-}
-
-/* A chevron that turns when the season opens. */
-.evening-season-summary::before {
-  content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.15s ease-out;
-}
-
-.evening-season[open] > .evening-season-summary::before {
-  transform: rotate(45deg);
-}
-
-.evening-season-count {
-  font-size: 0.9rem;
-  opacity: 0.75;
-}
-
-.evening-season-summary:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-  border-radius: 0.25rem;
-}
-
-.evening-season .evening-list {
-  margin: 0 0 0.75rem 1.25rem;
-}
-
-.evening-row-upcoming {
-  color: var(--upcoming);
-}
-
 /* Events, e.g. the Christmas dinner, stand out from the season's evenings. */
 .event-name {
   color: var(--event);
-}
-
-.event-tag {
-  display: inline-block;
-  padding: 0 0.5rem;
-  border-radius: 0.25rem;
-  background: var(--event);
-  color: var(--paint);
-  font-size: 0.8rem;
-  font-weight: 700;
 }
 
 /* "Logeaften" or "Arrangement", at the top of the create form. */
@@ -512,12 +275,6 @@ a.pong-link {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .evening-season-summary::before {
-    transition: none;
-  }
-}
-
 /* "Ny aften" / "Nyt spil": floats in the bottom right corner, lined up with the board's right edge on wide screens. */
 .pong-button.board-add {
   position: fixed;
@@ -525,7 +282,10 @@ a.pong-link {
   bottom: calc(1.25rem + env(safe-area-inset-bottom));
   z-index: 10;
   margin: 0;
-  padding: 0.85rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.25rem;
   box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.5);
   /* Above the passkey offer, while it shows (PasskeyOffer sets its height). */
   translate: 0 calc(var(--passkey-offer-height, 0px) * -1);
@@ -540,5 +300,351 @@ a.pong-link {
   .pong-button.board-add {
     right: max(2rem, calc((100vw - 80rem) / 2 + 1.25rem));
     bottom: 2rem;
+  }
+}
+
+/* An icon in front of a text. */
+.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* The near end of the table: the next evening, and the season below it. */
+.table-cards {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+/* The ball waits beside the cards, not on them: above them on phones, to the right on wide screens. */
+.table-cards ~ .pong-ball {
+  top: -2.2rem;
+  right: 0.4rem;
+}
+
+.evening-next-card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--green);
+  border-radius: 0.6rem;
+  background: var(--green-dark);
+  box-shadow: 0 0.3rem 0.7rem rgb(0 0 0 / 0.3);
+  color: var(--on-color);
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.evening-next-top,
+.evening-next-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.evening-next-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.evening-next-date {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evening-next-card,
+  .evening-next-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* The season's rotation, on the table. */
+.rotation {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--cream) 72%, transparent);
+}
+
+.rotation-heading {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rotation-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  margin: 0.3rem 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.rotation-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.1rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 56rem) {
+  .table-cards ~ .pong-ball {
+    top: auto;
+    right: -1.75rem;
+    bottom: 0.4rem;
+  }
+}
+
+/* Tabs across the top of the board: "Aftener" (the default) and "Spilleregler". */
+.board-tabs {
+  align-self: stretch;
+  margin: 0 -1rem 0.5rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.board-tabs-links {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.board-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: -1px;
+  padding: 1rem 0 0.9rem;
+  border-bottom: 2px solid transparent;
+  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.board-tab:hover {
+  color: var(--card-ink);
+}
+
+.board-tab[aria-current='page'] {
+  border-bottom-color: var(--upcoming);
+  color: var(--card-ink);
+}
+
+.board-tab[aria-current='page'] .icon {
+  color: var(--upcoming);
+}
+
+.board-tab:focus-visible {
+  outline: 3px solid var(--card-ink);
+  outline-offset: -3px;
+}
+
+.board-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.board-heading h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.board-heading span,
+.evening-season-count,
+.evening-row-small {
+  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  font-size: 0.9rem;
+}
+
+/* Seasons, each in its own box that expands, and the list of games. */
+.evening-lists {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.board-box {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--floor);
+}
+
+.board-box .icon {
+  color: var(--upcoming);
+}
+
+.evening-season-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.evening-season-summary::-webkit-details-marker {
+  display: none;
+}
+
+.evening-season-name {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.evening-season-summary .icon {
+  rotate: 90deg;
+}
+
+.evening-season[open] > .evening-season-summary .icon {
+  rotate: -90deg;
+}
+
+.evening-season li,
+.games-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* The date, the theme, "Kommende" and an arrow, in columns that line up between rows. Phones get a short date. */
+.evening-row {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.evening-row-cell {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.evening-row-small.event-name {
+  color: var(--event);
+}
+
+.evening-row-date,
+.evening-row-theme {
+  font-size: 1.05rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.evening-row > .icon {
+  grid-column: 4;
+}
+
+.evening-row-long {
+  display: none;
+}
+
+.evening-row-short .evening-row-date {
+  color: var(--wood-light);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.evening-row-theme .icon {
+  color: inherit;
+}
+
+.evening-row-upcoming {
+  grid-column: 3;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--upcoming) 22%, transparent);
+  color: var(--upcoming);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.evening-season-summary:focus-visible,
+.board-box .evening-row:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+  border-radius: 0.6rem;
+}
+
+@media (min-width: 56rem) {
+  .board-tabs {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+  }
+
+  .evening-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 5.5rem auto;
+    gap: 0.9rem;
+    padding-inline: 1rem;
+  }
+
+  .evening-row-upcoming {
+    justify-self: end;
+    font-size: 0.85rem;
+  }
+
+  .evening-row-short,
+  .evening-row-event {
+    display: none;
+  }
+
+  .evening-row-long {
+    display: grid;
+  }
+}
+
+/* A game has no date. */
+.games-list .evening-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.games-list .evening-row > .icon {
+  grid-column: 2;
+}
+
+/* Narrow screens: keep "Hemmeligt tema" and the full names on one line. */
+@media (max-width: 55.99rem) {
+  .evening-row-theme {
+    font-size: 1rem;
+  }
+
+  .evening-row-theme.with-icon {
+    gap: 0.25rem;
+  }
+
+  .rotation {
+    padding-inline: 0.8rem;
+  }
+
+  .rotation-list {
+    column-gap: 0.4rem;
+  }
+
+  .rotation-member {
+    gap: 0.3rem;
+    font-size: 0.92rem;
   }
 }

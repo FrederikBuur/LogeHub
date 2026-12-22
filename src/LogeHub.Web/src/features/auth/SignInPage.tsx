@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { MailIcon, PasskeyIcon } from '../../components/icons'
 import { FRONT_CUP } from '../../components/pong/PongTable'
 import { usePongThrow } from '../../components/pong/usePongThrow'
 import { supabase } from '../../lib/supabase'
 import { BeerTable } from './BeerTable'
-import { MailIcon, PasskeyIcon } from './icons'
 import { passkeysSupported, resetPasskeyOffer, signInWithPasskey } from './passkeys'
 import './sign-in.css'
 

@@ -1,9 +1,12 @@
+import { themeLabel } from '../../api/evenings'
 import { Waiting } from '../../components/Waiting'
+import { ArrowIcon, LockIcon } from '../../components/icons'
 import { formatDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, paths } from '../../lib/router'
+import { RotationStatus } from './RotationStatus'
 import type { Overview } from './useOverview'
 
-/** The near end of the table: the next evening or event. An evening's theme is left out, since it is secret to all but the host. "Ny aften" floats over the page (see HomePage). */
+/** The near end of the table: the next evening or event, and the current season's rotation. "Ny aften" floats over the page (see HomePage). */
 export function TableOverview({ overview }: { overview: Overview }) {
   if (overview.status === 'loading') return <Waiting text="Henter aftener…" />
   if (overview.status === 'error') {
@@ -17,19 +20,31 @@ export function TableOverview({ overview }: { overview: Overview }) {
   const today = todayInDenmark()
   const next = overview.evenings.find((e) => e.date >= today)
 
-  if (!next) {
-    return <h1 className="pong-title">{overview.evenings.length === 0 ? 'Ingen aftener endnu.' : 'Ingen kommende aftener.'}</h1>
-  }
-
   return (
-    <section className="evening-next" aria-labelledby="next-heading">
-      <h1 id="next-heading" className="evening-kicker">
-        {next.type === 'event' ? 'Næste arrangement' : 'Næste aften'}
-      </h1>
-      <Link className="evening-next-card" href={paths.evening(next.id)}>
-        <span className="evening-next-date">{formatDanishDate(next.date)}</span>
-        <span className="evening-host">{next.type === 'event' ? next.name : `Vært: ${next.host.name}`}</span>
-      </Link>
-    </section>
+    <div className="table-cards">
+      {next ? (
+        <Link className="evening-next-card" href={paths.evening(next.id)}>
+          <span className="evening-next-top">
+            <h1 className="evening-next-heading">{next.type === 'event' ? 'Næste arrangement' : 'Næste aften'}</h1>
+            {next.type === 'evening' && <span>Sæson {next.season}</span>}
+          </span>
+          <span className="evening-next-date">{formatDanishDate(next.date)}</span>
+          <span className="evening-host">{next.type === 'event' ? next.name : `Vært: ${next.host.name}`}</span>
+          <span className="evening-next-bottom">
+            {next.type === 'event' ? (
+              <span>{next.place && `Sted: ${next.place}`}</span>
+            ) : (
+              <span className="with-icon">
+                {next.themeHidden && <LockIcon />} {themeLabel(next)}
+              </span>
+            )}
+            <ArrowIcon />
+          </span>
+        </Link>
+      ) : (
+        <h1 className="pong-title">{overview.evenings.length === 0 ? 'Ingen aftener endnu.' : 'Ingen kommende aftener.'}</h1>
+      )}
+      <RotationStatus rotation={overview.rotation} />
+    </div>
   )
 }
