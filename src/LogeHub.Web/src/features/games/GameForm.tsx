@@ -139,7 +139,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
           <button type="submit" className="pong-button" disabled={saving}>
             {saving ? 'Gemmer…' : 'Gem'}
           </button>
-          <Link className="pong-button pong-button-secondary" href={game ? paths.game(game.id) : paths.games()}>
+          <Link className="pong-button pong-button-secondary" href={paths.games()}>
             Fortryd
           </Link>
         </div>
