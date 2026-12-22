@@ -56,7 +56,7 @@ Validation for `PUT /api/me`: name is required, trimmed, at most 100 characters.
 ### Pages
 UI text is in Danish; the Danish strings to use are shown in quotes.
 
-- **Sign-in:** an email field and the button "Send login-link". After sending: "Tjek din mail for et login-link". If the email was not invited: "Logen er kun for Logen". If the email was invited but the invite has not been accepted yet (Supabase does not send magic links until then): "Du er inviteret, men skal først bruge linket i din invitationsmail".
+- **Sign-in:** an email field and the button "Send link". After sending: "Tjek din mail for et login-link". If the email was not invited: "Logen er kun for Logen". If the email was invited but the invite has not been accepted yet (Supabase does not send magic links until then): "Du er inviteret, men skal først bruge linket i din invitationsmail".
 - **Enter your name (first sign-in):** "Hvad hedder du?" with a field for full name ("Fulde navn") and the button "Gem". Shown when the member has no name yet; other pages cannot be reached until it is filled in.
 - **Home (placeholder):** "Hej <full name>" and a sign-out button ("Log ud"). Evenings replaces this page.
 - Pages other than sign-in require sign-in and redirect to sign-in otherwise.
@@ -172,5 +172,5 @@ After that, `infra/main.bicep` (Container Apps environment, Container App, Stati
 - Changing the name after it has been entered, and changing email.
 - Inviting or removing members from within LogeHub. This is done in Supabase.
 - Roles or admin rights. All members have the same rights.
-- Sign-in methods other than magic link.
+- Sign-in methods other than magic link. (Passkeys were added later, see [passkeys.md](passkeys.md).)
 - Frontend tests. Backend integration tests are enough for now.

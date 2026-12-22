@@ -3,6 +3,9 @@ import { FRONT_CUP } from '../../components/pong/PongTable'
 import { usePongThrow } from '../../components/pong/usePongThrow'
 import { supabase } from '../../lib/supabase'
 import { BeerTable } from './BeerTable'
+import { MailIcon, PasskeyIcon } from './icons'
+import { passkeysSupported, resetPasskeyOffer, signInWithPasskey } from './passkeys'
+import './sign-in.css'
 
 type Status =
   | 'idle'
@@ -14,6 +17,10 @@ type Status =
   | 'invite-pending'
   | 'link-expired'
   | 'error'
+  | 'passkey-waiting'
+  | 'passkey-cancelled'
+  | 'passkey-unknown'
+  | 'passkey-error'
 
 /**
  * Supabase error codes when sign-up is disabled (verified against local Supabase):
@@ -37,6 +44,13 @@ const errorMessages: Partial<Record<Status, string>> = {
   'link-expired':
     'Linket er udløbet eller allerede brugt. Har du logget ind før, så skriv din mail for at få et nyt login-link. Ellers skal du bede om en ny invitation.',
   error: 'Noget gik galt. Prøv igen.',
+}
+
+/** Shown under the passkey button; the errors above are shown under the email field. */
+const passkeyErrorMessages: Partial<Record<Status, string>> = {
+  'passkey-cancelled': 'Du blev ikke logget ind. Prøv igen, eller få et login-link på mail.',
+  'passkey-unknown': 'Adgangsnøglen virker ikke længere. Få et login-link på mail i stedet.',
+  'passkey-error': 'Noget gik galt. Prøv igen.',
 }
 
 /** When an invite or login link fails, Supabase redirects here with the error in the URL fragment. */
@@ -65,7 +79,7 @@ function saveLastEmail(email: string) {
   }
 }
 
-/** Sign-in with a magic link. When the link is sent, the ball lands in the front cup. */
+/** Sign-in with a magic link, or with a passkey added on an earlier visit. When the link is sent, the ball lands in the front cup. */
 export function SignInPage() {
   const [email, setEmail] = useState(readLastEmail)
   const [status, setStatus] = useState<Status>(readLinkError)
@@ -99,8 +113,18 @@ export function SignInPage() {
 
     if (error) return fail((error.code && errorStatus[error.code]) || 'error')
     saveLastEmail(email.trim())
+    resetPasskeyOffer()
     await pong.throwBall(FRONT_CUP)
     setStatus('sent')
+  }
+
+  async function handlePasskey() {
+    setStatus('passkey-waiting')
+    const result = await signInWithPasskey()
+    // On success App replaces this page once it sees the session.
+    if (result === 'cancelled') setStatus('passkey-cancelled')
+    else if (result === 'unknown-passkey') setStatus('passkey-unknown')
+    else if (result === 'error') setStatus('passkey-error')
   }
 
   function fail(next: Status) {
@@ -114,61 +138,78 @@ export function SignInPage() {
   }
 
   const sent = status === 'sent'
+  const busy = status === 'sending' || status === 'passkey-waiting'
   const error = errorMessages[status]
+  const passkeyError = passkeyErrorMessages[status]
 
   return (
     <BeerTable
       pong={pong}
       hitCup={sent ? FRONT_CUP : null}
       nearEnd={
-        sent ? (
-          <>
-            <h1 className="pong-title" ref={sentHeadingRef} tabIndex={-1}>
-              Tjek din mail
-            </h1>
-            <p className="pong-lead">
-              Vi har sendt et login-link til <strong>{email.trim()}</strong>. Åbn mailen og tryk på linket for at komme ind.
-            </p>
-            <button type="button" className="pong-link" onClick={startOver}>
-              Brug en anden mail
-            </button>
-          </>
-        ) : (
-          <>
-            <h1 className="pong-title">Log ind</h1>
-            <p className="pong-lead">Skriv din mail, så sender vi dig et login-link. Ingen adgangskode.</p>
-            <form className="pong-form" onSubmit={handleSubmit} noValidate>
-              <label className="pong-label" htmlFor="email">
-                E-mail
-              </label>
-              <input
-                ref={inputRef}
-                id="email"
-                name="email"
-                className="pong-input"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                autoCapitalize="none"
-                spellCheck={false}
-                enterKeyHint="send"
-                autoFocus
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                aria-invalid={error !== undefined && status !== 'link-expired'}
-                aria-describedby={error ? 'email-error' : undefined}
-              />
-              {error && (
-                <p id="email-error" className="pong-error" role="alert">
-                  {error}
-                </p>
-              )}
-              <button type="submit" className="pong-button" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sender…' : 'Send login-link'}
+        <div className="sign-in">
+          {sent ? (
+            <>
+              <h1 className="pong-title" ref={sentHeadingRef} tabIndex={-1}>
+                Tjek din mail
+              </h1>
+              <p className="pong-lead">
+                Vi har sendt et login-link til <strong>{email.trim()}</strong>. Åbn mailen og tryk på linket for at komme ind.
+              </p>
+              <button type="button" className="pong-link sign-in-restart" onClick={startOver}>
+                Brug en anden mail
               </button>
-            </form>
-          </>
-        )
+            </>
+          ) : (
+            <>
+              <h1 className="pong-title">Log ind</h1>
+              {passkeysSupported && (
+                <>
+                  <button type="button" className="pong-button" onClick={handlePasskey} disabled={busy}>
+                    <PasskeyIcon />
+                    {status === 'passkey-waiting' ? 'Logger ind…' : 'Log ind med adgangsnøgle'}
+                  </button>
+                  {passkeyError && (
+                    <p className="pong-error" role="alert">
+                      {passkeyError}
+                    </p>
+                  )}
+                  <p className="sign-in-or">eller</p>
+                </>
+              )}
+              <form className="sign-in-mail" onSubmit={handleSubmit} noValidate>
+                <input
+                  ref={inputRef}
+                  id="email"
+                  name="email"
+                  className="pong-input"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="send"
+                  autoFocus
+                  aria-label="E-mail"
+                  placeholder="Din mail"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={error !== undefined && status !== 'link-expired'}
+                  aria-describedby={error ? 'email-error' : undefined}
+                />
+                <button type="submit" className="pong-button" disabled={busy}>
+                  <MailIcon />
+                  {status === 'sending' ? 'Sender…' : 'Send link'}
+                </button>
+                {error && (
+                  <p id="email-error" className="pong-error" role="alert">
+                    {error}
+                  </p>
+                )}
+              </form>
+            </>
+          )}
+        </div>
       }
     />
   )

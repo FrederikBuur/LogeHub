@@ -21,7 +21,7 @@ It is made by and for six specific friends. Its content is their own: their phot
 The evenings revolve around competitive drinking games, funny themes and a lot of inside jokes. Photos and memes from previous evenings are shared among the members, and the home page shows them.
 
 ## Capabilities and Constraints
-- Invite-only sign-in with a magic link; members enter their full name on first sign-in.
+- Invite-only sign-in with a magic link, or a passkey added after the first sign-in; members enter their full name on first sign-in.
 - Four members are called Frederik, so full names are always shown.
 - All UI text is Danish; code and documentation are English.
 - Home page (temporary): a changing selection of the lodge's photos, each opens large in a popup, and "Log ud". These behaviours must stay; the look is open.

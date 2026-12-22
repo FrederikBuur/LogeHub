@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Me } from '../../api/me'
+import { PasskeyOffer } from '../auth/PasskeyOffer'
 import { EveningDialog } from '../evenings/EveningDialog'
 import { EveningForm } from '../evenings/EveningForm'
 import { EveningLists } from '../evenings/EveningLists'
@@ -80,6 +81,7 @@ export function HomePage({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
       nearEnd={<TableOverview overview={overview} />}
       below={
         <section className="pong-board" aria-label={onGames ? 'Spilleregler' : 'Aftener'}>
+          <PasskeyOffer />
           {route.page !== 'not-found' && (
             <div className="board-tabs">
               <nav className="board-tabs-links" aria-label="Sider">

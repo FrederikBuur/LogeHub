@@ -1,0 +1,48 @@
+/* The offer to add a passkey: a bar along the bottom of the screen. */
+
+.passkey-offer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 11;
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding: 1rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom));
+  border-top: 3px solid var(--green);
+  background: var(--card);
+  box-shadow: 0 -0.6rem 1.5rem rgb(0 0 0 / 0.45);
+}
+
+.passkey-offer h2,
+.passkey-offer p {
+  margin: 0;
+}
+
+.passkey-offer h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.passkey-offer-text {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+}
+
+.passkey-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.passkey-offer .pong-button {
+  margin: 0;
+}
+
+@media (min-width: 56rem) {
+  .passkey-offer {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-inline: max(2rem, calc((100vw - 80rem) / 2));
+  }
+}
