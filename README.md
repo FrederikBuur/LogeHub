@@ -36,7 +36,7 @@ This runs Postgres, Auth and Storage in Docker, and creates the private `photos`
 
 Sign-up is disabled: only invited users can sign in, locally as in production.
 
-Home page photos are uploaded by hand: Studio → Storage → `photos`, and drop the photos into the root of the bucket (no subfolders). Photos are never committed, because the repository is public. Without photos, the home page says "Ingen billeder endnu."
+Photos are added on the site, in the "Billeder" tab. Photos are never committed, because the repository is public. Without photos, the home page says "Ingen billeder endnu."
 
 ### 2. Configure and start the API
 ```bash
@@ -105,7 +105,7 @@ Note the `azureClientId` output. `az account show` gives the subscription and te
 | Variable | `AZURE_SUBSCRIPTION_ID` | `id` from `az account show` |
 | Variable | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
 | Variable | `SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys |
-| Secret | `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys → Secret keys (`sb_secret_...`). The API uses it to sign photo URLs. |
+| Secret | `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys → Secret keys (`sb_secret_...`). The API uses it to sign photo URLs and to add and delete photos. |
 | Secret | `DB_CONNECTION_STRING` | The **session pooler** connection (Supabase → Connect), in Npgsql format: `Host=<pooler host>;Port=5432;Database=postgres;Username=postgres.<project-ref>;Password=<db password>;SSL Mode=Require` |
 
 Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
@@ -120,7 +120,7 @@ Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
 - Authentication → Passkeys: enabled, with display name `Logen`, relying party ID set to the web URL without `https://`, and origin set to the web URL. Changing the relying party ID makes every existing passkey unusable.
 - Authentication → Emails → SMTP Settings: Gmail SMTP (`smtp.gmail.com`, port 587, the Gmail address as user and sender, a Google app password).
 - Authentication → Users → Invite user: invite the members.
-- Storage → New bucket: `photos`, **not** public. Upload the home page photos to the root of the bucket.
+- Storage → New bucket: `photos`, **not** public. Members add the photos on the site.
 
 ### Notes
 - The API scales to zero; the first request after a quiet period takes a few seconds.

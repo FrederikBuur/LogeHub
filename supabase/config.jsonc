@@ -138,7 +138,7 @@
     "file_size_limit": "50MiB",
 
     // The home page's photos (docs/features/home-page.md). Private: the API hands out signed URLs.
-    // Created empty; photos are uploaded by hand in Studio, as in production.
+    // Created empty; photos are added on the site, in the "Billeder" tab.
     "buckets": {
       "photos": {
         "public": false,
