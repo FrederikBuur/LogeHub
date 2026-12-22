@@ -16,7 +16,7 @@ public sealed class Member
     /// </summary>
     public Guid UserId { get; set; }
 
-    /// <summary>Full name. Null until the member enters it on first sign-in.</summary>
+    /// <summary>The name shown in the app, which may be a nickname. Null until the member enters it on first sign-in.</summary>
     public string? Name { get; set; }
 
     /// <summary>From the token. Unique, so a re-invited email finds its existing member.</summary>

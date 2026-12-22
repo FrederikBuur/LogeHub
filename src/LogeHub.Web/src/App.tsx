@@ -70,7 +70,7 @@ export default function App() {
       return meState.me.name === null ? (
         <NamePage onSaved={(me) => setMeState({ status: 'loaded', me })} onSignOut={signOut} />
       ) : (
-        <HomePage me={meState.me} onSignOut={signOut} />
+        <HomePage me={meState.me} onMeChanged={(me) => setMeState({ status: 'loaded', me })} onSignOut={signOut} />
       )
   }
 }

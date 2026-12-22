@@ -22,7 +22,7 @@ The work is split in two parts. **Part 1** is built first; **Part 2** follows on
 |---|---|---|
 | Id | uuid | PK, the member's own id. Set to the Supabase user id when the member is created, and never changed |
 | UserId | uuid | Unique. The Supabase user id (`sub` in the token) |
-| Name | text | Full name. Empty until the member enters it on first sign-in |
+| Name | text | The name shown in the app; may be a nickname. Empty until the member enters it on first sign-in |
 | Email | text | Unique. From the token, for display and reference |
 | CreatedAt | timestamptz | Set by the backend |
 
@@ -49,16 +49,17 @@ The work is split in two parts. **Part 1** is built first; **Part 2** follows on
 | Method | Route | Description |
 |---|---|---|
 | GET | `/api/me` | The signed-in member (id, name, email). `name` is empty until it has been entered |
-| PUT | `/api/me` | Set the member's name. Only allowed while the name is empty |
+| PUT | `/api/me` | Set or change the member's own name |
 
-Validation for `PUT /api/me`: name is required, trimmed, at most 100 characters. Invalid input returns `400` with errors per field (validation problem details). If the name is already set → `409`.
+Validation for `PUT /api/me`: name is required, trimmed, at most 100 characters. Invalid input returns `400` with errors per field (validation problem details).
 
 ### Pages
 UI text is in Danish; the Danish strings to use are shown in quotes.
 
 - **Sign-in:** an email field and the button "Send link". After sending: "Tjek din mail for et login-link". If the email was not invited: "Logen er kun for Logen". If the email was invited but the invite has not been accepted yet (Supabase does not send magic links until then): "Du er inviteret, men skal først bruge linket i din invitationsmail".
-- **Enter your name (first sign-in):** "Hvad hedder du?" with a field for full name ("Fulde navn") and the button "Gem". Shown when the member has no name yet; other pages cannot be reached until it is filled in.
-- **Home (placeholder):** "Hej <full name>" and a sign-out button ("Log ud"). Evenings replaces this page.
+- **Enter your name (first sign-in):** "Hvad hedder du?" with a field for the name ("Navn") and the button "Gem". Shown when the member has no name yet; other pages cannot be reached until it is filled in.
+- **Change your name:** clicking the name in the header opens a popup, "Skift navn", with the same field filled in with the current name, and "Gem". The new name shows everywhere at once, also on past evenings.
+- **Home (placeholder):** "Hej <name>" and a sign-out button ("Log ud"). Evenings replaces this page.
 - Pages other than sign-in require sign-in and redirect to sign-in otherwise.
 - Mobile-friendly.
 - The look and the exact copy of these pages are in [sign-in-page.md](sign-in-page.md).
@@ -73,11 +74,11 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 - [x] `dotnet build` and `dotnet test` pass from the repository root.
 - [x] `npm run dev` starts the web app, and it talks to the local API and local Supabase.
 - [x] Locally, the emails in user-secrets are invited automatically, and the invites show up in the local mail viewer.
-- [x] An invited member can sign in with a magic link, is asked for their full name the first time, and then sees "Hej <full name>".
+- [x] An invited member can sign in with a magic link, is asked for their name the first time, and then sees "Hej <name>".
 - [x] An email that was not invited gets no magic link and sees "Logen er kun for Logen".
 - [x] Integration tests (Testcontainers) cover:
   - `GET /api/me`: invited user → 200 (and the member row is created), no or invalid token → 401, valid token for a user who was not invited → 403.
-  - `PUT /api/me`: happy path, validation (400), name already set (409).
+  - `PUT /api/me`: happy path, validation (400), changing a name that is already set.
   - `name_required`: a member without a name gets 403 on an endpoint that requires a name.
 - [x] No member emails are committed to the repository.
 - [x] `README.md` explains how to run it locally.
@@ -144,7 +145,7 @@ After that, `infra/main.bicep` (Container Apps environment, Container App, Stati
 - [x] The API image is built and pushed to `ghcr.io` on push to `main`.
 - [x] `infra/main.bicep` deploys the Container App and the Static Web App from GitHub Actions, signed in with OIDC.
 - [x] A pull request runs the tests and the web build, and does not deploy.
-- [x] An invited member can sign in on the production URL, enter their name and see "Hej <full name>".
+- [x] An invited member can sign in on the production URL, enter their name and see "Hej <name>".
 - [x] `GET /health` on the production API returns `200`.
 - [x] The keep-alive workflow runs on schedule and succeeds.
 - [ ] Azure Cost Management shows 0 cost after a week, and the budget alert is in place.
@@ -169,7 +170,7 @@ After that, `infra/main.bicep` (Container Apps environment, Container App, Stati
 
 ## Out of scope
 - Evenings and `/api/members` (see `evenings.md`).
-- Changing the name after it has been entered, and changing email.
+- Changing email.
 - Inviting or removing members from within LogeHub. This is done in Supabase.
 - Roles or admin rights. All members have the same rights.
 - Sign-in methods other than magic link. (Passkeys were added later, see [passkeys.md](passkeys.md).)

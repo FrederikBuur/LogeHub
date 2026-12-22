@@ -178,15 +178,29 @@ public sealed class MeEndpointsTests(ApiFactory api)
     }
 
     [Fact]
-    public async Task Put_NameAlreadySet_Returns409()
+    public async Task Put_NameAlreadySet_ChangesName()
     {
         var (_, client) = await InvitedUserAsync();
         await client.PutAsJsonAsync("/api/me", new { name = "Martin Jensen" }, _ct);
 
-        var response = await client.PutAsJsonAsync("/api/me", new { name = "Someone Else" }, _ct);
+        var response = await client.PutAsJsonAsync("/api/me", new { name = "Jensen" }, _ct);
 
-        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
-        Assert.Equal("name_already_set", await ProblemCodeAsync(response));
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var me = await client.GetFromJsonAsync<MeResponse>("/api/me", _ct);
+        Assert.Equal("Jensen", me!.Name);
+        var members = await client.GetFromJsonAsync<List<MemberResponse>>("/api/members", _ct);
+        Assert.Equal("Jensen", Assert.Single(members!, m => m.Id == me.Id).Name);
+    }
+
+    [Fact]
+    public async Task Put_InvalidNameWhenAlreadySet_KeepsOldName()
+    {
+        var (_, client) = await InvitedUserAsync();
+        await client.PutAsJsonAsync("/api/me", new { name = "Martin Jensen" }, _ct);
+
+        var response = await client.PutAsJsonAsync("/api/me", new { name = " " }, _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var me = await client.GetFromJsonAsync<MeResponse>("/api/me", _ct);
         Assert.Equal("Martin Jensen", me!.Name);
     }

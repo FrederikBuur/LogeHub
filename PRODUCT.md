@@ -21,8 +21,8 @@ It is made by and for six specific friends. Its content is their own: their phot
 The evenings revolve around competitive drinking games, funny themes and a lot of inside jokes. Photos and memes from previous evenings are shared among the members, and the home page shows them.
 
 ## Capabilities and Constraints
-- Invite-only sign-in with a magic link, or a passkey added after the first sign-in; members enter their full name on first sign-in.
-- Four members are called Frederik, so full names are always shown.
+- Invite-only sign-in with a magic link, or a passkey added after the first sign-in; members enter their name on first sign-in.
+- Members choose the name the others see, which can be a nickname, and can change it. Four are called Frederik, so the form asks for a name the others can recognise.
 - All UI text is Danish; code and documentation are English.
 - Home page (temporary): a changing selection of the lodge's photos, each opens large in a popup, and "Log ud". These behaviours must stay; the look is open.
 - Photos live in a private Supabase Storage bucket and are served through signed URLs. The repository is public, so photos are never committed.
@@ -64,4 +64,4 @@ About 54 photos and memes from previous evenings, uploaded to the `photos` bucke
 - The members' own content leads; the interface stays out of its way.
 - Built for six people: simple over scalable, personal over generic.
 - Phone first.
-- Full names, always.
+- Names as the members chose them, never shortened.

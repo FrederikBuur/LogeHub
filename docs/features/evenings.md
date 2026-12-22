@@ -15,7 +15,7 @@ The core of LogeHub: a shared overview of the lodge's evenings with when they ar
 ## Prerequisite: Foundation
 This feature requires the following to be in place (see [foundation.md](foundation.md)):
 - Magic link sign-in through Supabase, invite only.
-- A `members` table, created on a member's first sign-in and linked to the Supabase user id. Members enter their full name on first sign-in.
+- A `members` table, created on a member's first sign-in and linked to the Supabase user id. Members enter their name on first sign-in.
 - The API rejects users who are not signed in (401), users who were not invited (403) and members who have not entered a name yet (403 `name_required`).
 
 ## Data model
@@ -61,7 +61,7 @@ Evening response: `{ "id": "…", "date": "2026-03-14", "theme": "…", "themeHi
 UI text is in Danish; the Danish strings to use are shown in quotes.
 
 The page has three parts on a very dark green-grey background, never pure black (changed 2026-12-21):
-- **Header:** "Logen" on the left (links home), the member's full name and "Log ud" on the right.
+- **Header:** "Logen" on the left (links home), the member's name and "Log ud" on the right. Clicking the name opens a popup for changing it (see [foundation.md](foundation.md)).
 - **The beer pong table:** the photos in the cups, and at the near end only overview data: the next evening ("Næste aften"), and the host rotation status (see [host-rotation.md](host-rotation.md)). "Ny aften" is a floating button in the bottom right corner while the "Aftener" tab is selected (changed 2026-12-21).
 - **Below the table:** a plain dark card with light text, with the evenings grouped by season.
 - **Popup:** clicking an evening (the "Næste aften" card or a row) opens it in a popup (a plain dark card), and editing happens in the same popup. "Ny aften" opens the create form in a popup too. It closes with "Luk", Escape or a click outside it, and the lists stay behind it.
@@ -81,7 +81,7 @@ Routing is a small hand-rolled router on the History API (no new package). `stat
 
 - **Home / Evenings:** the next evening highlighted on the table ("Næste aften"). Below the table, in one column: all evenings grouped by season, newest season first, each season expandable and collapsible ("Sæson {n}", "{x} aftener"). The current season starts expanded, the others collapsed. Within a season, the latest evening is at the top, and upcoming ones are marked "Kommende". Each evening shows date, theme and host, and links to its page. The next evening is the first evening from today onwards. No evenings: "Ingen aftener endnu."
 - **Evening popup:** date, season, theme, host and the buttons "Rediger" (edit) and "Slet" (delete). "Slet" is only shown for evenings from today onwards. Deleting requires confirmation ("Slet aftenen?", "Ja, slet" / "Fortryd").
-- **Create / edit:** a form with date (date picker), host (dropdown with full names) and theme ("Dato", "Vært", "Tema"), "Gem" and "Fortryd". Error messages are shown next to the fields: "Vælg en dato.", "Vælg en vært.", "Temaet må højst være 100 tegn.". The theme field is only shown to members who may set it; others see "Temaet er hemmeligt, indtil aftenen er holdt.", "Der er allerede en aften den dato."
+- **Create / edit:** a form with date (date picker), host (dropdown with names) and theme ("Dato", "Vært", "Tema"), "Gem" and "Fortryd". Error messages are shown next to the fields: "Vælg en dato.", "Vælg en vært.", "Temaet må højst være 100 tegn.". The theme field is only shown to members who may set it; others see "Temaet er hemmeligt, indtil aftenen er holdt.", "Der er allerede en aften den dato."
 - **Sign-in:** defined in [foundation.md](foundation.md). After sign-in, members land on Home / Evenings.
 
 Dates are displayed in Danish, e.g. "lørdag 14. marts 2026". Mobile-friendly, since the site is mostly used on phones.

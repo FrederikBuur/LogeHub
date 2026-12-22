@@ -45,7 +45,7 @@ public sealed record EveningRequest(DateOnly? Date, Guid? HostMemberId, string? 
 {
     /// <summary>
     /// Checks the fields. Returns the errors per field, or the valid values with the host loaded.
-    /// The host must be a member who has entered a name, so the UI can always show a full name.
+    /// The host must be a member who has entered a name, so the UI can always show a name.
     /// </summary>
     public async Task<(Dictionary<string, string[]>? Errors, ValidEveningRequest? Valid)> ValidateAsync(
         MemberRepository members, CancellationToken cancellationToken)

@@ -36,10 +36,20 @@
 }
 
 .site-user-name {
+  padding: 0.4rem 0;
+  border: none;
+  background: none;
+  color: inherit;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   opacity: 0.85;
+}
+
+.site-user-name:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .site-sign-out {
@@ -58,6 +68,7 @@
 }
 
 .site-logo:focus-visible,
+.site-user-name:focus-visible,
 .site-sign-out:focus-visible {
   outline: 3px solid var(--card-ink);
   outline-offset: 3px;

@@ -25,6 +25,7 @@ Pick the next feature from the ideas below.
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Choose your own name:** members enter any name, such as a nickname, and can change it from the header. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 - **Game rules:** a list of the games the lodge plays (card games, dice games, beer pong) with their rules and house rules, which every member can add, edit and delete. Spec: [docs/features/game-rules.md](docs/features/game-rules.md)
 - **Host rotation:** a season number on each evening, and the current season's held, planned and missing hosts on the table. Spec: [docs/features/host-rotation.md](docs/features/host-rotation.md)
 - **Evenings:** overview, evening page, create, edit and delete evenings (date, host, theme) at the near end of the beer pong table. One evening per date, and past evenings cannot be deleted. Spec: [docs/features/evenings.md](docs/features/evenings.md)
