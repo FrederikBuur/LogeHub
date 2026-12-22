@@ -24,10 +24,11 @@ export const DiceIcon = () => (
     <path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8.5 8.5v.01M15.5 8.5v.01M12 12v.01M8.5 15.5v.01M15.5 15.5v.01" />
   </Icon>
 )
-export const PhotoIcon = () => (
+/** A laughing face: the memories, jokes and photos. */
+export const LaughIcon = () => (
   <Icon>
-    <path d="M3 5h18v14H3zM3.5 17l5.5-5.5 4 4 2.5-2.5 5 5" />
-    <circle cx="15.5" cy="9" r="1.2" />
+    <circle cx="12" cy="12" r="9" />
+    <path d="M7.5 13h9a4.5 4.5 0 0 1-9 0zM7.5 9.5l1.3-1.3 1.3 1.3M13.9 9.5l1.3-1.3 1.3 1.3" />
   </Icon>
 )
 export const LockIcon = () => (

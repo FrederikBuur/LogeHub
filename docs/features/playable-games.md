@@ -53,7 +53,7 @@ UI text is in Danish. The "Spilleregler" tab becomes "Spil", with a choice betwe
 | Route | Page |
 |---|---|
 | `/spil` | Games to play, for now only Meyer |
-| `/spil/meyer` | Meyer, in a popup over the list |
+| `/spil/meyer` | Meyer, on a page of its own without the beer pong table and the tabs |
 | `/spil/regler` | The list of rules, which was at `/spil` before |
 
 The other rules pages (`/spil/ny`, `/spil/{id}`, `/spil/{id}/rediger`) keep their addresses. "Nyt spil" becomes "Nye regler" and shows only on "Regler".
@@ -62,12 +62,28 @@ The other rules pages (`/spil/ny`, `/spil/{id}`, `/spil/{id}/rediger`) keep thei
 - **Start:** tap the players in turn order, at least 2. The first one starts. "Start spillet".
 - **Before a round:** the starting player's name, "Du starter runden. Hæld op i den fælles kop." and "Der er hældt op".
 - **A turn:** whose turn it is, the two dice, the name of the roll, rolls used and allowed, "Slå" / "Slå igen" and "Behold". After the last allowed roll there is only "Videre til næste" or "Se hvem der taber". A roll that adds a drink says so, e.g. "Hæld en tår i koppen."
-- **Below the buttons:** each player's held roll, who is losing right now ("Taber lige nu"), and what has been added to the cup and the losers' pool this round.
+- **Below the buttons**, or beside the table on wide screens: what has been added to the cup, "Shots" with e.g. "1 shot" under it, each player's held roll and who is losing right now ("Taber lige nu").
 - **After a round:** "{name} taber", what they have to drink, and "Næste runde".
-- **Closing the popup** keeps the game, and the list shows "I gang".
+- **Leaving the page** keeps the game, and the list shows "I gang".
 - **"Afslut spillet"** asks first, then goes back to picking players.
 
-Works on phones, with large buttons. The dice animation is short and is skipped when the device asks for reduced motion.
+Works on phones, with large buttons.
+
+**Dice and effects**
+
+The dice are thrown across the lodge's table, tumble, bounce and land on the roll. After some rolls there is an effect over the whole page. Clicks go through it, so nobody has to wait, and the next roll stops it.
+
+| Roll | Effect |
+|---|---|
+| 32, the lowest | "Bøh-hø!": the page turns blue, the dice cry and it rains tears |
+| Pair | "Power up!": energy and rings around glowing dice |
+| Lille Meyer | "Lille Meyer!": lightning, sparks, a shaking table, and beer that fills half the screen |
+| Meyer | "Meyer!": the page goes dark, then fireworks, confetti, turning rays, falling shot glasses and dancing dice |
+| The roll is now the lowest | "Panik! Du taber lige nu": a red alarm and trembling dice, until the player rolls again or holds. Comes on top of the effects above |
+
+The starting player never gets the panic, since there is nobody to lose to yet. Ties count as the lowest, as in the rules.
+
+Drawn with CSS and a canvas, without packages. When the device asks for reduced motion, the dice land at once and only the texts are shown. Lightning stays under three flashes a second, for people with photosensitive epilepsy.
 
 ## Acceptance criteria
 - [x] A member can start a game with 2 to 6 members in a chosen order.
@@ -75,6 +91,7 @@ Works on phones, with large buttons. The dice animation is short and is skipped 
 - [x] Only the latest roll counts.
 - [x] Pairs, Lille Meyer and Meyer add the right drink on every roll.
 - [x] The lowest roll loses, the latest of tied players loses, and the loser starts the next round.
+- [x] The dice tumble before they land, and 32, pairs, Lille Meyer, Meyer and being the lowest each have their own effect.
 - [x] The game survives a reload.
 - [x] The rules can still be read, added, edited and deleted.
 - [x] The pages work on mobile.

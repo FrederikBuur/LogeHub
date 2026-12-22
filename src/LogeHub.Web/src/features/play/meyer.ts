@@ -80,6 +80,13 @@ export function losingPlace(game: MeyerGame): number | null {
   return losing
 }
 
+/** Whether keeping the latest roll would put the player in the losing position. Never for the starter: there is nobody to lose to yet. */
+export const isLosingNow = (game: MeyerGame) =>
+  game.turns.length > 0 && game.current.length > 0 && losingPlace(hold(game)) === game.turns.length
+
+/** 32, the lowest roll there is. */
+export const isLowestRoll = (roll: Roll) => rollNumber(roll) === 32
+
 /** The loser starts the next round. */
 export const nextRound = (game: MeyerGame): MeyerGame =>
   newGame(game.players, (game.starter + (losingPlace(game) ?? 0)) % game.players.length)

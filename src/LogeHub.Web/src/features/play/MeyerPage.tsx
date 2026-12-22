@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { getMembers, type Member } from '../../api/members'
 import { Waiting } from '../../components/Waiting'
-import { DialogHeader } from '../evenings/EveningDialog'
+import { Link, paths } from '../../lib/router'
+import { EveningDialog } from '../evenings/EveningDialog'
 import { Dice } from './Dice'
 import {
   addRoll,
   canRoll,
   drinks,
   hold,
+  isLosingNow,
+  isLowestRoll,
   isRoundOver,
   losingPlace,
   maxRolls,
@@ -23,9 +26,8 @@ import {
   type Roll,
   type RollKind,
 } from './meyer'
-
-const ROLL_MS = 600
-const ROLL_STEP_MS = 75
+import type { EffectKind } from './particles'
+import { RollEffect } from './RollEffect'
 
 const pairNames = ['', 'ettere', 'toere', 'treere', 'firere', 'femmere', 'seksere']
 
@@ -43,7 +45,7 @@ function rollName(roll: Roll) {
 }
 
 const pourTexts: Record<RollKind, string | null> = {
-  meyer: 'Læg et shot i taberpuljen.',
+  meyer: 'Skænk et shot til taberen.',
   'lille-meyer': 'Hæld en stor tår i koppen.',
   pair: 'Hæld en tår i koppen.',
   plain: null,
@@ -51,43 +53,54 @@ const pourTexts: Record<RollKind, string | null> = {
 
 const lastRoll = (rolls: Roll[]): Roll | undefined => rolls[rolls.length - 1]
 
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function effectOf(roll: Roll): EffectKind | null {
+  if (isLowestRoll(roll)) return 'boo-hoo'
+  const kind = rollKind(roll)
+  return kind === 'plain' ? null : kind
+}
+
 const shotsText = (shots: number) => `${shots} shot${shots === 1 ? '' : 's'}`
 
 type Props = { game: MeyerGame | null; onChange: (game: MeyerGame | null) => void }
 
-/** Meyer with open dice, in the popup: one screen that the players share. See docs/features/playable-games.md. */
+/** Meyer with open dice, on its own page: one screen that the players share. See docs/features/playable-games.md. */
 export function MeyerPage({ game, onChange }: Props) {
   const [ending, setEnding] = useState(false)
 
   if (!game) return <PlayerPicker onStart={(players) => onChange(newGame(players))} />
 
-  if (ending) {
-    return (
-      <div className="dialog-confirm" role="group" aria-labelledby="confirm-end">
-        <h1 id="confirm-end" className="pong-title">
-          Afslut spillet?
-        </h1>
-        <p className="dialog-note">Runden bliver ikke gemt.</p>
-        <div className="evening-actions">
-          <button
-            type="button"
-            className="pong-button pong-button-danger"
-            onClick={() => {
-              setEnding(false)
-              onChange(null)
-            }}
-          >
-            Ja, afslut
-          </button>
-          <button type="button" className="pong-button pong-button-secondary" onClick={() => setEnding(false)} autoFocus>
-            Fortryd
-          </button>
-        </div>
-      </div>
-    )
-  }
-
-  return <Round game={game} onChange={onChange} onEnd={() => setEnding(true)} />
+  return (
+    <>
+      <Round game={game} onChange={onChange} onEnd={() => setEnding(true)} />
+      {ending && (
+        <EveningDialog label="Afslut spillet" onClose={() => setEnding(false)}>
+          <div className="dialog-confirm" role="group" aria-labelledby="confirm-end">
+            <h1 id="confirm-end" className="pong-title">
+              Afslut spillet?
+            </h1>
+            <p className="dialog-note">Runden bliver ikke gemt.</p>
+            <div className="evening-actions">
+              <button
+                type="button"
+                className="pong-button pong-button-danger"
+                onClick={() => {
+                  setEnding(false)
+                  onChange(null)
+                }}
+              >
+                Ja, afslut
+              </button>
+              <button type="button" className="pong-button pong-button-secondary" onClick={() => setEnding(false)} autoFocus>
+                Fortryd
+              </button>
+            </div>
+          </div>
+        </EveningDialog>
+      )}
+    </>
+  )
 }
 
 function PlayerPicker({ onStart }: { onStart: (players: MeyerPlayer[]) => void }) {
@@ -109,8 +122,13 @@ function PlayerPicker({ onStart }: { onStart: (players: MeyerPlayer[]) => void }
     setPicked((current) => (current.some((p) => p.id === id) ? current.filter((p) => p.id !== id) : [...current, { id, name }]))
 
   return (
-    <>
-      <DialogHeader section="Spil" title="Meyer" />
+    <div className="meyer meyer-setup">
+      <div className="meyer-top">
+        <Link className="pong-link" href={paths.play()}>
+          ← Spil
+        </Link>
+      </div>
+      <h1 className="pong-title">Meyer</h1>
       {members === 'loading' ? (
         <Waiting text="Henter spillere…" />
       ) : members === 'error' ? (
@@ -136,102 +154,142 @@ function PlayerPicker({ onStart }: { onStart: (players: MeyerPlayer[]) => void }
           </button>
         </>
       )}
-    </>
+    </div>
   )
 }
 
 function Round({ game, onChange, onEnd }: { game: MeyerGame; onChange: (game: MeyerGame) => void; onEnd: () => void }) {
-  const { rollingFaces, roll } = useDiceRoll((result) => onChange(addRoll(game, result)))
-  const rolling = rollingFaces !== null
+  /** The roll in the air. It joins the game when it lands. */
+  const [thrown, setThrown] = useState<Roll | null>(null)
+  /** The effect of the roll that just landed. Not kept, so a reload does not play it again. */
+  const [effect, setEffect] = useState<EffectKind | null>(null)
+  const table = useRef<HTMLDivElement>(null)
+  const rolling = thrown !== null
 
   const over = isRoundOver(game)
   const losing = losingPlace(game)
   const place = game.turns.length
-  // While the dice roll, the previous roll is still the latest one in the game, so its texts are hidden.
+  // While the dice are in the air, the previous roll is still the latest one in the game, so its texts are hidden.
   const latest = rolling ? undefined : lastRoll(game.current)
   const pour = latest && pourTexts[rollKind(latest)]
+  const panic = !rolling && !over && isLosingNow(game)
   const rollsUsed = game.current.length + (rolling ? 1 : 0)
 
+  function land(roll: Roll) {
+    setThrown(null)
+    if (!reducedMotion()) setEffect(effectOf(roll))
+    onChange(addRoll(game, roll))
+  }
+
+  function roll() {
+    setEffect(null)
+    const result = rollDice()
+    if (reducedMotion()) land(result)
+    else setThrown(result)
+  }
+
+  function keep() {
+    setEffect(null)
+    onChange(hold(game))
+  }
+
+  const shownRoll = thrown ?? latest
+
   return (
-    <>
-      <DialogHeader section="Meyer" title={over && losing !== null ? `${playerAt(game, losing).name} taber` : playerAt(game, place).name} />
-
-      {over && losing !== null ? (
-        <LoserDrinks game={game} />
-      ) : !game.poured ? (
-        <p className="dialog-text">Du starter runden. Hæld op i den fælles kop.</p>
-      ) : (
-        <div className="meyer-turn">
-          <Dice roll={rollingFaces ?? latest ?? null} rolling={rolling} />
-          <div className="meyer-result" role="status">
-            {latest ? (
-              <>
-                <strong>{rollName(latest)}</strong>
-                {pour && <span className="meyer-pour">{pour}</span>}
-              </>
-            ) : (
-              <span className="dialog-note">{rolling ? 'Terningerne ruller…' : 'Klar til at slå'}</span>
-            )}
-          </div>
-          <p className="dialog-note">
-            Slag {rollsUsed} af {maxRolls(game)}
-          </p>
-        </div>
-      )}
-
-      <div className="meyer-actions">
-        {over ? (
-          <button type="button" className="pong-button" onClick={() => onChange(nextRound(game))}>
-            Næste runde
-          </button>
-        ) : !game.poured ? (
-          <button type="button" className="pong-button" onClick={() => onChange({ ...game, poured: true })}>
-            Der er hældt op
-          </button>
-        ) : (
-          <>
-            {(rolling || canRoll(game)) && (
-              <button type="button" className="pong-button" disabled={rolling} onClick={roll}>
-                {game.current.length === 0 ? 'Slå' : 'Slå igen'}
-              </button>
-            )}
-            {game.current.length > 0 && (
-              <button
-                type="button"
-                className={canRoll(game) || rolling ? 'pong-button pong-button-secondary' : 'pong-button'}
-                disabled={rolling}
-                onClick={() => onChange(hold(game))}
-              >
-                {canRoll(game) || rolling ? 'Behold' : place + 1 < game.players.length ? 'Videre til næste' : 'Se hvem der taber'}
-              </button>
-            )}
-          </>
-        )}
+    <div className={['meyer', panic && 'meyer-panic', effect && `meyer-shake-${effect}`].filter(Boolean).join(' ')}>
+      <div className="meyer-top">
+        <Link className="pong-link" href={paths.play()}>
+          ← Spil
+        </Link>
+        <button type="button" className="pong-link" onClick={onEnd} disabled={rolling}>
+          Afslut spillet
+        </button>
       </div>
 
-      {!over && <Pot game={game} />}
+      <div className="meyer-play">
+        <div className="meyer-table" ref={table}>
+          <h1 className="pong-title">{over && losing !== null ? `${playerAt(game, losing).name} taber` : playerAt(game, place).name}</h1>
+          {over && losing !== null ? (
+            <LoserDrinks game={game} />
+          ) : !game.poured ? (
+            <p className="meyer-drink">Du starter runden. Hæld op i den fælles kop.</p>
+          ) : (
+            <>
+              <p className="meyer-count">
+                Slag {rollsUsed} af {maxRolls(game)}
+              </p>
+              <div className="meyer-dice">
+                {shownRoll && <Dice roll={shownRoll} rolling={rolling} onLanded={() => thrown && land(thrown)} table={table} />}
+              </div>
+              <div className="meyer-result" role="status">
+                {latest ? (
+                  <>
+                    <strong>{rollName(latest)}</strong>
+                    {pour && <span className="meyer-pour">{pour}</span>}
+                    {panic && <span className="meyer-alarm">Panik! Du taber lige nu</span>}
+                  </>
+                ) : (
+                  !rolling && <span>Klar til at slå</span>
+                )}
+              </div>
+            </>
+          )}
+        </div>
 
-      <ol className="meyer-standings board-box">
-        {game.players.map((_, i) => {
-          const held = game.turns[i] && lastRoll(game.turns[i])
-          return (
-            <li key={playerAt(game, i).id} aria-current={!over && i === place ? 'true' : undefined}>
-              <span className="meyer-standing-name">{playerAt(game, i).name}</span>
-              {i === losing && <span className="meyer-losing">{over ? 'Taber' : 'Taber lige nu'}</span>}
-              <span className="meyer-held">{held ? rollName(held) : '–'}</span>
-            </li>
-          )
-        })}
-      </ol>
+        <div className="meyer-actions">
+          {over ? (
+            <button type="button" className="pong-button" onClick={() => onChange(nextRound(game))}>
+              Næste runde
+            </button>
+          ) : !game.poured ? (
+            <button type="button" className="pong-button" onClick={() => onChange({ ...game, poured: true })}>
+              Der er hældt op
+            </button>
+          ) : (
+            <>
+              {canRoll(game) && (
+                <button type="button" className="pong-button" disabled={rolling} onClick={roll}>
+                  {game.current.length === 0 ? 'Slå' : 'Slå igen'}
+                </button>
+              )}
+              {game.current.length > 0 && (
+                <button
+                  type="button"
+                  className={canRoll(game) ? 'pong-button pong-button-secondary' : 'pong-button'}
+                  disabled={rolling}
+                  onClick={keep}
+                >
+                  {canRoll(game) ? 'Behold' : place + 1 < game.players.length ? 'Videre til næste' : 'Se hvem der taber'}
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </div>
 
-      <button type="button" className="pong-link" onClick={onEnd}>
-        Afslut spillet
-      </button>
-    </>
+      <div className="meyer-side">
+        {!over && <Pot game={game} />}
+        <ol className="meyer-standings board-box">
+          {game.players.map((_, i) => {
+            const held = game.turns[i] && lastRoll(game.turns[i])
+            return (
+              <li key={playerAt(game, i).id} aria-current={!over && i === place ? 'true' : undefined}>
+                <span className="meyer-standing-name">{playerAt(game, i).name}</span>
+                {i === losing && <span className="meyer-losing">{over ? 'Taber' : 'Taber lige nu'}</span>}
+                <span className="meyer-held">{held ? rollName(held) : '–'}</span>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+
+      {panic && <div className="meyer-vignette" aria-hidden="true" />}
+      {effect && <RollEffect key={game.current.length} kind={effect} table={table} />}
+    </div>
   )
 }
 
-/** What is in the shared cup and the losers' pool so far. */
+/** What is in the shared cup and how many shots wait for the loser. */
 function Pot({ game }: { game: MeyerGame }) {
   const { sips, bigSips, shots } = drinks(game)
   const cup = [
@@ -245,8 +303,8 @@ function Pot({ game }: { game: MeyerGame }) {
         <dd>{cup.length > 0 ? cup.join(' og ') : 'Intet endnu'}</dd>
       </div>
       <div>
-        <dt>Taberpuljen</dt>
-        <dd>{shots > 0 ? shotsText(shots) : 'Tom'}</dd>
+        <dt>Shots</dt>
+        <dd>{shotsText(shots)}</dd>
       </div>
     </dl>
   )
@@ -259,33 +317,4 @@ function LoserDrinks({ game }: { game: MeyerGame }) {
       Drik den fælles kop{shots > 0 && ` og ${shotsText(shots)}`}. Du starter næste runde.
     </p>
   )
-}
-
-/** Rolls the dice: random faces for a moment, then the result. No animation with reduced motion. */
-function useDiceRoll(onResult: (roll: Roll) => void) {
-  const [rollingFaces, setRollingFaces] = useState<Roll | null>(null)
-  const timer = useRef<number | undefined>(undefined)
-  useEffect(() => () => window.clearInterval(timer.current), [])
-
-  function roll() {
-    const result = rollDice()
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      onResult(result)
-      return
-    }
-    let steps = ROLL_MS / ROLL_STEP_MS
-    setRollingFaces(rollDice())
-    timer.current = window.setInterval(() => {
-      steps -= 1
-      if (steps > 0) {
-        setRollingFaces(rollDice())
-        return
-      }
-      window.clearInterval(timer.current)
-      setRollingFaces(null)
-      onResult(result)
-    }, ROLL_STEP_MS)
-  }
-
-  return { rollingFaces, roll }
 }
