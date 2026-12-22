@@ -3,6 +3,7 @@ import { FRONT_CUP } from '../../components/pong/PongTable'
 import { usePongThrow } from '../../components/pong/usePongThrow'
 import { supabase } from '../../lib/supabase'
 import { BeerTable } from './BeerTable'
+import { passkeysSupported, resetPasskeyOffer, signInWithPasskey } from './passkeys'
 
 type Status =
   | 'idle'
@@ -14,6 +15,10 @@ type Status =
   | 'invite-pending'
   | 'link-expired'
   | 'error'
+  | 'passkey-waiting'
+  | 'passkey-cancelled'
+  | 'passkey-unknown'
+  | 'passkey-error'
 
 /**
  * Supabase error codes when sign-up is disabled (verified against local Supabase):
@@ -37,6 +42,13 @@ const errorMessages: Partial<Record<Status, string>> = {
   'link-expired':
     'Linket er udløbet eller allerede brugt. Har du logget ind før, så skriv din mail for at få et nyt login-link. Ellers skal du bede om en ny invitation.',
   error: 'Noget gik galt. Prøv igen.',
+}
+
+/** Shown under the passkey button instead of the email field. */
+const passkeyErrorMessages: Partial<Record<Status, string>> = {
+  'passkey-cancelled': 'Du blev ikke logget ind. Prøv igen, eller få et login-link på mail.',
+  'passkey-unknown': 'Adgangsnøglen virker ikke længere. Få et login-link på mail i stedet.',
+  'passkey-error': 'Noget gik galt. Prøv igen.',
 }
 
 /** When an invite or login link fails, Supabase redirects here with the error in the URL fragment. */
@@ -65,7 +77,7 @@ function saveLastEmail(email: string) {
   }
 }
 
-/** Sign-in with a magic link. When the link is sent, the ball lands in the front cup. */
+/** Sign-in with a magic link, or with a passkey added on an earlier visit. When the link is sent, the ball lands in the front cup. */
 export function SignInPage() {
   const [email, setEmail] = useState(readLastEmail)
   const [status, setStatus] = useState<Status>(readLinkError)
@@ -99,8 +111,18 @@ export function SignInPage() {
 
     if (error) return fail((error.code && errorStatus[error.code]) || 'error')
     saveLastEmail(email.trim())
+    resetPasskeyOffer()
     await pong.throwBall(FRONT_CUP)
     setStatus('sent')
+  }
+
+  async function handlePasskey() {
+    setStatus('passkey-waiting')
+    const result = await signInWithPasskey()
+    // On success App replaces this page once it sees the session.
+    if (result === 'cancelled') setStatus('passkey-cancelled')
+    else if (result === 'unknown-passkey') setStatus('passkey-unknown')
+    else if (result === 'error') setStatus('passkey-error')
   }
 
   function fail(next: Status) {
@@ -114,7 +136,9 @@ export function SignInPage() {
   }
 
   const sent = status === 'sent'
+  const busy = status === 'sending' || status === 'passkey-waiting'
   const error = errorMessages[status]
+  const passkeyError = passkeyErrorMessages[status]
 
   return (
     <BeerTable
@@ -163,10 +187,22 @@ export function SignInPage() {
                   {error}
                 </p>
               )}
-              <button type="submit" className="pong-button" disabled={status === 'sending'}>
+              <button type="submit" className="pong-button" disabled={busy}>
                 {status === 'sending' ? 'Sender…' : 'Send login-link'}
               </button>
             </form>
+            {passkeysSupported && (
+              <>
+                <button type="button" className="pong-link" onClick={handlePasskey} disabled={busy}>
+                  {status === 'passkey-waiting' ? 'Logger ind…' : 'Log ind med adgangsnøgle'}
+                </button>
+                {passkeyError && (
+                  <p className="pong-error" role="alert">
+                    {passkeyError}
+                  </p>
+                )}
+              </>
+            )}
           </>
         )
       }

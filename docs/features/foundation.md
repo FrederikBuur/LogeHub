@@ -172,5 +172,5 @@ After that, `infra/main.bicep` (Container Apps environment, Container App, Stati
 - Changing the name after it has been entered, and changing email.
 - Inviting or removing members from within LogeHub. This is done in Supabase.
 - Roles or admin rights. All members have the same rights.
-- Sign-in methods other than magic link.
+- Sign-in methods other than magic link. (Passkeys were added later, see [passkeys.md](passkeys.md).)
 - Frontend tests. Backend integration tests are enough for now.

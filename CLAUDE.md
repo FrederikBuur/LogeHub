@@ -30,14 +30,14 @@ The users are always the same 6 people. Build for that scale: simple over scalab
 | Backend | .NET 10, ASP.NET Core Minimal APIs |
 | Frontend | React + TypeScript, Vite (SPA) |
 | Database | Supabase (PostgreSQL), EF Core (Npgsql) for data access and migrations |
-| Auth | Supabase Auth, magic link (email) |
+| Auth | Supabase Auth, magic link (email) and passkeys |
 | Testing | xUnit + Testcontainers (PostgreSQL) for the backend |
 | Infra | Docker, Azure Bicep |
 | Hosting | Supabase (auth + db), Azure (API as a container, frontend as a Static Web App) |
 | Local dev | Supabase CLI runs Postgres + Auth locally in Docker |
 
 ## Architecture
-- The frontend signs in through `supabase-js` (magic link) and calls the backend API with the Supabase JWT as `Authorization: Bearer <token>`.
+- The frontend signs in through `supabase-js` (magic link or passkey) and calls the backend API with the Supabase JWT as `Authorization: Bearer <token>`.
 - **Membership is invite only.** Public sign-up is disabled in Supabase; being invited is what makes someone a member. Same flow locally and in production.
 - The backend validates the JWT (Supabase JWKS/issuer) and looks the user up in the `members` table by Supabase user id, creating the row on first use if the user was invited. A valid Supabase user who was not invited gets `403`.
 - All business logic and data access go through the backend. The frontend talks to Supabase only for sign-in, never for data.

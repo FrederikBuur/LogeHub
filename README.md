@@ -15,7 +15,7 @@ LogeHub keeps track of the evenings in one place: who is hosting, when, and the 
 ## Tech
 - **Backend:** .NET 10, ASP.NET Core Minimal APIs
 - **Frontend:** React + TypeScript (Vite); the UI is in Danish
-- **Database and sign-in:** Supabase (PostgreSQL + magic link), EF Core for data access and migrations
+- **Database and sign-in:** Supabase (PostgreSQL + magic link and passkeys), EF Core for data access and migrations
 - **Hosting:** Azure (API in a container, frontend as a Static Web App), infrastructure in Bicep
 - **Testing:** xUnit + Testcontainers
 
@@ -61,7 +61,7 @@ Open http://localhost:5173. Calls to `/api` are forwarded to the API.
 
 ### 4. Sign in
 1. Open the invite in Mailpit and click "Accept invitation". The first time, you are asked for your full name.
-2. Later sign-ins: enter your email on the sign-in page and click the link in the new email in Mailpit.
+2. Later sign-ins: enter your email on the sign-in page and click the link in the new email in Mailpit, or use a passkey if you added one on the home page. Passkeys only work on `http://localhost:5173`, not `127.0.0.1`.
 
 ### Tests
 ```bash
@@ -117,6 +117,7 @@ Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
 **5. Configure Supabase** (dashboard):
 - Authentication → Sign In / Providers: user sign-ups disabled.
 - Authentication → URL Configuration: Site URL and redirect URL set to the web URL.
+- Authentication → Passkeys: enabled, with display name `Logen`, relying party ID set to the web URL without `https://`, and origin set to the web URL. Changing the relying party ID makes every existing passkey unusable.
 - Authentication → Emails → SMTP Settings: Gmail SMTP (`smtp.gmail.com`, port 587, the Gmail address as user and sender, a Google app password).
 - Authentication → Users → Invite user: invite the members.
 - Storage → New bucket: `photos`, **not** public. Upload the home page photos to the root of the bucket.
