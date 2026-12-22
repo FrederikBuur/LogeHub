@@ -459,7 +459,7 @@
   outline: none;
 }
 
-/* Waiting for the API: a ball bouncing on the wood. */
+/* Waiting for the API: a ball bouncing on the table, seen from above. */
 .waiting {
   display: flex;
   align-items: center;
@@ -474,16 +474,21 @@
   height: 1rem;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff 0%, #ededed 55%, #bcbcbc 100%);
-  box-shadow: 0 0.2rem 0.3rem rgb(0 0 0 / 0.35);
-  animation: waiting-bounce 0.7s cubic-bezier(0.33, 0, 0.66, 1) infinite alternate;
+  box-shadow: 0 0.1rem 0.15rem rgb(0 0 0 / 0.45);
+  /* Slows down towards the top and speeds up on the way down, like a real bounce. */
+  animation: waiting-bounce 0.45s cubic-bezier(0.33, 0.67, 0.67, 1) infinite alternate;
 }
 
+/* One ball at a time: the table's own ball stays away while the waiting ball bounces. */
+.waiting ~ .pong-ball {
+  visibility: hidden;
+}
+
+/* Height reads as size, as in the throw (usePongThrow.ts): the ball grows and its shadow drifts off and fades. */
 @keyframes waiting-bounce {
-  from {
-    transform: translateY(-0.6rem);
-  }
   to {
-    transform: translateY(0.15rem) scale(1.08, 0.92);
+    transform: scale(1.7);
+    box-shadow: 0 0.45rem 0.4rem rgb(0 0 0 / 0.2);
   }
 }
 

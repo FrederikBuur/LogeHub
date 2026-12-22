@@ -40,7 +40,7 @@ Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a
 | Variable | Value | Use |
 |---|---|---|
 | `--wood` | #d29b62 | The table's oak plywood |
-| `--wood-light` | #f1d3a2 | The logo, "Log ud", the dates in the list |
+| `--wood-light` | #f1d3a2 | The logo, "Log ud", the dates in the list, the touch highlight (35%) |
 | `--green` | #1f8a3b | The table's edge, the thin border on buttons |
 | `--green-dark` | #17672c | Buttons, the next-evening card, rotation checks, input borders on the wood |
 | `--cup-red` | #d3262e | The cups |
