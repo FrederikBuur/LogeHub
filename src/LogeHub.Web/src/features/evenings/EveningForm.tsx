@@ -1,20 +1,24 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
-import { createEvening, updateEvening, type Evening, type EveningInput } from '../../api/evenings'
+import { createEvening, updateEvening, type Evening, type EveningInput, type EveningType } from '../../api/evenings'
 import { getMembers, type Member } from '../../api/members'
 import { Waiting } from '../../components/Waiting'
 import { todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
 import type { Overview } from './useOverview'
 
-type Field = 'date' | 'hostMemberId' | 'theme' | 'season'
+type Field = 'date' | 'name' | 'place' | 'hostMemberId' | 'theme' | 'season'
+
+const typeLabels: Record<EveningType, string> = { evening: 'Logeaften', event: 'Arrangement' }
 
 const fieldErrors: Record<Field, Record<string, string>> = {
   date: {
     required: 'Vælg en dato.',
-    date_taken: 'Der er allerede en aften den dato.',
+    date_taken: 'Der er allerede en aften eller et arrangement den dato.',
     not_allowed: 'Kun værten kan flytte aftenen til en dato, der er gået.',
   },
+  name: { required: 'Skriv et navn.', max_length: 'Navnet må højst være 100 tegn.' },
+  place: { max_length: 'Stedet må højst være 100 tegn.' },
   hostMemberId: { required: 'Vælg en vært.', not_found: 'Vælg en vært fra listen.' },
   theme: { max_length: 'Temaet må højst være 100 tegn.', not_allowed: 'Kun værten kan sætte temaet, indtil aftenen er holdt.' },
   season: { required: 'Skriv en sæson.', min: 'Sæsonen skal være 1 eller mere.' },
@@ -22,7 +26,7 @@ const fieldErrors: Record<Field, Record<string, string>> = {
 
 type Props = { id?: string; meId: string; overview: Overview; onChanged: () => void }
 
-/** In the popup: create an evening, or edit one when `id` is given. */
+/** In the popup: create an evening or an event, or edit one when `id` is given. The type is only chosen on create. */
 export function EveningForm({ id, meId, overview, onChanged }: Props) {
   const [members, setMembers] = useState<Member[] | 'error' | null>(null)
 
@@ -72,10 +76,15 @@ type FieldsProps = {
 }
 
 function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: FieldsProps) {
+  const lodgeEvening = evening?.type === 'evening' ? evening : undefined
+  const lodgeEvent = evening?.type === 'event' ? evening : undefined
+  const [type, setType] = useState<EveningType>(evening?.type ?? 'evening')
   const [date, setDate] = useState(evening?.date ?? '')
-  const [hostMemberId, setHostMemberId] = useState(evening?.host.id ?? '')
-  const [theme, setTheme] = useState(evening?.theme ?? '')
-  const [season, setSeason] = useState(String(evening?.season ?? defaultSeason))
+  const [name, setName] = useState(lodgeEvent?.name ?? '')
+  const [place, setPlace] = useState(lodgeEvent?.place ?? '')
+  const [hostMemberId, setHostMemberId] = useState(lodgeEvening?.host.id ?? '')
+  const [theme, setTheme] = useState(lodgeEvening?.theme ?? '')
+  const [season, setSeason] = useState(String(lodgeEvening?.season ?? defaultSeason))
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -84,14 +93,14 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
   const seasonNumber = season === '' ? null : Number(season)
   const hostsTwice =
     hostMemberId !== '' &&
-    evenings.some((e) => e.host.id === hostMemberId && e.season === seasonNumber && e.id !== evening?.id)
+    evenings.some((e) => e.type === 'evening' && e.host.id === hostMemberId && e.season === seasonNumber && e.id !== evening?.id)
   const hostName = members.find((m) => m.id === hostMemberId)?.name
 
   // The theme is the host's secret until the day after the evening. The API enforces this too.
   // A new host of an upcoming evening picks their own theme; the API clears the old one.
-  const resetsTheme = evening !== undefined && hostMemberId !== evening.host.id && evening.date >= todayInDenmark()
-  const canSetTheme = evening
-    ? !evening.themeHidden && !resetsTheme
+  const resetsTheme = lodgeEvening !== undefined && hostMemberId !== lodgeEvening.host.id && lodgeEvening.date >= todayInDenmark()
+  const canSetTheme = lodgeEvening
+    ? !lodgeEvening.themeHidden && !resetsTheme
     : hostMemberId === meId || (date !== '' && date < todayInDenmark())
 
   async function handleSubmit(event: FormEvent) {
@@ -100,12 +109,16 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
     setErrors({})
     setFormError(null)
 
-    const input: EveningInput = {
-      date: date || null,
-      hostMemberId: hostMemberId || null,
-      theme: canSetTheme ? theme : null,
-      season: seasonNumber,
-    }
+    const input: EveningInput =
+      type === 'event'
+        ? { type, date: date || null, name, place }
+        : {
+            type,
+            date: date || null,
+            hostMemberId: hostMemberId || null,
+            theme: canSetTheme ? theme : null,
+            season: seasonNumber,
+          }
     try {
       const saved = evening ? await updateEvening(evening.id, input) : await createEvening(input)
       onChanged()
@@ -121,7 +134,7 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
         return
       }
       if (e.status === 404) {
-        setFormError('Aftenen findes ikke længere.')
+        setFormError(type === 'event' ? 'Arrangementet findes ikke længere.' : 'Aftenen findes ikke længere.')
         return
       }
       const next: Partial<Record<Field, string>> = {}
@@ -145,8 +158,50 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
 
   return (
     <>
-      <h1 className="pong-title">{evening ? 'Rediger aften' : 'Ny aften'}</h1>
+      <h1 className="pong-title">{!evening ? 'Ny aften' : type === 'event' ? 'Rediger arrangement' : 'Rediger aften'}</h1>
       <form onSubmit={handleSubmit} className="pong-form" noValidate>
+        {!evening && (
+          <fieldset className="type-choice">
+            <legend className="visually-hidden">Type</legend>
+            {(Object.keys(typeLabels) as EveningType[]).map((option) => (
+              <label key={option} className="type-choice-option">
+                <input
+                  type="radio"
+                  name="type"
+                  className="visually-hidden"
+                  checked={type === option}
+                  onChange={() => {
+                    setType(option)
+                    setErrors({})
+                    setFormError(null)
+                  }}
+                />
+                {typeLabels[option]}
+              </label>
+            ))}
+          </fieldset>
+        )}
+
+        {type === 'event' && (
+          <>
+            <label className="pong-label" htmlFor="name">
+              Navn
+            </label>
+            <input
+              id="name"
+              className="pong-input"
+              maxLength={100}
+              autoCapitalize="sentences"
+              placeholder="F.eks. Julefrokost"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              aria-invalid={errors.name !== undefined}
+              aria-describedby={describedBy('name')}
+            />
+            {fieldError('name')}
+          </>
+        )}
+
         <label className="pong-label" htmlFor="date">
           Dato
         </label>
@@ -161,74 +216,95 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
         />
         {fieldError('date')}
 
-        <label className="pong-label" htmlFor="host">
-          Vært
-        </label>
-        <select
-          id="host"
-          className="pong-input"
-          value={hostMemberId}
-          onChange={(e) => setHostMemberId(e.target.value)}
-          aria-invalid={errors.hostMemberId !== undefined}
-          aria-describedby={describedBy('hostMemberId', hostsTwice ? 'host-warning' : undefined)}
-        >
-          <option value="">Vælg vært</option>
-          {members.map((member) => (
-            <option key={member.id} value={member.id}>
-              {member.name}
-            </option>
-          ))}
-        </select>
-        {fieldError('hostMemberId')}
-        {hostsTwice && (
-          <p id="host-warning" className="pong-warning">
-            {hostName} er allerede vært i sæson {seasonNumber}.
-          </p>
-        )}
-
-        {canSetTheme ? (
+        {type === 'event' ? (
           <>
-            <label className="pong-label" htmlFor="theme">
-              Tema
+            <label className="pong-label" htmlFor="place">
+              Sted (valgfrit)
             </label>
             <input
-              id="theme"
+              id="place"
               className="pong-input"
               maxLength={100}
               autoCapitalize="sentences"
-              value={theme}
-              onChange={(e) => setTheme(e.target.value)}
-              aria-invalid={errors.theme !== undefined}
-              aria-describedby={describedBy('theme')}
+              value={place}
+              onChange={(e) => setPlace(e.target.value)}
+              aria-invalid={errors.place !== undefined}
+              aria-describedby={describedBy('place')}
             />
+            {fieldError('place')}
           </>
         ) : (
           <>
-            <span className="pong-label">Tema</span>
-            <p className="pong-lead">
-              {resetsTheme
-                ? 'Temaet nulstilles, så den nye vært kan vælge sit eget.'
-                : 'Temaet er hemmeligt, indtil aftenen er holdt. Kun værten kan sætte det.'}
-            </p>
+            <label className="pong-label" htmlFor="host">
+              Vært
+            </label>
+            <select
+              id="host"
+              className="pong-input"
+              value={hostMemberId}
+              onChange={(e) => setHostMemberId(e.target.value)}
+              aria-invalid={errors.hostMemberId !== undefined}
+              aria-describedby={describedBy('hostMemberId', hostsTwice ? 'host-warning' : undefined)}
+            >
+              <option value="">Vælg vært</option>
+              {members.map((member) => (
+                <option key={member.id} value={member.id}>
+                  {member.name}
+                </option>
+              ))}
+            </select>
+            {fieldError('hostMemberId')}
+            {hostsTwice && (
+              <p id="host-warning" className="pong-warning">
+                {hostName} er allerede vært i sæson {seasonNumber}.
+              </p>
+            )}
+
+            {canSetTheme ? (
+              <>
+                <label className="pong-label" htmlFor="theme">
+                  Tema
+                </label>
+                <input
+                  id="theme"
+                  className="pong-input"
+                  maxLength={100}
+                  autoCapitalize="sentences"
+                  value={theme}
+                  onChange={(e) => setTheme(e.target.value)}
+                  aria-invalid={errors.theme !== undefined}
+                  aria-describedby={describedBy('theme')}
+                />
+              </>
+            ) : (
+              <>
+                <span className="pong-label">Tema</span>
+                <p className="pong-lead">
+                  {resetsTheme
+                    ? 'Temaet nulstilles, så den nye vært kan vælge sit eget.'
+                    : 'Temaet er hemmeligt, indtil aftenen er holdt. Kun værten kan sætte det.'}
+                </p>
+              </>
+            )}
+            {fieldError('theme')}
+
+            <label className="pong-label" htmlFor="season">
+              Sæson
+            </label>
+            <input
+              id="season"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              className="pong-input pong-input-short"
+              value={season}
+              onChange={(e) => setSeason(e.target.value)}
+              aria-invalid={errors.season !== undefined}
+              aria-describedby={describedBy('season')}
+            />
+            {fieldError('season')}
           </>
         )}
-        {fieldError('theme')}
-
-        <label className="pong-label" htmlFor="season">
-          Sæson
-        </label>
-        <input
-          id="season"
-          type="number"
-          inputMode="numeric"
-          min={1}
-          className="pong-input pong-input-short"
-          value={season}
-          onChange={(e) => setSeason(e.target.value)}
-          aria-invalid={errors.season !== undefined}
-          aria-describedby={describedBy('season')}
-        />
-        {fieldError('season')}
 
         {formError && (
           <p className="pong-error" role="alert">

@@ -56,6 +56,7 @@ Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a
 | `--backdrop` | #0a0e0c at 80% | The dimmed page behind popups |
 | `--warning` | #f6dc8b | Warnings, e.g. a host hosting twice in a season |
 | `--upcoming` | #7fd394 | "Kommende" on the dark cards |
+| `--event` | #f2ab5c | Events (the "Arrangement" label and the name) on the dark cards |
 
 ## Evidence on Hand
 About 54 photos and memes from previous evenings, uploaded to the `photos` bucket (not in the repository). Portrait and landscape, phone photos, a scanned instant photo, screenshots and memes with Danish captions.
