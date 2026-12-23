@@ -1,24 +1,13 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { CrossIcon } from '../../components/icons'
+import { useModal } from '../../lib/useModal'
 
-/** A popup, e.g. for one evening. Closes with the cross, Escape or a click outside it, like the photo popup. */
+/** A popup, e.g. for one evening. Closes with the cross, Escape or a press outside it (see useModal). */
 export function EveningDialog({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-
-  // No close() on unmount: removing the element is enough (see PhotoDialog).
-  useEffect(() => {
-    if (dialog.current && !dialog.current.open) dialog.current.showModal()
-  }, [])
+  const modal = useModal(onClose)
 
   return (
-    <dialog
-      ref={dialog}
-      className="evening-dialog"
-      aria-label={label}
-      onClose={onClose}
-      // A click on the backdrop lands on the dialog element itself; the body fills the rest.
-      onClick={(event) => event.target === event.currentTarget && onClose()}
-    >
+    <dialog {...modal} className="evening-dialog" aria-label={label}>
       <div className="evening-dialog-body">
         <button type="button" className="evening-dialog-close" onClick={onClose} aria-label="Luk">
           <CrossIcon />
