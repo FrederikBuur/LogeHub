@@ -59,7 +59,9 @@ Format: **Decision** (date). Reason. Link to details, if any.
 ## RSVP
 
 - **Only "Kommer" and "Kommer ikke", and the host always comes** (2026-12-23). With six members the host needs a clear number, and an answer can be changed at any time. The host is worked out from the evening rather than stored as an answer, so it stays right when the host changes. See [rsvp.md](features/rsvp.md).
-- **Changing the date clears the answers, and answers are hidden once the date has passed** (2026-12-23). A yes to one date is not a yes to another, and answers say what people planned, not who was there.
+- **Changing the date clears the answers** (2026-12-23). A yes to one date is not a yes to another.
+- **Past answers are shown as answers, not attendance** (2026-12-23). "3 sagde ja" is always true, while "3 kom" is only a guess. They cannot be changed, and evenings from before RSVP show nothing.
+- **The page asks for missing answers in a bar at the bottom** (2026-12-23). It shares its component with the passkey offer, and only one shows at a time, answers first. "Ikke nu" lasts for the visit only, since a reminder that can be turned off for good is soon off for everyone.
 
 ## Game rules
 
