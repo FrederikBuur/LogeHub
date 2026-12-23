@@ -250,6 +250,7 @@ a.pong-link {
 /* The near end of the table: the next evening, and the season below it. */
 .table-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   width: 100%;
   max-width: 26rem;
@@ -263,6 +264,7 @@ a.pong-link {
 
 .evening-next-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.2rem;
   padding: 0.85rem 1.1rem;
   border: 1px solid var(--green);
@@ -282,6 +284,22 @@ a.pong-link {
   justify-content: space-between;
   gap: 1rem;
   font-size: 0.9rem;
+}
+
+/* A long theme or place ends in "…" here, so the card keeps its height. The popup shows all of it. */
+.evening-next-detail {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evening-next-rsvp {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
 }
 
 .evening-next-heading {

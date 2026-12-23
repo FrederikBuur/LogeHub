@@ -7,6 +7,7 @@ import { Waiting } from '../../components/Waiting'
 import { todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
 import { DialogHeader } from './EveningDialog'
+import { membersFor, type Rsvps } from '../rsvps/useRsvps'
 import type { Overview } from './useOverview'
 
 type Field = 'date' | 'name' | 'place' | 'hostMemberId' | 'theme' | 'season'
@@ -26,10 +27,10 @@ const fieldErrors: Record<Field, Record<string, string>> = {
   season: { required: 'Skriv en sæson.', min: 'Sæsonen skal være 1 eller mere.' },
 }
 
-type Props = { id?: string; meId: string; overview: Overview; onChanged: () => void }
+type Props = { id?: string; meId: string; overview: Overview; rsvps: Rsvps; onChanged: () => void }
 
 /** In the popup: create an evening or an event, or edit one when `id` is given. The type is only chosen on create. */
-export function EveningForm({ id, meId, overview, onChanged }: Props) {
+export function EveningForm({ id, meId, overview, rsvps, onChanged }: Props) {
   const [members, setMembers] = useState<Member[] | 'error' | null>(null)
 
   useEffect(() => {
@@ -62,6 +63,7 @@ export function EveningForm({ id, meId, overview, onChanged }: Props) {
       meId={meId}
       members={members}
       evenings={overview.evenings}
+      hasAnswers={id !== undefined && (membersFor(rsvps, id)?.some((m) => m.status === 'coming' || m.status === 'not_coming') ?? false)}
       defaultSeason={overview.rotation.nextEveningSeason}
       onChanged={onChanged}
     />
@@ -73,11 +75,13 @@ type FieldsProps = {
   meId: string
   members: Member[]
   evenings: Evening[]
+  /** Someone has answered whether they are coming. */
+  hasAnswers: boolean
   defaultSeason: number
   onChanged: () => void
 }
 
-function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: FieldsProps) {
+function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, onChanged }: FieldsProps) {
   const lodgeEvening = evening?.type === 'evening' ? evening : undefined
   const lodgeEvent = evening?.type === 'event' ? evening : undefined
   const [type, setType] = useState<EveningType>(evening?.type ?? 'evening')
@@ -104,6 +108,9 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
   const canSetTheme = lodgeEvening
     ? !lodgeEvening.themeHidden && !resetsTheme
     : hostMemberId === meId || (date !== '' && date < todayInDenmark())
+
+  // The API clears the answers, since a yes to one date is not a yes to another.
+  const resetsAnswers = hasAnswers && date !== '' && date !== evening?.date
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -215,9 +222,14 @@ function Fields({ evening, meId, members, evenings, defaultSeason, onChanged }: 
           value={date}
           onChange={(e) => setDate(e.target.value)}
           aria-invalid={errors.date !== undefined}
-          aria-describedby={describedBy('date')}
+          aria-describedby={describedBy('date', resetsAnswers ? 'date-warning' : undefined)}
         />
         {fieldError('date')}
+        {resetsAnswers && (
+          <p id="date-warning" className="pong-warning">
+            <WarningIcon /> Svarene nulstilles, når datoen ændres.
+          </p>
+        )}
 
         {type === 'event' ? (
           <>

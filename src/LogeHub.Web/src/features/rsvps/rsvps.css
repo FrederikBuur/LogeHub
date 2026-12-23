@@ -1,0 +1,49 @@
+/* Who is coming, in the popup of an evening or event. Shares the evening styles. */
+
+.rsvp {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.rsvp h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.rsvp .type-choice-option {
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+}
+
+.rsvp .type-choice-option[aria-pressed='true'] {
+  background: var(--card-ink);
+  color: var(--paint);
+}
+
+.rsvp .type-choice-option:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rsvp-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0;
+}
+
+.rsvp-groups dt {
+  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.rsvp-groups dd {
+  margin: 0.15rem 0 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
