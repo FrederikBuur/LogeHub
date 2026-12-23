@@ -4,7 +4,7 @@ import type { Scene } from '../highscores/HighscoreGamePage'
 import type { Palette } from '../highscores/palette'
 import { variation } from '../highscores/random'
 import { flyingAt, openingAt, seaAt, type Anchor, type Cooler } from './course'
-import { ICE_SLOPE, type Run } from './hook'
+import { FIRE_SECONDS, ICE_SLOPE, type Run } from './hook'
 
 /** The drawing always shows this many metres across, so everyone sees equally far ahead on any screen. */
 const VIEW_WIDTH = 22
@@ -19,7 +19,7 @@ const FLAG_SCALE = VIEW_WIDTH / 14
 
 /** How long the hook is seen flying to the anchor. */
 const HOOK_SECONDS = 0.07
-/** From this much heat, the passenger breathes fire and the edges glow. */
+/** From this much heat, the edges glow. */
 const HOT = 0.6
 /** How long the relief is seen after milk or creme fraiche. */
 const RELIEF_SECONDS = 0.6
@@ -534,11 +534,12 @@ function drawPassenger(ctx: Ctx, run: Run, x: number, y: number, palette: Palett
   ctx.ellipse(0.2, -0.49, 0.06, 0.04 + heat * 0.06, 0, 0, Math.PI * 2)
   ctx.fill()
 
-  if (heat > HOT && !run.crash) {
-    const size = (heat - HOT) / (1 - HOT)
-    const flicker = 1 + 0.12 * Math.sin(run.time * 31)
+  // A breath of fire grows and dies out again, and is bigger the hotter it gets.
+  const breath = (run.time - run.fireAt) / FIRE_SECONDS
+  if (breath > 0 && breath < 1 && !run.crash) {
+    const size = (0.9 + heat) * Math.sin(breath * Math.PI)
     for (const [color, part] of [[palette.cupRed, 1], [palette.event, 0.7], [palette.warning, 0.4]] as const) {
-      const reach = (0.5 + size * 1.1) * part * flicker
+      const reach = size * part
       ctx.fillStyle = color
       ctx.beginPath()
       ctx.moveTo(0.27, -0.49)

@@ -1,3 +1,4 @@
+import { variation } from '../highscores/random'
 import { STEP } from '../highscores/step'
 import { createCourse, flyingAt, heatingAt, openingAt, seaAt, type Anchor, type Course, type Cooler, type Obstacle } from './course'
 
@@ -36,6 +37,10 @@ const swingSpeedAt = (x: number) => 13 + 0.1 * Math.sqrt(Math.max(x, 0))
 const FIRST_ROPE = 5
 const FIRST_ANGLE = 0.85
 
+/** How long a breath of fire lasts. They start 1 to 3 seconds apart. */
+export const FIRE_SECONDS = 0.6
+const FIRE_APART = [1, 3]
+
 export type End = 'sea' | 'heat' | 'iceberg' | 'chilies' | 'noodles' | 'seagull'
 
 export type Run = {
@@ -54,6 +59,10 @@ export type Run = {
   started: boolean
   /** The furthest the passenger has been. */
   furthest: number
+  /** Seconds since the first press. */
+  swinging: number
+  /** When the latest breath of fire started, or the next one will. Only for show. */
+  fireAt: number
   /** From the chili: 0 is cool, and 1 ends the run. */
   heat: number
   /** The milk and creme fraiche already taken. */
@@ -82,7 +91,10 @@ export function newRun(seed: number): Run {
     holding: false,
     started: false,
     furthest: 0,
-    heat: 0.25,
+    swinging: 0,
+    // The seed makes the breaths differ from run to run.
+    fireAt: 1 + variation(seed % 1000),
+    heat: 0.1,
     taken: new Set(),
     cooledAt: -10,
     crash: null,
@@ -188,7 +200,12 @@ export function step(run: Run) {
   }
 
   run.furthest = Math.max(run.furthest, run.x)
-  if (run.started) run.heat += heatingAt(run.x) * STEP
+  if (run.started) {
+    run.swinging += STEP
+    run.heat += heatingAt(run.swinging) * STEP
+  }
+  const [shortest, longest] = FIRE_APART
+  if (run.time > run.fireAt + FIRE_SECONDS) run.fireAt += shortest + (longest - shortest) * variation(run.fireAt)
   for (const cooler of run.course.coolers) {
     if (cooler.x > run.x + 2) break
     if (run.taken.has(cooler) || Math.hypot(cooler.x - run.x, cooler.y - run.y) > COOLER_RADIUS) continue

@@ -21,7 +21,7 @@ The theme is long past, so nothing secret is revealed.
 - **Let go:** the passenger flies on with the speed and direction of the swing. Letting go on the way up gives the longest flight.
 - **The marked anchor** is the one the hook will take: the nearest within reach that is above and ahead. It is marked before you press, so a press is never a guess. With none in reach, nothing happens until one comes into reach while you hold.
 
-**The heat** from the chili rises all the time, and faster and faster. The bar below the distance shows it, the passenger's head turns red, and from 60 % they breathe fire and the edges of the screen glow. **Milk and creme fraiche** each take 65 % of the heat away. They mostly hang 35 to 75 metres apart, at different heights.
+**The heat** from the chili rises slowly at first, and then faster and faster. The bar below the distance shows it, the passenger's head turns red, and from 60 % the edges of the screen glow. The passenger breathes fire at random, every 1 to 3 seconds, with bigger flames the hotter it gets. The fire is only for show. **Milk and creme fraiche** each take 65 % of the heat away. They mostly hang 35 to 75 metres apart, at different heights.
 
 **A run ends** when the passenger
 - falls into the sea,
@@ -45,7 +45,7 @@ What flies always follows the same path, so it can be timed.
 **Weight:** gravity is strong, so the passenger swings and falls with weight instead of floating.
 
 **It gets harder all the way,** without levelling off:
-- The heat rises faster: from cool to burnt in 18 seconds at the start, 11 after 500 m and 8 after 2 km.
+- The heat rises faster the longer the run lasts: at a pace that goes from cool to burnt in 40 seconds at the start, 20 after half a minute and 8 after two minutes.
 - The ship sinks, so the sea rises, up to 1.8 metres.
 - The anchors come further apart, and at more uneven heights.
 - The openings get smaller, and more is in the way.

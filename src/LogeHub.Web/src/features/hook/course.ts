@@ -48,8 +48,8 @@ const difficultyAt = (x: number) => 1 - Math.exp(-Math.max(x, 0) / 800)
 /** The height of the sea when the passenger is here. The ship sinks, so it rises, but never above this limit. */
 export const seaAt = (x: number) => 1.8 * difficultyAt(x)
 
-/** How much of the heat is added per second. Never stops rising: full in 18 seconds at the start, 11 after 500 m, 8 after 2 km. */
-export const heatingAt = (x: number) => (1 + 0.03 * Math.sqrt(Math.max(x, 0))) / 18
+/** How much heat is added per second, after swinging this many seconds. Never stops rising: slow at first (full in 40 seconds), full in 20 after half a minute, and in 8 after two minutes. */
+export const heatingAt = (seconds: number) => (1 + seconds / 30) / 40
 
 type Flying = Extract<Obstacle, { kind: 'noodles' | 'seagull' }>
 type Gate = Extract<Obstacle, { kind: 'gate' }>
