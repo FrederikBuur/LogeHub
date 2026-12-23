@@ -39,7 +39,7 @@ import { PhotoTable } from './PhotoTable'
  * See docs/features/evenings.md, game-rules.md, playable-games.md, photo-upload.md and jokes.md.
  */
 export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: (me: Me) => void; onSignOut: () => void }) {
-  const [changingName, setChangingName] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
   const route = useRoute()
   const { overview, reload } = useOverview()
   const { games, reload: reloadGames } = useGames()
@@ -119,10 +119,12 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
     }
   }
 
-  const header = <SiteHeader name={me.name} onChangeName={() => setChangingName(true)} onSignOut={onSignOut} />
-  const nameDialog = changingName && (
-    <EveningDialog label="Skift navn" onClose={() => setChangingName(false)}>
-      <DialogHeader title="Skift navn" />
+  const header = (
+    <SiteHeader user={{ name: me.name ?? '', onOpenProfile: () => setProfileOpen(true) }} onSignOut={onSignOut} />
+  )
+  const profileDialog = profileOpen && (
+    <EveningDialog label="Profil" onClose={() => setProfileOpen(false)}>
+      <DialogHeader title="Profil" />
       <NameForm
         initialName={me.name ?? ''}
         onSaved={(updated) => {
@@ -130,7 +132,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           // The evenings, the rotation and the jokes show the name too.
           reload()
           reloadJokes()
-          setChangingName(false)
+          setProfileOpen(false)
         }}
       />
     </EveningDialog>
@@ -141,7 +143,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
       <main className="pong-floor pong-floor-page">
         {header}
         <MeyerPage game={meyer} onChange={setMeyer} />
-        {nameDialog}
+        {profileDialog}
       </main>
     )
   }
@@ -211,7 +213,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
               {dialog.content}
             </EveningDialog>
           )}
-          {nameDialog}
+          {profileDialog}
         </section>
       }
     />

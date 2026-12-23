@@ -29,7 +29,7 @@ Pick the next feature from the ideas below.
 - **Photo upload:** a "Billeder" tab with all the photos from the cups, where every member can add and delete them. Spec: [docs/features/photo-upload.md](docs/features/photo-upload.md)
 - **Events:** things the lodge does outside the seasons, such as the yearly Christmas dinner, with a name, date and place, in the same list as the evenings. Spec: [docs/features/events.md](docs/features/events.md)
 - **Passkey sign-in:** sign in with Face ID, a fingerprint or a PIN, with the magic link as backup. Spec: [docs/features/passkeys.md](docs/features/passkeys.md)
-- **Choose your own name:** members enter any name, such as a nickname, and can change it from the header. Spec: [docs/features/foundation.md](docs/features/foundation.md)
+- **Choose your own name:** members enter any name, such as a nickname, and can change it from the menu in the header. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 - **Game rules:** a list of the games the lodge plays (card games, dice games, beer pong) with their rules and house rules, which every member can add, edit and delete. Spec: [docs/features/game-rules.md](docs/features/game-rules.md)
 - **Host rotation:** a season number on each evening, and the current season's held, planned and missing hosts on the table. Spec: [docs/features/host-rotation.md](docs/features/host-rotation.md)
 - **Evenings:** overview, evening page, create, edit and delete evenings (date, host, theme) at the near end of the beer pong table. One evening per date, and past evenings cannot be deleted. Spec: [docs/features/evenings.md](docs/features/evenings.md)

@@ -24,7 +24,7 @@ The evenings revolve around competitive drinking games, funny themes and a lot o
 - Invite-only sign-in with a magic link, or a passkey added after the first sign-in; members enter their name on first sign-in.
 - Members choose the name the others see, which can be a nickname, and can change it. Four are called Frederik, so the form asks for a name the others can recognise.
 - All UI text is Danish; code and documentation are English.
-- Home page: the lodge's beer pong table with a changing selection of its photos, each opens large in a popup, the next evening or event, and the host rotation. Below the table are the lists of evenings (with events) and games, and all the photos. "Log ud" is in the header.
+- Home page: the lodge's beer pong table with a changing selection of its photos, each opens large in a popup, the next evening or event, and the host rotation. Below the table are the lists of evenings (with events) and games, and all the photos. "Profilindstillinger" and "Log ud" are in a menu under the member's name in the header.
 - An evening's theme is secret to everyone but the host until the day after.
 - Photos live in a private Supabase Storage bucket and are served through signed URLs. Members add and delete them on the site. The repository is public, so photos are never committed.
 - Stack: React + TypeScript (Vite) frontend, no UI library. New packages need approval.
@@ -40,7 +40,7 @@ Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a
 | Variable | Value | Use |
 |---|---|---|
 | `--wood` | #d29b62 | The table's oak plywood |
-| `--wood-light` | #f1d3a2 | The logo, "Log ud", the dates in the list, the touch highlight (35%) |
+| `--wood-light` | #f1d3a2 | The logo, the name in the header, the dates in the list, the touch highlight (35%) |
 | `--green` | #1f8a3b | The table's edge, the thin border on buttons |
 | `--green-dark` | #17672c | Buttons, the next-evening card, rotation checks, input borders on the wood |
 | `--cup-red` | #d3262e | The cups |

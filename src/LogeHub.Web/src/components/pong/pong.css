@@ -31,6 +31,8 @@
 
   min-height: 100svh;
   display: grid;
+  /* Never wider than the screen, so a long name in the header is shortened instead. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 0.5rem;
   background: var(--floor);

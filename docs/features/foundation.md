@@ -58,7 +58,7 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 
 - **Sign-in:** an email field and the button "Send link". After sending: "Tjek din mail for et login-link". If the email was not invited: "Logen er kun for Logen". If the email was invited but the invite has not been accepted yet (Supabase does not send magic links until then): "Du er inviteret, men skal først bruge linket i din invitationsmail".
 - **Enter your name (first sign-in):** "Hvad hedder du?" with a field for the name ("Navn") and the button "Gem". Shown when the member has no name yet; other pages cannot be reached until it is filled in.
-- **Change your name:** clicking the name in the header opens a popup, "Skift navn", with the same field filled in with the current name, and "Gem". The new name shows everywhere at once, also on past evenings.
+- **Change your name:** clicking the name in the header opens a menu, where "Profilindstillinger" opens a popup, "Profil", with the same field filled in with the current name, and "Gem". The new name shows everywhere at once, also on past evenings.
 - **Home (placeholder):** "Hej <name>" and a sign-out button ("Log ud"). Evenings replaces this page.
 - Pages other than sign-in require sign-in and redirect to sign-in otherwise.
 - Mobile-friendly.
