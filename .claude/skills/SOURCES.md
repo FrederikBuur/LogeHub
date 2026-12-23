@@ -10,6 +10,7 @@ The skills in this folder are copied from public repositories and pinned to the 
 | `dotnet-webapi` | [dotnet/skills](https://github.com/dotnet/skills) | `plugins/dotnet-aspnetcore/skills/dotnet-webapi` | `33c0c74` | MIT |
 | `optimizing-ef-core-queries` | [dotnet/skills](https://github.com/dotnet/skills) | `plugins/dotnet-data/skills/optimizing-ef-core-queries` | `33c0c74` | MIT |
 | `azure-static-web-apps` | [MicrosoftDocs/Agent-Skills](https://github.com/MicrosoftDocs/Agent-Skills) | `skills/azure-static-web-apps` | `4b93b1c` | CC BY 4.0 (docs), MIT (code) |
+| `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `fix-layout-shift`, `gestures`, `improve-animations`, `interrupt-ui`, `learn-taste`, `mobile-native`, `pick-ui-library`, `prototype`, `remove-animations`, `review-animations`, `ui-research`, `write-swift` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `skills/<name>` | `82d613b` | MIT |
 
 ## Notes
 
@@ -17,4 +18,4 @@ The skills in this folder are copied from public repositories and pinned to the 
 - **webapp-testing** needs Python and the `playwright` Python package (`pip install playwright`, then `playwright install chromium`).
 - **azure-static-web-apps** looks things up in the Microsoft Learn docs, so it needs network access.
 - **ponytail** is copied as skills only. The upstream plugin's hooks and status line are not included.
-- **emil** (Emil Kowalski's UI and animation skills) is not in this folder. It is a plugin, enabled in `.claude/settings.json` and not pinned to a commit.
+- **emilkowalski/skills** is upstream's `emil` plugin, copied as skills. The plugin holds only skills, so nothing is left out. Some do not fit this stack (`animate-expo`, `write-swift`), and suggested packages still need approval (CLAUDE.md).
