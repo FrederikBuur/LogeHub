@@ -2,6 +2,7 @@ using LogeHub.Api.Shared.Evenings;
 using LogeHub.Api.Shared.Games;
 using LogeHub.Api.Shared.Jokes;
 using LogeHub.Api.Shared.Members;
+using LogeHub.Api.Shared.Rsvps;
 using Microsoft.EntityFrameworkCore;
 
 namespace LogeHub.Api.Shared.Data;
@@ -15,6 +16,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Game> Games => Set<Game>();
 
     public DbSet<Joke> Jokes => Set<Joke>();
+
+    public DbSet<Rsvp> Rsvps => Set<Rsvp>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -87,6 +90,19 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             joke.HasOne<Member>().WithMany().HasForeignKey(j => j.CreatedByMemberId).OnDelete(DeleteBehavior.Restrict);
             joke.Property(j => j.CreatedAt).HasColumnName("created_at");
             joke.Property(j => j.UpdatedAt).HasColumnName("updated_at");
+        });
+
+        modelBuilder.Entity<Rsvp>(rsvp =>
+        {
+            rsvp.ToTable("rsvps");
+            rsvp.HasKey(r => new { r.EveningId, r.MemberId });
+            rsvp.Property(r => r.EveningId).HasColumnName("evening_id");
+            // Unlike jokes, answers never keep an evening from being deleted.
+            rsvp.HasOne<Evening>().WithMany().HasForeignKey(r => r.EveningId).OnDelete(DeleteBehavior.Cascade);
+            rsvp.Property(r => r.MemberId).HasColumnName("member_id");
+            rsvp.HasOne<Member>().WithMany().HasForeignKey(r => r.MemberId).OnDelete(DeleteBehavior.Restrict);
+            rsvp.Property(r => r.Coming).HasColumnName("coming");
+            rsvp.Property(r => r.UpdatedAt).HasColumnName("updated_at");
         });
     }
 }

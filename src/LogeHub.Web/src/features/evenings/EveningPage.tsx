@@ -6,6 +6,8 @@ import { formatDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
 import { JokeText } from '../jokes/JokeList'
 import type { Jokes } from '../jokes/useJokes'
+import { RsvpSection } from '../rsvps/RsvpSection'
+import type { Rsvps } from '../rsvps/useRsvps'
 import { ConfirmDelete, DialogHeader } from './EveningDialog'
 import type { Overview } from './useOverview'
 
@@ -14,10 +16,18 @@ const deleteErrors: Record<string, string> = {
   evening_has_jokes: 'Der er jokes fra aftenen, så den kan ikke slettes.',
 }
 
-type Props = { id: string; overview: Overview; jokes: Jokes; onChanged: () => void }
+type Props = {
+  id: string
+  meId: string
+  overview: Overview
+  jokes: Jokes
+  rsvps: Rsvps
+  onChanged: () => void
+  onAnswered: () => void
+}
 
-/** One evening or event in the popup, with its jokes, edit and delete. Past ones cannot be deleted. */
-export function EveningPage({ id, overview, jokes, onChanged }: Props) {
+/** One evening or event in the popup, with who is coming, its jokes, edit and delete. Past ones cannot be deleted. */
+export function EveningPage({ id, meId, overview, jokes, rsvps, onChanged, onAnswered }: Props) {
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -71,6 +81,14 @@ export function EveningPage({ id, overview, jokes, onChanged }: Props) {
       {evening.type === 'evening' && evening.themeHidden && (
         <p className="dialog-note">Temaet afsløres dagen efter aftenen.</p>
       )}
+      <RsvpSection
+        eveningId={id}
+        past={evening.date < today}
+        meId={meId}
+        rsvps={rsvps}
+        onAnswered={onAnswered}
+        onOutdated={onChanged}
+      />
       {evening.date <= today && (
         <section className="evening-jokes">
           <div className="evening-jokes-top">

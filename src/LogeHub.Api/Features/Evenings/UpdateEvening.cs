@@ -12,6 +12,7 @@ namespace LogeHub.Api.Features.Evenings;
 /// The type cannot be changed.
 /// A member who may not see the theme yet can change the rest, except moving the evening into the past; the theme is then kept as it is.
 /// Changing the host of an evening that has not been held clears the theme, so it cannot leak to the new host.
+/// Changing the date clears the answers to whether members are coming.
 /// </summary>
 public static class UpdateEvening
 {
@@ -37,6 +38,7 @@ public static class UpdateEvening
 
         var memberId = currentMember.Member.Id;
         var today = DanishTime.Today(timeProvider);
+        var oldDate = evening.Date;
         var errors = evening.Type == EveningTypes.Event
             ? ApplyEvent(evening, request)
             : await ApplyEveningAsync(evening, request, memberId, today, members, cancellationToken);
@@ -47,7 +49,10 @@ public static class UpdateEvening
 
         evening.UpdatedAt = timeProvider.GetUtcNow();
 
-        if (!await evenings.SaveAsync(cancellationToken))
+        var saved = evening.Date == oldDate
+            ? await evenings.SaveAsync(cancellationToken)
+            : await evenings.SaveWithNewDateAsync(evening, cancellationToken);
+        if (!saved)
         {
             return ErrorCodes.Problem(StatusCodes.Status409Conflict, ErrorCodes.DateTaken);
         }

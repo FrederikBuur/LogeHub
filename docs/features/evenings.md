@@ -48,6 +48,7 @@ All endpoints require a signed-in member who has entered a name. Validation: dat
 Rules:
 - **One evening per date.** Creating or moving an evening to a date that already has one returns `409` with `code: date_taken`. Saving an evening without changing its date is fine. A unique index on `date` backs this up.
 - **Past evenings cannot be deleted.** Deleting an evening whose date is before today (in Danish time, Europe/Copenhagen) returns `409` with `code: evening_in_past`. An evening can still be deleted on its own date. Past evenings can still be edited.
+- **Changing the date clears the answers** to who is coming (see [rsvp.md](rsvp.md)).
 - Evenings can be created with a date in the past, to record earlier evenings.
 - **Secret themes** (added 2026-12-21). The host picks the theme and keeps it secret until the evening. The theme is revealed to everyone the day after the evening (date before today, Danish time), when the evening counts as held. Until then:
   - The API returns `"theme": null, "themeHidden": true` to everyone but the host. The UI shows "Hemmeligt tema".
@@ -64,7 +65,7 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 
 The page has three parts on a very dark green-grey background, never pure black (changed 2026-12-21):
 - **Header:** "Logen" on the left (links home), the member's name on the right. Clicking the name opens a menu with "Profilindstillinger" (see [foundation.md](foundation.md)) and "Log ud" (changed 2026-12-22; "Log ud" was next to the name before). Until the member has entered a name, "Log ud" is there on its own.
-- **The beer pong table:** the photos in the cups, and at the near end two cards: the next evening ("Næste aften") with season, date, host and theme ("Hemmeligt tema" with a lock while it is secret), and the current season's host rotation (see [host-rotation.md](host-rotation.md)) (changed 2026-12-22). "Ny aften" is a floating button in the bottom right corner while the "Aftener" tab is selected (changed 2026-12-21).
+- **The beer pong table:** the photos in the cups, and at the near end two cards: the next evening ("Næste aften") with season, date, host and theme ("Hemmeligt tema" with a lock while it is secret) and who is coming (see [rsvp.md](rsvp.md)), and the current season's host rotation (see [host-rotation.md](host-rotation.md)) (changed 2026-12-22). "Ny aften" is a floating button in the bottom right corner while the "Aftener" tab is selected (changed 2026-12-21).
 - **Below the table:** a plain dark card with light text, with the tabs across the top and the evenings grouped by season.
 - **Popup:** clicking an evening (the "Næste aften" card or a row) opens it in a popup (a plain dark card), and editing happens in the same popup. "Ny aften" opens the create form in a popup too. It has "Aftener" and the heading above a line, and closes with a cross in the corner (named "Luk" for screen readers), Escape or a click outside it, and the lists stay behind it.
 
@@ -82,7 +83,7 @@ The header and table stay in place when moving between the pages below, so the p
 Routing is a small hand-rolled router on the History API (no new package). `staticwebapp.config.json` sends unknown paths to `index.html`, so deep links work in Azure.
 
 - **Home / Evenings:** the next evening highlighted on the table ("Næste aften"). Below the table, under the heading "Aftener" and the number of seasons ("{n} sæsoner"): all evenings grouped by season, each season in its own box, newest season first, each season expandable and collapsible ("Sæson {n}", "{x} aftener"). The current season starts expanded, the others collapsed. Within a season, the latest evening is at the top, and upcoming ones are marked "Kommende". Each evening is one row that links to its page: a short date ("20. feb." with the year below) on the left, and the theme with the host below it right beside the date. The next evening is the first evening from today onwards. No evenings: "Ingen aftener endnu."
-- **Evening popup:** date, season, theme, host and the buttons "Rediger" (edit) and "Slet" (delete). "Slet" is only shown for evenings from today onwards. Deleting requires confirmation, which takes over the popup and names the evening ("Slet aftenen?", "Ja, slet" / "Fortryd").
+- **Evening popup:** date, season, theme, host, who is coming (see [rsvp.md](rsvp.md)) and the buttons "Rediger" (edit) and "Slet" (delete). "Slet" is only shown for evenings from today onwards. Deleting requires confirmation, which takes over the popup and names the evening ("Slet aftenen?", "Ja, slet" / "Fortryd").
 - **Create / edit:** a form with date (date picker), host (dropdown with names) season and theme ("Dato", "Vært", "Sæson", "Tema"), "Gem" and "Fortryd". Both close the popup when editing; "Gem" on a new evening shows it in the popup. Error messages are shown next to the fields: "Vælg en dato.", "Vælg en vært.", "Temaet må højst være 100 tegn.". The theme field is only shown to members who may set it; others see "Temaet er hemmeligt, indtil aftenen er holdt.", "Der er allerede en aften den dato."
 - **Sign-in:** defined in [foundation.md](foundation.md). After sign-in, members land on Home / Evenings.
 
@@ -100,7 +101,7 @@ Dates are displayed in Danish, e.g. "lørdag 14. marts 2026". Mobile-friendly, s
 - [x] The site works on mobile.
 
 ## Out of scope (later, see backlog)
-Description and invitation, RSVP, food and drinks, games, photos, notifications, host rotation, multiple hosts per evening.
+Description and invitation, food and drinks, games, photos, notifications, host rotation, multiple hosts per evening.
 
 ## Decided questions
 - Can there be two evenings on the same date? No (decided 2026-12-20).

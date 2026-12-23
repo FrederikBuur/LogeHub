@@ -35,7 +35,24 @@ public sealed class EveningRepository(AppDbContext db)
         }
     }
 
-    /// <summary>Deletes an evening. Returns false if it has jokes, which the foreign key from <c>jokes</c> catches.</summary>
+    /// <summary>
+    /// Saves a tracked evening that has a new date, and clears its answers, since a yes to one date is not a yes to another.
+    /// Returns false, with the answers kept, if another evening has the date.
+    /// </summary>
+    public async Task<bool> SaveWithNewDateAsync(Evening evening, CancellationToken cancellationToken)
+    {
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        if (!await SaveAsync(cancellationToken))
+        {
+            return false;
+        }
+
+        await db.Rsvps.Where(r => r.EveningId == evening.Id).ExecuteDeleteAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return true;
+    }
+
+    /// <summary>Deletes an evening and its answers. Returns false if it has jokes, which the foreign key from <c>jokes</c> catches.</summary>
     public async Task<bool> DeleteAsync(Evening evening, CancellationToken cancellationToken)
     {
         db.Evenings.Remove(evening);

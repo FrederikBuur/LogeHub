@@ -10,7 +10,7 @@ web
 The six members of Logen ("the lodge"), a fixed group of friends: Frederik Buur, Frederik Bæk, Frederik Bøye, Frederik Larsen, Martin Jensen and Andreas Kahlke. They open the site mostly on their phones, often around an evening: before one, to see what is coming, or after one, to look back. Nobody else ever uses it.
 
 ## Product Purpose
-LogeHub is the lodge's shared hub for its evenings. A few times a year a member hosts an evening with food, drinks and games around a theme they pick in advance. The site keeps track of who hosts, when, and the theme, and holds the rules of the games the lodge plays. It will grow features such as RSVP, voting and a leaderboard (see `BACKLOG.md`).
+LogeHub is the lodge's shared hub for its evenings. A few times a year a member hosts an evening with food, drinks and games around a theme they pick in advance. The site keeps track of who hosts, when, and the theme, and holds the rules of the games the lodge plays. Members answer there whether they are coming. It will grow features such as voting and a leaderboard (see `BACKLOG.md`).
 
 Members can sign in, see and edit evenings and events, follow the host rotation, and look up and edit game rules, and add and delete photos. Success for the home page: members see at a glance what is coming and who hosts, and enjoy the photos from previous evenings.
 

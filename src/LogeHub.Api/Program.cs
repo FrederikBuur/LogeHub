@@ -6,6 +6,7 @@ using LogeHub.Api.Features.Me;
 using LogeHub.Api.Features.Members;
 using LogeHub.Api.Features.Photos;
 using LogeHub.Api.Features.Rotation;
+using LogeHub.Api.Features.Rsvps;
 using LogeHub.Api.Shared.Http;
 using LogeHub.Api.Shared.Auth;
 using LogeHub.Api.Shared.Data;
@@ -14,6 +15,7 @@ using LogeHub.Api.Shared.Evenings;
 using LogeHub.Api.Shared.Games;
 using LogeHub.Api.Shared.Jokes;
 using LogeHub.Api.Shared.Members;
+using LogeHub.Api.Shared.Rsvps;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -30,6 +32,7 @@ builder.Services.AddScoped<MemberRepository>();
 builder.Services.AddScoped<EveningRepository>();
 builder.Services.AddScoped<GameRepository>();
 builder.Services.AddScoped<JokeRepository>();
+builder.Services.AddScoped<RsvpRepository>();
 builder.Services.AddHttpClient<IPhotoStorage, SupabasePhotoStorage>();
 
 if (builder.Environment.IsDevelopment())
@@ -55,5 +58,6 @@ app.MapEveningsEndpoints();
 app.MapRotationEndpoints();
 app.MapGamesEndpoints();
 app.MapJokesEndpoints();
+app.MapRsvpsEndpoints();
 
 app.Run();

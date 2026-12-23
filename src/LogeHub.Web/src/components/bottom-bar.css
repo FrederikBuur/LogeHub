@@ -1,6 +1,6 @@
-/* The offer to add a passkey: a bar along the bottom of the screen. */
+/* A bar along the bottom of the screen that asks for something: an answer to an evening, or a passkey. */
 
-.passkey-offer {
+.bottom-bar {
   position: fixed;
   inset: auto 0 0;
   z-index: 11;
@@ -12,37 +12,37 @@
   box-shadow: 0 -0.6rem 1.5rem rgb(0 0 0 / 0.45);
 }
 
-.passkey-offer h2,
-.passkey-offer p {
+.bottom-bar h2,
+.bottom-bar p {
   margin: 0;
 }
 
-.passkey-offer h2 {
+.bottom-bar h2 {
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.passkey-offer-text {
+.bottom-bar-text {
   display: grid;
   gap: 0.25rem;
   justify-items: start;
 }
 
-.passkey-offer-actions {
+.bottom-bar-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
 }
 
-.passkey-offer .pong-button {
+.bottom-bar .pong-button {
   margin: 0;
   padding: 0.65rem 1rem;
 }
 
 @media (min-width: 56rem) {
-  .passkey-offer {
+  .bottom-bar {
     grid-template-columns: 1fr auto;
     align-items: center;
     padding-inline: max(2rem, calc((100vw - 80rem) / 2));

@@ -20,6 +20,8 @@ import { useJokes } from '../jokes/useJokes'
 import { AddPhotosButton } from '../photos/AddPhotosButton'
 import { PhotoGrid } from '../photos/PhotoGrid'
 import { usePhotos } from '../photos/usePhotos'
+import { RsvpReminder } from '../rsvps/RsvpReminder'
+import { useRsvps } from '../rsvps/useRsvps'
 import { MeyerPage } from '../play/MeyerPage'
 import '../play/play.css'
 import { PlayList } from '../play/PlayList'
@@ -36,12 +38,18 @@ import { PhotoTable } from './PhotoTable'
  * Evenings, rules and jokes open in a popup, and Meyer is played on a page of its own, without the table.
  * One button, e.g. "Ny aften", floats in the bottom right corner, following what the board shows.
  * The header and table stay mounted between pages.
- * See docs/features/evenings.md, game-rules.md, playable-games.md, photo-upload.md and jokes.md.
+ * See docs/features/evenings.md, game-rules.md, playable-games.md, photo-upload.md, jokes.md and rsvp.md.
  */
 export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: (me: Me) => void; onSignOut: () => void }) {
   const [profileOpen, setProfileOpen] = useState(false)
   const route = useRoute()
-  const { overview, reload } = useOverview()
+  const { overview, reload: reloadOverview } = useOverview()
+  const { rsvps, reload: reloadRsvps } = useRsvps()
+  // Who is coming follows the evenings: their dates, their hosts and which ones there are.
+  const reload = () => {
+    reloadOverview()
+    reloadRsvps()
+  }
   const { games, reload: reloadGames } = useGames()
   const { jokes, reload: reloadJokes } = useJokes()
   const { photos, upload, add: addPhotos, remove: removePhoto } = usePhotos()
@@ -80,15 +88,24 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
 
   let dialog: { key: string; content: ReactNode } | null = null
   if (route.page === 'new-evening') {
-    dialog = { key: 'new', content: <EveningForm meId={me.id} overview={overview} onChanged={reload} /> }
+    dialog = { key: 'new', content: <EveningForm meId={me.id} overview={overview} rsvps={rsvps} onChanged={reload} /> }
   } else if (route.page === 'evening' || route.page === 'edit-evening') {
     dialog = {
       key: route.id,
       content:
         route.page === 'edit-evening' ? (
-          <EveningForm key="edit" id={route.id} meId={me.id} overview={overview} onChanged={reload} />
+          <EveningForm key="edit" id={route.id} meId={me.id} overview={overview} rsvps={rsvps} onChanged={reload} />
         ) : (
-          <EveningPage key="view" id={route.id} overview={overview} jokes={jokes} onChanged={reload} />
+          <EveningPage
+            key="view"
+            id={route.id}
+            meId={me.id}
+            overview={overview}
+            jokes={jokes}
+            rsvps={rsvps}
+            onChanged={reload}
+            onAnswered={reloadRsvps}
+          />
         ),
     }
   } else if (route.page === 'new-game') {
@@ -129,7 +146,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
         initialName={me.name ?? ''}
         onSaved={(updated) => {
           onMeChanged(updated)
-          // The evenings, the rotation and the jokes show the name too.
+          // The evenings, the rotation, the answers and the jokes show the name too.
           reload()
           reloadJokes()
           setProfileOpen(false)
@@ -152,10 +169,10 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
     <PhotoTable
       photos={photos}
       header={header}
-      nearEnd={<TableOverview overview={overview} />}
+      nearEnd={<TableOverview overview={overview} rsvps={rsvps} meId={me.id} />}
       below={
         <section className="pong-board" aria-label={onPlay || onGames ? 'Spil' : onMemories ? 'Minder' : 'Aftener'}>
-          <PasskeyOffer />
+          <RsvpReminder meId={me.id} overview={overview} rsvps={rsvps} onChanged={reload} otherwise={<PasskeyOffer />} />
           {route.page !== 'not-found' && (
             <div className="board-tabs">
               <nav className="board-tabs-links" aria-label="Sider">

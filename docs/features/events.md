@@ -68,7 +68,7 @@ UI text is in Danish. Events use the same routes and popup as evenings.
 
 ## Out of scope
 - Events that repeat automatically.
-- RSVP, descriptions and practical info (see the backlog).
+- Descriptions and practical info (see the backlog). RSVP came later, see [rsvp.md](rsvp.md).
 - Changing an evening into an event, or the other way around.
 
 ## Decided questions
