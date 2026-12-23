@@ -119,7 +119,7 @@ Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
 - Authentication → URL Configuration: Site URL and redirect URL set to the web URL.
 - Authentication → Passkeys: enabled, with display name `Logen`, relying party ID set to the web URL without `https://`, and origin set to the web URL. Changing the relying party ID makes every existing passkey unusable.
 - Authentication → Emails → SMTP Settings: Gmail SMTP (`smtp.gmail.com`, port 587, the Gmail address as user and sender, a Google app password).
-- Authentication → Emails → Templates: paste the subject from `supabase/config.jsonc` and the HTML from `supabase/templates/` into "Invite user" (`invite.html`) and "Magic link or OTP" (`magic_link.html`). Repeat this when a template changes; it is not deployed automatically. The emails say the link works for one hour, which is Supabase's default email link expiry.
+- Authentication → Emails → Templates: paste the subject from `supabase/config.jsonc` and the HTML from `supabase/templates/` into "Invite user" (`invite.html`) and "Magic link or OTP" (`magic_link.html`). Repeat this when a template changes; it is not deployed automatically. Supabase can take up to 10 minutes to use the change. The pictures come from the web app (`public/email/`), so deploy new ones first. The emails say the link works for one hour, which is Supabase's default email link expiry.
 - Authentication → Users → Invite user: invite the members.
 - Storage → New bucket: `photos`, **not** public. Members add the photos on the site.
 
