@@ -9,6 +9,7 @@ const NAMES = {
   floor: '--floor',
   card: '--card',
   upcoming: '--upcoming',
+  event: '--event',
   white: '--on-color',
 }
 
