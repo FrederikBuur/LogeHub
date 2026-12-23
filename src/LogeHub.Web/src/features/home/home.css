@@ -20,6 +20,12 @@
   }
 }
 
+/* After the hover, so a press shows with a mouse too. */
+.pong-cup:not(:disabled):active {
+  transform: scale(0.97);
+  transition-duration: 0.16s;
+}
+
 .pong-cup-photo {
   position: absolute;
   inset: 0;
@@ -62,7 +68,8 @@
     animation: none;
   }
 
-  .pong-cup:not(:disabled):hover {
+  .pong-cup:not(:disabled):hover,
+  .pong-cup:not(:disabled):active {
     transform: none;
   }
 }

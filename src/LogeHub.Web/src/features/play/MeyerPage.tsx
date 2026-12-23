@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import { getMembers, type Member } from '../../api/members'
+import { useRef, useState } from 'react'
+import type { Member } from '../../api/members'
 import { Waiting } from '../../components/Waiting'
 import { Link, paths } from '../../lib/router'
 import { EveningDialog } from '../evenings/EveningDialog'
+import type { Members } from '../evenings/useMembers'
 import { Dice } from './Dice'
 import {
   addRoll,
@@ -63,13 +64,13 @@ function effectOf(roll: Roll): EffectKind | null {
 
 const shotsText = (shots: number) => `${shots} shot${shots === 1 ? '' : 's'}`
 
-type Props = { game: MeyerGame | null; onChange: (game: MeyerGame | null) => void }
+type Props = { game: MeyerGame | null; members: Members; onChange: (game: MeyerGame | null) => void }
 
 /** Meyer with open dice, on its own page: one screen that the players share. See docs/features/playable-games.md. */
-export function MeyerPage({ game, onChange }: Props) {
+export function MeyerPage({ game, members, onChange }: Props) {
   const [ending, setEnding] = useState(false)
 
-  if (!game) return <PlayerPicker onStart={(players) => onChange(newGame(players))} />
+  if (!game) return <PlayerPicker members={members} onStart={(players) => onChange(newGame(players))} />
 
   return (
     <>
@@ -103,20 +104,9 @@ export function MeyerPage({ game, onChange }: Props) {
   )
 }
 
-function PlayerPicker({ onStart }: { onStart: (players: MeyerPlayer[]) => void }) {
-  const [members, setMembers] = useState<Member[] | 'loading' | 'error'>('loading')
+function PlayerPicker({ members, onStart }: { members: Members; onStart: (players: MeyerPlayer[]) => void }) {
   /** In the order they were tapped, which is the turn order. */
   const [picked, setPicked] = useState<MeyerPlayer[]>([])
-
-  useEffect(() => {
-    let cancelled = false
-    getMembers()
-      .then((list) => !cancelled && setMembers(list))
-      .catch(() => !cancelled && setMembers('error'))
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   const toggle = ({ id, name }: Member) =>
     setPicked((current) => (current.some((p) => p.id === id) ? current.filter((p) => p.id !== id) : [...current, { id, name }]))
@@ -129,15 +119,15 @@ function PlayerPicker({ onStart }: { onStart: (players: MeyerPlayer[]) => void }
         </Link>
       </div>
       <h1 className="pong-title">Psyko Majer</h1>
-      {members === 'loading' ? (
+      {members.status === 'loading' ? (
         <Waiting text="Henter spillere…" />
-      ) : members === 'error' ? (
+      ) : members.status === 'error' ? (
         <p className="pong-lead">Spillerne kunne ikke hentes.</p>
       ) : (
         <>
           <p className="dialog-text">Hvem er med? Vælg i den rækkefølge, I sidder. Den første starter.</p>
           <ul className="meyer-players">
-            {members.map((member) => {
+            {members.members.map((member) => {
               const place = picked.findIndex((p) => p.id === member.id)
               return (
                 <li key={member.id}>

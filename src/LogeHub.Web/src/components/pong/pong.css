@@ -289,7 +289,7 @@
   cursor: pointer;
   transition:
     background-color 0.15s ease-out,
-    transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.16s var(--ease-out);
 }
 
 .pong-button:hover:not(:disabled) {
@@ -297,7 +297,7 @@
 }
 
 .pong-button:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.97);
 }
 
 /* Busy, e.g. "Sender…": still readable, just not clickable. */

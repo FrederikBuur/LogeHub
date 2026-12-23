@@ -1,7 +1,7 @@
 import { themeLabel } from '../../api/evenings'
 import { Waiting } from '../../components/Waiting'
 import { ArrowIcon, LockIcon } from '../../components/icons'
-import { formatDanishDate, todayInDenmark } from '../../lib/dates'
+import { formatNextDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, paths } from '../../lib/router'
 import { isComing, membersFor, type Rsvps } from '../rsvps/useRsvps'
 import { RotationStatus } from './RotationStatus'
@@ -31,7 +31,7 @@ export function TableOverview({ overview, rsvps, meId }: { overview: Overview; r
             <h1 className="evening-next-heading">{next.type === 'event' ? 'Næste arrangement' : 'Næste aften'}</h1>
             {next.type === 'evening' && <span>Sæson {next.season}</span>}
           </span>
-          <span className="evening-next-date">{formatDanishDate(next.date)}</span>
+          <span className="evening-next-date">{formatNextDanishDate(next.date)}</span>
           <span className="evening-host">{next.type === 'event' ? next.name : `Vært: ${next.host.name}`}</span>
           <span className="evening-next-bottom">
             {next.type === 'event' ? (

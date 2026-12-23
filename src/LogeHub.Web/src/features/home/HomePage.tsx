@@ -8,6 +8,7 @@ import { EveningLists } from '../evenings/EveningLists'
 import { EveningPage } from '../evenings/EveningPage'
 import '../evenings/evenings.css'
 import { TableOverview } from '../evenings/TableOverview'
+import { useMembers } from '../evenings/useMembers'
 import { useOverview } from '../evenings/useOverview'
 import { EditGameForm, GameForm } from '../games/GameForm'
 import { GameList } from '../games/GameList'
@@ -45,6 +46,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
   const route = useRoute()
   const { overview, reload: reloadOverview } = useOverview()
   const { rsvps, reload: reloadRsvps } = useRsvps()
+  const { members, reload: reloadMembers } = useMembers()
   // Who is coming follows the evenings: their dates, their hosts and which ones there are.
   const reload = () => {
     reloadOverview()
@@ -88,13 +90,21 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
 
   let dialog: { key: string; content: ReactNode } | null = null
   if (route.page === 'new-evening') {
-    dialog = { key: 'new', content: <EveningForm meId={me.id} overview={overview} rsvps={rsvps} onChanged={reload} /> }
+    dialog = { key: 'new', content: <EveningForm meId={me.id} members={members} overview={overview} rsvps={rsvps} onChanged={reload} /> }
   } else if (route.page === 'evening' || route.page === 'edit-evening') {
     dialog = {
       key: route.id,
       content:
         route.page === 'edit-evening' ? (
-          <EveningForm key="edit" id={route.id} meId={me.id} overview={overview} rsvps={rsvps} onChanged={reload} />
+          <EveningForm
+            key="edit"
+            id={route.id}
+            meId={me.id}
+            members={members}
+            overview={overview}
+            rsvps={rsvps}
+            onChanged={reload}
+          />
         ) : (
           <EveningPage
             key="view"
@@ -128,6 +138,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
           id={route.page === 'edit-joke' ? route.id : undefined}
           eveningId={route.page === 'new-joke' ? route.eveningId : undefined}
           jokes={jokes}
+          members={members}
           overview={overview}
           backHref={jokeBackHref}
           onChanged={reloadJokes}
@@ -146,8 +157,9 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
         initialName={me.name ?? ''}
         onSaved={(updated) => {
           onMeChanged(updated)
-          // The evenings, the rotation, the answers and the jokes show the name too.
+          // The evenings, the rotation, the answers, the jokes and the forms show the name too.
           reload()
+          reloadMembers()
           reloadJokes()
           setProfileOpen(false)
         }}
@@ -159,7 +171,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
     return (
       <main className="pong-floor pong-floor-page">
         {header}
-        <MeyerPage game={meyer} onChange={setMeyer} />
+        <MeyerPage game={meyer} members={members} onChange={setMeyer} />
         {profileDialog}
       </main>
     )

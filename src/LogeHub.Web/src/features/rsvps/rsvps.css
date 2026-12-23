@@ -65,6 +65,13 @@
   border: 1px solid var(--cream);
   border-radius: 0.6rem;
   font-weight: 600;
+  transition: transform 0.16s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rsvp-answers button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 }
 
 .rsvp-yes {

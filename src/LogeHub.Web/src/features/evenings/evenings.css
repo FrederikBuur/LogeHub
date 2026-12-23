@@ -58,6 +58,15 @@ a.pong-link {
   }
 }
 
+.evening-next-card:active {
+  transform: scale(0.97);
+}
+
+.evening-row:active,
+.evening-season-summary:active {
+  background: var(--line);
+}
+
 .evening-next-card:focus-visible,
 .evening-row:focus-visible {
   outline: 3px solid var(--ink);
@@ -228,6 +237,16 @@ a.pong-link {
   translate: 0 calc(var(--bottom-bar-height, 0px) * -1);
 }
 
+/* Moves up together with the bar. */
+@media (prefers-reduced-motion: no-preference) {
+  .pong-button.board-add {
+    transition:
+      background-color 0.15s ease-out,
+      transform 0.16s var(--ease-out),
+      translate 0.3s var(--ease-out);
+  }
+}
+
 /* Room below the board, so the button and the passkey offer never cover the last row. */
 .pong-floor-page:has(.board-add, .bottom-bar) {
   padding-bottom: calc(5.5rem + var(--bottom-bar-height, 0px));
@@ -274,7 +293,7 @@ a.pong-link {
   color: var(--on-color);
   line-height: 1.3;
   text-decoration: none;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.16s var(--ease-out);
 }
 
 .evening-next-top,
@@ -316,7 +335,8 @@ a.pong-link {
 
 @media (prefers-reduced-motion: reduce) {
   .evening-next-card,
-  .evening-next-card:hover {
+  .evening-next-card:hover,
+  .evening-next-card:active {
     transition: none;
     transform: none;
   }

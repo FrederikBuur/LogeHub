@@ -8,6 +8,13 @@ const danishLong = new Intl.DateTimeFormat('da-DK', {
   timeZone: 'UTC',
 })
 
+const danishLongNoYear = new Intl.DateTimeFormat('da-DK', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+})
+
 const danishShort = new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 
 function toUtcDate(date: string) {
@@ -15,12 +22,21 @@ function toUtcDate(date: string) {
   return new Date(Date.UTC(year, month - 1, day))
 }
 
-/** E.g. "lørdag 14. marts 2026". Danish formatting says "lørdag den 14. marts"; we leave out "den". */
-export function formatDanishDate(date: string) {
-  return danishLong
+/** Danish formatting says "lørdag den 14. marts"; we leave out "den". */
+const formatWithoutDen = (format: Intl.DateTimeFormat, date: string) =>
+  format
     .formatToParts(toUtcDate(date))
     .map((part) => (part.type === 'literal' && part.value.trim() === 'den' ? ' ' : part.value))
     .join('')
+
+/** E.g. "lørdag 14. marts 2026". */
+export const formatDanishDate = (date: string) => formatWithoutDen(danishLong, date)
+
+/** E.g. "lørdag 14. marts", for a date ahead. With the year when it is a year or more away. */
+export function formatNextDanishDate(date: string) {
+  const today = todayInDenmark()
+  const inAYear = `${Number(today.slice(0, 4)) + 1}${today.slice(4)}`
+  return formatWithoutDen(date < inAYear ? danishLongNoYear : danishLong, date)
 }
 
 /** E.g. "14. mar.", for the rows in the list. The year goes on its own line. */

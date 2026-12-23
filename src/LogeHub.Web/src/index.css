@@ -34,6 +34,9 @@
   --upcoming: #7fd394;
   --event: #f2ab5c;
 
+  /* How things come in and respond to a press: fast at first, then settling. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   color: var(--card-ink);
@@ -42,6 +45,17 @@
   -webkit-text-size-adjust: 100%;
   /* The flash on a tapped or held link or button; the browser's own is blue on Android. */
   -webkit-tap-highlight-color: color-mix(in srgb, var(--wood-light) 35%, transparent);
+}
+
+/* Keeps the scrollbar's room while a popup locks the page, so nothing moves sideways. Not on Meyer's page:
+   its effects fill the whole screen. */
+:root:has(.pong-board) {
+  scrollbar-gutter: stable;
+}
+
+/* The page stays put behind an open popup. */
+:root:has(dialog:modal) {
+  overflow: hidden;
 }
 
 * {
@@ -72,4 +86,32 @@ button:disabled {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* Popups fade in and grow a little. They close at once. */
+dialog {
+  transition: opacity 0.2s var(--ease-out);
+}
+
+dialog::backdrop {
+  transition: opacity 0.2s var(--ease-out);
+}
+
+@starting-style {
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transition-property: opacity, transform;
+  }
+
+  @starting-style {
+    dialog[open] {
+      transform: scale(0.96);
+    }
+  }
 }

@@ -1,13 +1,14 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
 import { themeLabel, type Evening } from '../../api/evenings'
 import { createJoke, deleteJoke, updateJoke, type Joke } from '../../api/jokes'
-import { getMembers, type Member } from '../../api/members'
+import type { Member } from '../../api/members'
 import { ChevronIcon } from '../../components/icons'
 import { Waiting } from '../../components/Waiting'
 import { formatShortDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, navigate } from '../../lib/router'
 import { ConfirmDelete, DialogHeader } from '../evenings/EveningDialog'
+import type { Members } from '../evenings/useMembers'
 import type { Overview } from '../evenings/useOverview'
 import './jokes.css'
 import type { Jokes } from './useJokes'
@@ -30,6 +31,7 @@ type Props = {
   /** The evening or event to select for a new joke. Left out, it is the latest held. */
   eveningId?: string
   jokes: Jokes
+  members: Members
   overview: Overview
   /** Where to go afterwards. */
   backHref: string
@@ -37,23 +39,11 @@ type Props = {
 }
 
 /** In the popup: create a joke, or edit or delete one when `id` is given. */
-export function JokeForm({ id, eveningId, jokes, overview, backHref, onChanged }: Props) {
-  const [members, setMembers] = useState<Member[] | 'error' | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    getMembers()
-      .then((m) => !cancelled && setMembers(m))
-      .catch(() => !cancelled && setMembers('error'))
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  if (overview.status === 'error' || members === 'error' || (id && jokes.status === 'error')) {
+export function JokeForm({ id, eveningId, jokes, members, overview, backHref, onChanged }: Props) {
+  if (overview.status === 'error' || members.status === 'error' || (id && jokes.status === 'error')) {
     return <h1 className="pong-title">Noget gik galt. Prøv igen.</h1>
   }
-  if (overview.status === 'loading' || members === null || (id && jokes.status === 'loading')) return <Waiting />
+  if (overview.status === 'loading' || members.status === 'loading' || (id && jokes.status === 'loading')) return <Waiting />
 
   const joke = id && jokes.status === 'loaded' ? jokes.jokes.find((j) => j.id === id) : undefined
   if (id && !joke) return <h1 className="pong-title">Joken findes ikke.</h1>
@@ -63,7 +53,14 @@ export function JokeForm({ id, eveningId, jokes, overview, backHref, onChanged }
   const evenings = overview.evenings.filter((e) => e.date <= today || e.id === joke?.eveningId).reverse()
 
   return (
-    <Fields joke={joke} eveningId={eveningId} evenings={evenings} members={members} backHref={backHref} onChanged={onChanged} />
+    <Fields
+      joke={joke}
+      eveningId={eveningId}
+      evenings={evenings}
+      members={members.members}
+      backHref={backHref}
+      onChanged={onChanged}
+    />
   )
 }
 
