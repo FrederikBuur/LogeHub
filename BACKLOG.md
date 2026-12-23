@@ -6,13 +6,13 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 ## 🔨 In progress
 - **Foundation:** project skeleton (API, web, tests), Supabase magic link sign-in, member check and deployment to Azure.
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
+- **RSVP:** members answer whether they are coming to an upcoming evening or event. Spec awaiting approval: [docs/features/rsvp.md](docs/features/rsvp.md)
 
 ## 📋 Next
 Pick the next feature from the ideas below.
 
 ## 💡 Ideas
 - **Voting:** best evening, food and game of the year
-- **RSVP:** who is coming to the evening?
 - **Invitation:** the host's description, dress code and practical info
 - **Theme archive:** all past themes, so nobody repeats one
 - **Games and activities:** which games were played, and who won?
