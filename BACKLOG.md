@@ -8,6 +8,7 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 - **Photo browsing:** swipe from one large photo to the next, and small versions of the photos so "Billeder" and the cups load faster. Spec: [docs/features/photo-browsing.md](docs/features/photo-browsing.md) Built, waiting for a try on a real phone.
 - **Side-runner:** "Hjem fra Logen", a single-player game where the pong ball rolls home from an evening, with a highscore list shared by all members. Spec: [docs/features/side-runner.md](docs/features/side-runner.md) Built, waiting for a try on a real phone.
+- **Grappling hook game:** "ThaiTanic", a single-player game based on the past theme, where a passenger full of chili swings over a sinking ship looking for ice cream but finds only milk and creme fraiche, with the shared highscores. Spec: [docs/features/grappling-hook.md](docs/features/grappling-hook.md) Built, waiting for a try on a real phone.
 
 ## 📋 Next
 Pick the next feature from the ideas below.

@@ -69,6 +69,18 @@ public sealed class HighscoresEndpointsTests(ApiFactory api)
         Assert.DoesNotContain(withoutId, ids);
     }
 
+    [Fact]
+    public async Task Set_InOneGame_LeavesTheRecordInAnotherAlone()
+    {
+        var (memberId, client) = await api.CreateMemberAsync("Frederik Buur", _ct);
+        await SetAsync(client, 300);
+
+        var response = await client.PutAsJsonAsync("/api/highscores/hook", new { score = 120 }, _ct);
+
+        Assert.Equal(120, Assert.Single(await ReadAsync(response), h => h.Member.Id == memberId).Score);
+        Assert.Equal(300, Assert.Single(await GetAsync(client), h => h.Member.Id == memberId).Score);
+    }
+
     [Theory]
     [InlineData("{}", "required")]
     [InlineData("""{ "score": 0 }""", "min")]

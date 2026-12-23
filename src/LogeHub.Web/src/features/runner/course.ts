@@ -1,3 +1,5 @@
+import { randomFrom } from '../highscores/random'
+
 /**
  * The course of "Hjem fra Logen": what stands on the tables, made up as the ball rolls.
  * Distances are in metres. The same seed always gives the same course. See docs/features/side-runner.md.
@@ -61,17 +63,6 @@ export function bounceY(bouncer: Obstacle & { kind: 'bouncer' }, ballX: number) 
   const bounces = (bouncer.x - ballX) / (BOUNCE_SECONDS * speedAt(bouncer.x)) + (bouncer.high ? 0.5 : 0)
   const part = bounces - Math.floor(bounces)
   return BOUNCE_HEIGHT * 4 * part * (1 - part)
-}
-
-/** A small random number generator (mulberry32), since Math.random cannot be given a seed. */
-function randomFrom(seed: number) {
-  let state = seed
-  return () => {
-    state = (state + 0x6d2b79f5) | 0
-    let t = Math.imul(state ^ (state >>> 15), 1 | state)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32
-  }
 }
 
 export type Course = {

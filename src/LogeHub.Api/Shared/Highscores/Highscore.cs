@@ -26,5 +26,8 @@ public static class HighscoreGames
     /// <summary>"Hjem fra Logen". The score is the distance in metres.</summary>
     public const string Runner = "runner";
 
-    public static bool Exists(string game) => game is Runner;
+    /// <summary>"ThaiTanic". The score is the distance in metres.</summary>
+    public const string Hook = "hook";
+
+    public static bool Exists(string game) => game is Runner or Hook;
 }

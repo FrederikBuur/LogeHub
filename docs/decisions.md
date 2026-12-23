@@ -80,6 +80,7 @@ Format: **Decision** (date). Reason. Link to details, if any.
 - **The side-runner runs in the browser, and its scores are trusted** (2026-12-23). The game has to react at once, so its rules are in the frontend, like Meyer's. The API only keeps each member's best score. Checking a score would mean replaying the run on the server, which is not worth it for six friends. See [side-runner.md](features/side-runner.md).
 - **The score is the distance only** (2026-12-23). Points for pick-ups would mean the longest run is not always the best, and the flags on the course would not match the list.
 - **One `highscores` table for all games** (2026-12-23). A `game` column saves a table for each new highscore game.
+- **The two highscore games share one page component** (2026-12-23). The controls, the pause, the frame loop and the records are the same, so a game only brings its own rules and drawing. See [grappling-hook.md](features/grappling-hook.md).
 
 ## Jokes
 

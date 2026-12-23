@@ -1,3 +1,4 @@
+import { STEP } from '../highscores/step'
 import {
   BALL_RADIUS,
   CRATE_HEIGHT,
@@ -16,8 +17,6 @@ import {
  * The ball's movement and collisions, without drawing. Moves in fixed steps, so the game is the same on every screen.
  * Distances are in metres and times in seconds. See docs/features/side-runner.md.
  */
-
-export const STEP = 1 / 120
 
 /** Slightly smaller than it looks, so a near miss is a miss. */
 const HIT_RADIUS = 0.32

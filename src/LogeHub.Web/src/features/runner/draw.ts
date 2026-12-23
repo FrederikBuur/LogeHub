@@ -1,3 +1,8 @@
+import { circle } from '../highscores/circle'
+import { drawFlags } from '../highscores/flags'
+import type { Scene } from '../highscores/HighscoreGamePage'
+import type { Palette } from '../highscores/palette'
+import { variation } from '../highscores/random'
 import {
   BALL_RADIUS,
   bounceY,
@@ -9,6 +14,7 @@ import {
   LAMP_BOTTOM,
   LAMP_WIDTH,
   oncomingX,
+  speedAt,
   type Obstacle,
 } from './course'
 import { hop, isSticky, type Run } from './runner'
@@ -25,55 +31,12 @@ const LEG_EVERY = 6
 /** The string of lights, from the top: below the distance and the record. */
 const LIGHTS_AT = 1.5
 
-const FLAG_LOWEST = 3
-const FLAG_LEVEL = 0.62
-const FLAG_LEVELS = 6
-const FLAG_FONT = 0.42
-
-export type Flag = { x: number; name: string; own: boolean }
-
-type Palette = Record<
-  'wood' | 'woodLight' | 'green' | 'cupRed' | 'cupRedDark' | 'paint' | 'cream' | 'floor' | 'card' | 'upcoming' | 'event' | 'white',
-  string
->
-
-/** The colours from index.css. */
-export function readPalette(element: Element): Palette {
-  const style = getComputedStyle(element)
-  const color = (name: string) => style.getPropertyValue(name).trim()
-  return {
-    wood: color('--wood'),
-    woodLight: color('--wood-light'),
-    green: color('--green'),
-    cupRed: color('--cup-red'),
-    cupRedDark: color('--cup-red-dark'),
-    paint: color('--paint'),
-    cream: color('--cream'),
-    floor: color('--floor'),
-    card: color('--card'),
-    upcoming: color('--upcoming'),
-    event: color('--event'),
-    white: color('--on-color'),
-  }
-}
-
-type Scene = {
-  run: Run
-  /** The time since the last step, so movement is smooth on screens that do not match the steps. */
-  ahead: number
-  speed: number
-  flags: Flag[]
-  palette: Palette
-  /** False when the device asks for reduced motion: the background then stands still. */
-  movingBackground: boolean
-}
-
 /** Draws one frame. The canvas is `width` by `height` CSS pixels. */
-export function draw(ctx: CanvasRenderingContext2D, width: number, height: number, scene: Scene) {
+export function draw(ctx: CanvasRenderingContext2D, width: number, height: number, scene: Scene<Run>) {
   const { run, palette } = scene
   const scale = width / VIEW_WIDTH
   const viewHeight = height / scale
-  const ballX = run.crash ? run.x : run.x + scene.speed * scene.ahead
+  const ballX = run.crash ? run.x : run.x + speedAt(run.x) * scene.ahead
   const left = ballX - BALL_AT
   const right = left + VIEW_WIDTH
 
@@ -153,18 +116,6 @@ function drawRoom(ctx: CanvasRenderingContext2D, viewHeight: number, left: numbe
       ctx.globalAlpha = 1
     }
   }
-}
-
-/** The same number between 0 and 1 for the same `n`, so the houses keep their looks. */
-function variation(n: number) {
-  const value = Math.sin(n * 127.1) * 43758.5453
-  return value - Math.floor(value)
-}
-
-function circle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) {
-  ctx.beginPath()
-  ctx.arc(x, y, radius, 0, Math.PI * 2)
-  ctx.fill()
 }
 
 function drawTables(ctx: CanvasRenderingContext2D, seen: Obstacle[], left: number, right: number, palette: Palette) {
@@ -306,27 +257,6 @@ function drawDie(ctx: CanvasRenderingContext2D, die: Obstacle, ballX: number, pa
   ctx.fillStyle = palette.paint
   for (const [px, py] of PIPS[Math.floor(variation(die.x) * 6)]) circle(ctx, px * 0.24, py * 0.24, 0.085)
   ctx.restore()
-}
-
-function drawFlags(ctx: CanvasRenderingContext2D, flags: Flag[], left: number, right: number, palette: Palette) {
-  ctx.font = `600 ${FLAG_FONT}px Jost, system-ui, sans-serif`
-  ctx.textBaseline = 'middle'
-  // Each flag takes the lowest height where it does not cover the ones before it.
-  const taken: number[] = []
-  for (const { x, name, own } of [...flags].sort((a, b) => a.x - b.x)) {
-    const width = ctx.measureText(name).width + 0.4
-    let level = 0
-    while (level < FLAG_LEVELS - 1 && (taken[level] ?? -Infinity) > x) level++
-    taken[level] = x + width + 0.1
-    if (x > right || x + width < left) continue
-
-    const y = -(FLAG_LOWEST + level * FLAG_LEVEL)
-    ctx.fillStyle = own ? palette.upcoming : palette.cream
-    ctx.fillRect(x - 0.04, y - 0.05, 0.08, -y + 0.05)
-    ctx.fillRect(x, y - 0.05, width, FLAG_LEVEL - 0.06)
-    ctx.fillStyle = palette.paint
-    ctx.fillText(name, x + 0.2, y + 0.24)
-  }
 }
 
 function drawBall(ctx: CanvasRenderingContext2D, x: number, y: number, color: string, sticky: boolean) {
