@@ -17,3 +17,4 @@ The skills in this folder are copied from public repositories and pinned to the 
 - **webapp-testing** needs Python and the `playwright` Python package (`pip install playwright`, then `playwright install chromium`).
 - **azure-static-web-apps** looks things up in the Microsoft Learn docs, so it needs network access.
 - **ponytail** is copied as skills only. The upstream plugin's hooks and status line are not included.
+- **emil** (Emil Kowalski's UI and animation skills) is not in this folder. It is a plugin, enabled in `.claude/settings.json` and not pinned to a commit.
