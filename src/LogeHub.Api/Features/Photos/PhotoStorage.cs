@@ -2,7 +2,8 @@ using System.Net.Http.Headers;
 
 namespace LogeHub.Api.Features.Photos;
 
-public sealed record Photo(string Name, string Url);
+/// <param name="SmallUrl">The small version for the grid and the cups, or null when there is none yet.</param>
+public sealed record Photo(string Name, string Url, string? SmallUrl = null);
 
 /// <summary>
 /// The photos for the home page. An interface because it wraps an external service
@@ -16,7 +17,13 @@ public interface IPhotoStorage
     /// <summary>Stores a JPEG at the root of the bucket and returns it with a signed URL.</summary>
     Task<Photo> AddPhotoAsync(string name, byte[] jpeg, TimeSpan urlLifetime, CancellationToken cancellationToken);
 
-    /// <summary>Deletes a photo for good. Returns false if there is no photo with that name.</summary>
+    /// <summary>
+    /// Stores the small version of a photo, replacing the one that may be there, and returns its signed URL.
+    /// Returns null if there is no photo with that name.
+    /// </summary>
+    Task<string?> SaveSmallPhotoAsync(string name, byte[] jpeg, TimeSpan urlLifetime, CancellationToken cancellationToken);
+
+    /// <summary>Deletes a photo and its small version for good. Returns false if there is no photo with that name.</summary>
     Task<bool> DeletePhotoAsync(string name, CancellationToken cancellationToken);
 }
 
@@ -28,6 +35,9 @@ public interface IPhotoStorage
 public sealed class SupabasePhotoStorage(HttpClient client, IConfiguration configuration) : IPhotoStorage
 {
     public const string Bucket = "photos";
+
+    /// <summary>The small versions have the names of their photos. Listing the root of the bucket leaves this folder out.</summary>
+    private const string SmallFolder = "small/";
 
     // A bucket of about 50 photos is listed in one call.
     private const int ListLimit = 1000;
@@ -52,50 +62,70 @@ public sealed class SupabasePhotoStorage(HttpClient client, IConfiguration confi
             .Select(o => o.Name)
             .ToList();
 
-        return await SignAsync(names, urlLifetime, cancellationToken);
+        // Small versions that do not exist come back without a URL, so there is no need to list them first.
+        var urls = await SignAsync([.. names, .. names.Select(name => SmallFolder + name)], urlLifetime, cancellationToken);
+        return names
+            .Where(urls.ContainsKey)
+            .Select(name => new Photo(name, urls[name], urls.GetValueOrDefault(SmallFolder + name)))
+            .ToList();
     }
 
     public async Task<Photo> AddPhotoAsync(string name, byte[] jpeg, TimeSpan urlLifetime, CancellationToken cancellationToken)
     {
-        var content = new ByteArrayContent(jpeg);
-        content.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
-        using var response = await SendAsync(
-            HttpMethod.Post, $"{StorageUrl()}/object/{Bucket}/{Uri.EscapeDataString(name)}", content, cancellationToken);
+        await UploadAsync(Uri.EscapeDataString(name), jpeg, replace: false, cancellationToken);
+        var urls = await SignAsync([name], urlLifetime, cancellationToken);
+        return new Photo(name, urls[name]);
+    }
 
-        return (await SignAsync([name], urlLifetime, cancellationToken)).Single();
+    public async Task<string?> SaveSmallPhotoAsync(
+        string name, byte[] jpeg, TimeSpan urlLifetime, CancellationToken cancellationToken)
+    {
+        var photo = await SignAsync([name], urlLifetime, cancellationToken);
+        if (!photo.ContainsKey(name))
+        {
+            return null;
+        }
+
+        await UploadAsync(SmallFolder + Uri.EscapeDataString(name), jpeg, replace: true, cancellationToken);
+        var urls = await SignAsync([SmallFolder + name], urlLifetime, cancellationToken);
+        return urls[SmallFolder + name];
     }
 
     public async Task<bool> DeletePhotoAsync(string name, CancellationToken cancellationToken)
     {
         // Despite the name, "prefixes" are exact file names. Supabase answers with the files it deleted.
         using var response = await SendJsonAsync(
-            HttpMethod.Delete, $"{StorageUrl()}/object/{Bucket}", new { prefixes = new[] { name } }, cancellationToken);
+            HttpMethod.Delete, $"{StorageUrl()}/object/{Bucket}", new { prefixes = new[] { name, SmallFolder + name } }, cancellationToken);
         var deleted = await response.Content.ReadFromJsonAsync<List<StorageObject>>(cancellationToken) ?? [];
-        return deleted.Count > 0;
+        return deleted.Any(o => o.Name == name);
     }
 
-    /// <summary>Signs the URLs of the named photos, in the same order.</summary>
-    private async Task<IReadOnlyList<Photo>> SignAsync(
-        IReadOnlyList<string> names, TimeSpan urlLifetime, CancellationToken cancellationToken)
+    private async Task UploadAsync(string escapedPath, byte[] jpeg, bool replace, CancellationToken cancellationToken)
     {
-        if (names.Count == 0)
+        var content = new ByteArrayContent(jpeg);
+        content.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
+        using var response = await SendAsync(
+            HttpMethod.Post, $"{StorageUrl()}/object/{Bucket}/{escapedPath}", content, cancellationToken, replace);
+    }
+
+    /// <summary>The signed URLs by path. Files that do not exist are left out.</summary>
+    private async Task<Dictionary<string, string>> SignAsync(
+        IReadOnlyList<string> paths, TimeSpan urlLifetime, CancellationToken cancellationToken)
+    {
+        if (paths.Count == 0)
         {
             return [];
         }
 
         var storageUrl = StorageUrl();
-        var signRequest = new { expiresIn = (int)urlLifetime.TotalSeconds, paths = names };
+        var signRequest = new { expiresIn = (int)urlLifetime.TotalSeconds, paths };
         using var signResponse = await SendJsonAsync(HttpMethod.Post, $"{storageUrl}/object/sign/{Bucket}", signRequest, cancellationToken);
         var signed = await signResponse.Content.ReadFromJsonAsync<List<SignedUrl>>(cancellationToken) ?? [];
 
         // signedURL is relative to /storage/v1, e.g. "/object/sign/photos/a.jpg?token=...".
-        var urls = signed
+        return signed
             .Where(s => s.Error is null && s.Path is not null && s.SignedURL is not null)
             .ToDictionary(s => s.Path!, s => storageUrl + s.SignedURL);
-        return names
-            .Where(urls.ContainsKey)
-            .Select(name => new Photo(name, urls[name]))
-            .ToList();
     }
 
     private string StorageUrl()
@@ -110,7 +140,7 @@ public sealed class SupabasePhotoStorage(HttpClient client, IConfiguration confi
         SendAsync(method, url, JsonContent.Create(body), cancellationToken);
 
     private async Task<HttpResponseMessage> SendAsync(
-        HttpMethod method, string url, HttpContent content, CancellationToken cancellationToken)
+        HttpMethod method, string url, HttpContent content, CancellationToken cancellationToken, bool replace = false)
     {
         var secretKey = configuration["Supabase:SecretKey"];
         if (string.IsNullOrEmpty(secretKey))
@@ -120,6 +150,10 @@ public sealed class SupabasePhotoStorage(HttpClient client, IConfiguration confi
 
         using var request = new HttpRequestMessage(method, url) { Content = content };
         request.Headers.Add("apikey", secretKey);
+        if (replace)
+        {
+            request.Headers.Add("x-upsert", "true");
+        }
 
         var response = await client.SendAsync(request, cancellationToken);
         if (!response.IsSuccessStatusCode)

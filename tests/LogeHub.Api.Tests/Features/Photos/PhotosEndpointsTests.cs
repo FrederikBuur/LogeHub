@@ -14,7 +14,7 @@ public sealed class PhotosEndpointsTests(ApiFactory api)
     {
         Photo[] photos =
         [
-            new("a.jpg", "http://supabase.test/storage/v1/object/sign/photos/a.jpg?token=a"),
+            new("a.jpg", "http://supabase.test/storage/v1/object/sign/photos/a.jpg?token=a", "http://supabase.test/storage/v1/object/sign/photos/small/a.jpg?token=sa"),
             new("b.jpg", "http://supabase.test/storage/v1/object/sign/photos/b.jpg?token=b"),
         ];
         api.Photos.Photos = photos;
@@ -107,6 +107,68 @@ public sealed class PhotosEndpointsTests(ApiFactory api)
     }
 
     [Fact]
+    public async Task PutSmall_SavesIt_AndReplacesItTheNextTime()
+    {
+        var client = await MemberAsync(name: "Andreas Kahlke");
+        var added = await client.PostAsync("/api/photos", Body(Jpeg), _ct);
+        var photo = await added.Content.ReadFromJsonAsync<Photo>(_ct);
+        Assert.Null(photo!.SmallUrl);
+
+        await client.PutAsync($"/api/photos/{photo.Name}/small", Body([.. Jpeg, 1]), _ct);
+        var response = await client.PutAsync($"/api/photos/{photo.Name}/small", Body([.. Jpeg, 2]), _ct);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var body = await response.Content.ReadFromJsonAsync<SmallPhotoResponse>(_ct);
+        Assert.Contains(photo.Name, body!.SmallUrl);
+        Assert.Equal([.. Jpeg, 2], api.Photos.Small[photo.Name]);
+    }
+
+    [Fact]
+    public async Task PutSmall_NoSuchPhoto_Returns404()
+    {
+        var client = await MemberAsync(name: "Andreas Kahlke");
+
+        var response = await client.PutAsync("/api/photos/missing.jpg/small", Body(Jpeg), _ct);
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task PutSmall_NotAJpeg_Returns400PhotoInvalid()
+    {
+        var client = await MemberAsync(name: "Andreas Kahlke");
+
+        var response = await client.PutAsync("/api/photos/a.jpg/small", Body([0x89, 0x50, 0x4E, 0x47]), _ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("photo_invalid", await ProblemCodeAsync(response));
+    }
+
+    [Fact]
+    public async Task PutSmall_Over300Kb_Returns413PhotoTooLarge()
+    {
+        var client = await MemberAsync(name: "Andreas Kahlke");
+        var body = new byte[SaveSmallPhoto.MaxBytes + 1];
+        Jpeg.CopyTo(body, 0);
+
+        var response = await client.PutAsync("/api/photos/a.jpg/small", Body(body), _ct);
+
+        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
+        Assert.Equal("photo_too_large", await ProblemCodeAsync(response));
+    }
+
+    [Fact]
+    public async Task PutSmall_MemberWithoutName_Returns403NameRequired()
+    {
+        var client = await MemberAsync(name: null);
+
+        var response = await client.PutAsync("/api/photos/a.jpg/small", Body(Jpeg), _ct);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.Equal("name_required", await ProblemCodeAsync(response));
+    }
+
+    [Fact]
     public async Task Delete_AnotherMembersPhoto_DeletesIt_AndThenReturns404()
     {
         var added = await (await MemberAsync(name: "Andreas Kahlke")).PostAsync("/api/photos", Body(Jpeg), _ct);
@@ -122,16 +184,17 @@ public sealed class PhotosEndpointsTests(ApiFactory api)
     }
 
     [Fact]
-    public async Task PostAndDelete_NoToken_Return401()
+    public async Task Changes_NoToken_Return401()
     {
         var client = api.CreateClient();
 
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsync("/api/photos", Body(Jpeg), _ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PutAsync("/api/photos/a.jpg/small", Body(Jpeg), _ct)).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.DeleteAsync("/api/photos/a.jpg", _ct)).StatusCode);
     }
 
     [Fact]
-    public async Task PostAndDelete_UserWhoWasNotInvited_Return403NotInvited()
+    public async Task Changes_UserWhoWasNotInvited_Return403NotInvited()
     {
         var id = Guid.NewGuid();
         await api.AddSupabaseUserAsync(id, invited: false);
@@ -140,6 +203,7 @@ public sealed class PhotosEndpointsTests(ApiFactory api)
         foreach (var response in new[]
         {
             await client.PostAsync("/api/photos", Body(Jpeg), _ct),
+            await client.PutAsync("/api/photos/a.jpg/small", Body(Jpeg), _ct),
             await client.DeleteAsync("/api/photos/a.jpg", _ct),
         })
         {

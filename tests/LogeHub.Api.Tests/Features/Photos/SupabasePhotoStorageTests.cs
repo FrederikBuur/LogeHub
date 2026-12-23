@@ -31,7 +31,9 @@ public sealed class SupabasePhotoStorageTests
             "/storage/v1/object/sign/photos" => """
                 [
                   { "error": null, "path": "b.jpg", "signedURL": "/object/sign/photos/b.jpg?token=b" },
-                  { "error": null, "path": "a.png", "signedURL": "/object/sign/photos/a.png?token=a" }
+                  { "error": null, "path": "a.png", "signedURL": "/object/sign/photos/a.png?token=a" },
+                  { "error": null, "path": "small/b.jpg", "signedURL": "/object/sign/photos/small/b.jpg?token=sb" },
+                  { "error": "Either the object does not exist or you do not have access to it", "path": "small/a.png", "signedURL": null }
                 ]
                 """,
             _ => throw new InvalidOperationException($"Unexpected request to {request.RequestUri}"),
@@ -41,7 +43,7 @@ public sealed class SupabasePhotoStorageTests
 
         Assert.Equal(
             [
-                new Photo("b.jpg", "http://supabase.test/storage/v1/object/sign/photos/b.jpg?token=b"),
+                new Photo("b.jpg", "http://supabase.test/storage/v1/object/sign/photos/b.jpg?token=b", "http://supabase.test/storage/v1/object/sign/photos/small/b.jpg?token=sb"),
                 new Photo("a.png", "http://supabase.test/storage/v1/object/sign/photos/a.png?token=a"),
             ],
             photos);
@@ -52,7 +54,7 @@ public sealed class SupabasePhotoStorageTests
 
         var sign = handler.Requests.Single(r => r.Path.EndsWith("/sign/photos"));
         Assert.Equal(3600, sign.Json.GetProperty("expiresIn").GetInt32());
-        Assert.Equal(["b.jpg", "a.png"], sign.Json.GetProperty("paths").EnumerateArray().Select(p => p.GetString()));
+        Assert.Equal(["b.jpg", "a.png", "small/b.jpg", "small/a.png"], sign.Json.GetProperty("paths").EnumerateArray().Select(p => p.GetString()));
         Assert.All(handler.Requests, r => Assert.Equal(SecretKey, r.ApiKey));
     }
 
@@ -88,9 +90,47 @@ public sealed class SupabasePhotoStorageTests
         Assert.Equal("image/jpeg", upload.ContentType);
         Assert.Equal(jpeg, upload.Body);
         Assert.Equal(SecretKey, upload.ApiKey);
+        Assert.False(upload.Upsert);
+    }
+
+    [Fact]
+    public async Task SaveSmallPhoto_UploadsItInItsOwnFolder_ReplacingTheOld()
+    {
+        var handler = new StubHandler(request => request.RequestUri!.AbsolutePath switch
+        {
+            "/storage/v1/object/photos/small/a.jpg" => """{ "Key": "photos/small/a.jpg", "Id": "1" }""",
+            "/storage/v1/object/sign/photos" => """
+                [
+                  { "error": null, "path": "a.jpg", "signedURL": "/object/sign/photos/a.jpg?token=a" },
+                  { "error": null, "path": "small/a.jpg", "signedURL": "/object/sign/photos/small/a.jpg?token=s" }
+                ]
+                """,
+            _ => throw new InvalidOperationException($"Unexpected request to {request.RequestUri}"),
+        });
+        byte[] jpeg = [0xFF, 0xD8, 0xFF, 0xE0];
+
+        var url = await CreateStorage(handler).SaveSmallPhotoAsync("a.jpg", jpeg, TimeSpan.FromHours(1), _ct);
+
+        Assert.Equal("http://supabase.test/storage/v1/object/sign/photos/small/a.jpg?token=s", url);
+        var upload = handler.Requests.Single(r => r.Path.EndsWith("/small/a.jpg"));
+        Assert.Equal(HttpMethod.Post, upload.Method);
+        Assert.Equal(jpeg, upload.Body);
+        Assert.True(upload.Upsert);
+    }
+
+    [Fact]
+    public async Task SaveSmallPhoto_NoSuchPhoto_ReturnsNullWithoutUploading()
+    {
+        var handler = new StubHandler(_ => """[{ "error": "Either the object does not exist or you do not have access to it", "path": "a.jpg", "signedURL": null }]""");
+
+        var url = await CreateStorage(handler).SaveSmallPhotoAsync("a.jpg", [0xFF], TimeSpan.FromHours(1), _ct);
+
+        Assert.Null(url);
+        Assert.Single(handler.Requests);
     }
 
     [Theory]
+    [InlineData("""[{ "name": "a.jpg", "id": "1" }, { "name": "small/a.jpg", "id": "2" }]""", true)]
     [InlineData("""[{ "name": "a.jpg", "id": "1" }]""", true)]
     [InlineData("[]", false)]
     public async Task DeletePhoto_ReturnsWhetherStorageDeletedIt(string storageResponse, bool expected)
@@ -103,7 +143,7 @@ public sealed class SupabasePhotoStorageTests
         var request = Assert.Single(handler.Requests);
         Assert.Equal(HttpMethod.Delete, request.Method);
         Assert.Equal("/storage/v1/object/photos", request.Path);
-        Assert.Equal(["a.jpg"], request.Json.GetProperty("prefixes").EnumerateArray().Select(p => p.GetString()));
+        Assert.Equal(["a.jpg", "small/a.jpg"], request.Json.GetProperty("prefixes").EnumerateArray().Select(p => p.GetString()));
     }
 
     [Fact]
@@ -127,7 +167,7 @@ public sealed class SupabasePhotoStorageTests
         return new SupabasePhotoStorage(new HttpClient(handler), configuration);
     }
 
-    private sealed record RecordedRequest(HttpMethod Method, string Path, string? ApiKey, string? ContentType, byte[] Body)
+    private sealed record RecordedRequest(HttpMethod Method, string Path, string? ApiKey, string? ContentType, byte[] Body, bool Upsert)
     {
         public JsonElement Json => JsonDocument.Parse(Body).RootElement;
     }
@@ -142,7 +182,8 @@ public sealed class SupabasePhotoStorageTests
             var body = await request.Content!.ReadAsByteArrayAsync(cancellationToken);
             var apiKey = request.Headers.TryGetValues("apikey", out var values) ? values.Single() : null;
             Requests.Add(new RecordedRequest(
-                request.Method, request.RequestUri!.AbsolutePath, apiKey, request.Content.Headers.ContentType?.MediaType, body));
+                request.Method, request.RequestUri!.AbsolutePath, apiKey, request.Content.Headers.ContentType?.MediaType, body,
+                request.Headers.Contains("x-upsert")));
 
             return new HttpResponseMessage(status)
             {
