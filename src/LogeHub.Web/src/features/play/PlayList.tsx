@@ -23,6 +23,13 @@ export function PlayList({ meyerInProgress }: { meyerInProgress: boolean }) {
             <ChevronIcon />
           </Link>
         </li>
+        <li>
+          <Link className="evening-row" href={paths.hook()}>
+            <span className="evening-row-theme">Agent på krogen</span>
+            <span className="evening-row-small">1 spiller</span>
+            <ChevronIcon />
+          </Link>
+        </li>
       </ul>
     </>
   )

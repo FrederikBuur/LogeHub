@@ -1,6 +1,6 @@
 # Feature: Grappling hook game ("Agent på krogen")
 
-**Status:** 📋 Spec, waiting for approval
+**Status:** 🔨 Built, waiting for a try on a real phone
 
 ## Purpose
 A second highscore game to play alone, next to "Hjem fra Logen". It is based on one of the lodge's past themes: **Spion** (season 4).
@@ -26,7 +26,9 @@ Spion fits the hook best of the past themes: the agent has a reason to carry one
 - touches a laser or a drone, or
 - is caught by the helicopter.
 
-The rooftops and the anchors are safe to touch: they are scenery.
+**Weight:** gravity is strong, so the agent swings and falls with weight instead of floating.
+
+The buildings and the anchors are safe to touch: they are scenery.
 
 **The score is the distance** in whole metres, the furthest the agent has been. Swinging back does not lower it.
 
@@ -34,17 +36,19 @@ The rooftops and the anchors are safe to touch: they are scenery.
 |---|---|
 | Anchor (crane, water tower, sign or lamp) | What the hook takes hold of. Only the looks differ |
 | Helicopter | Follows from the left from the start, with its searchlight in front. Never stops getting faster |
-| Laser across the way, from above or below | Leaves an opening to swing through. Comes after 150 m |
-| Drone moving up and down | Its path is always the same, so it can be timed. Comes after 400 m |
+| Laser from the sky or from the street | Swing under it or fly over it. Comes after 120 m |
+| Drone flying up and down, or in a circle | Its path is always the same, so it can be timed. Comes after 300 m |
+| Laser gate, from both the sky and the street | The opening between them glides up and down. Comes after 500 m |
 
 **It gets harder all the way,** without levelling off:
-- The helicopter speeds up. If you are far ahead, it stays at most one screen behind, so a good start cannot be saved up.
+- The helicopter speeds up: 7 metres a second at the start, 11 after 500 m and 16 after 2 km. If you are far ahead, it stays at most one screen behind, so a good start cannot be saved up.
 - The anchors come further apart, and at more uneven heights.
-- The openings between lasers get smaller, and lasers and drones more common.
+- The openings past the lasers get smaller, and lasers and drones more common.
 - The distances and openings approach a limit that can still be passed. The helicopter does not, so every run ends at some point.
 
 **The city**
 - It is generated during the run from a random seed, and the same seed always gives the same city.
+- Nothing is evenly spaced: the distance between anchors varies, now and then two stand close together, and obstacles stand anywhere between them.
 - There is always a way through: the next anchor can be reached from the one before it. A throwaway script that plays many cities checks this.
 - The run starts on a swing from the first anchor, above an empty stretch, and the helicopter waits until the first press.
 
@@ -82,7 +86,7 @@ This builds on the side-runner's branch, and is merged after it.
 |---|---|
 | API | `HighscoreGames` in `Shared/Highscores/Highscore.cs`: the new key |
 | Tests | `HighscoresEndpointsTests.cs`: the new game is accepted, and the two games' records are kept apart |
-| Shared with the side-runner | Moved out of `features/runner/` to `features/highscores/`: `useHighscores.ts` (takes the game), the list of records, the flags and the stage's CSS |
+| Shared with the side-runner | Moved out of `features/runner/` to `features/highscores/`: the page around the game (`HighscoreGamePage.tsx`), `useHighscores.ts` (takes the game), the flags, the colours and the random numbers |
 | Game | `features/hook/`: `city.ts` (generating), `hook.ts` (rope, movement and collisions), `draw.ts` (canvas), `HookPage.tsx` |
 | Around it | `api/highscores.ts`, a route in `lib/router.tsx`, a row in `PlayList.tsx`, the page in `HomePage.tsx` |
 
@@ -91,16 +95,18 @@ A record in the side-runner that is waiting in a browser to be saved keeps its s
 Built in this order: the swing, then the city and the helicopter, then the records.
 
 ## Acceptance criteria
-- [ ] A member can start, swing, let go, fail and try again, by touch, mouse and keyboard.
-- [ ] The marked anchor is always the one the hook takes.
-- [ ] Each run has a new city that keeps getting harder, and the anchors can always be reached.
-- [ ] The helicopter, lasers and drones work as described, and the page says how the run ended.
-- [ ] The view ahead and the speed are the same on a phone and a wide screen, and at 60 and 120 Hz.
-- [ ] The best distance is saved per game, and the list and the flags show every member's.
-- [ ] The side-runner works as before.
-- [ ] A hidden page pauses the run.
-- [ ] Integration tests cover the new game.
-- [ ] The page works on a real phone.
+- [x] A member can start, swing, let go, fail and try again, by touch, mouse and keyboard.
+- [x] The marked anchor is always the one the hook takes.
+- [x] Each run has a new city that keeps getting harder, and the anchors can always be reached.
+- [x] The helicopter, lasers and drones work as described, and the page says how the run ended.
+- [x] The view ahead and the speed are the same on a phone and a wide screen, and at 60 and 120 Hz.
+- [x] The best distance is saved per game, and the list and the flags show every member's.
+- [x] The side-runner works as before.
+- [x] A hidden page pauses the run.
+- [x] Integration tests cover the new game.
+- [ ] The page works on a real phone (so far checked in a phone-sized browser).
+
+The frontend has no test setup (see `docs/decisions.md`). The game is checked in a browser, and a throwaway script checks that many cities can be passed.
 
 ## Out of scope
 - Pick-ups, gadgets and points for style

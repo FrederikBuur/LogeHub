@@ -1,11 +1,10 @@
+import { STEP } from '../highscores/step'
 import { CUP_HEIGHT, DIE_SIZE, createCourse, dieX, speedAt, type Course, type Obstacle } from './course'
 
 /**
  * The ball's movement and collisions, without drawing. Moves in fixed steps, so the game is the same on every screen.
  * Distances are in metres and times in seconds. See docs/features/side-runner.md.
  */
-
-export const STEP = 1 / 120
 
 export const BALL_RADIUS = 0.4
 /** Slightly smaller than it looks, so a near miss is a miss. */

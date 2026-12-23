@@ -1,8 +1,8 @@
 import { apiFetch } from './client'
 import type { Member } from './members'
 
-/** The games with highscores. In 'runner' ("Hjem fra Logen") the score is the distance in metres. */
-export type HighscoreGame = 'runner'
+/** The games with highscores. In 'runner' ("Hjem fra Logen") and 'hook' ("Agent på krogen") the score is the distance in metres. */
+export type HighscoreGame = 'runner' | 'hook'
 
 export type Highscore = { member: Member; score: number; achievedAt: string }
 
