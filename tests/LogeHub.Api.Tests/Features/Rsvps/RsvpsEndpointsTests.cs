@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using LogeHub.Api.Features.Evenings;
 using LogeHub.Api.Features.Rsvps;
+using Npgsql;
 
 namespace LogeHub.Api.Tests.Features.Rsvps;
 
@@ -39,7 +40,7 @@ public sealed class RsvpsEndpointsTests(ApiFactory api)
     }
 
     [Fact]
-    public async Task Get_IsOrderedByDate_AndLeavesOutPastOnes()
+    public async Task Get_IsOrderedByDate_AndLeavesOutPastOnesWithoutAnswers()
     {
         var (_, client) = await api.CreateMemberAsync("Frederik Larsen", _ct);
         var first = FutureDate();
@@ -52,6 +53,22 @@ public sealed class RsvpsEndpointsTests(ApiFactory api)
         Assert.True(ids.IndexOf(sooner.Id) >= 0);
         Assert.True(ids.IndexOf(sooner.Id) < ids.IndexOf(later.Id));
         Assert.DoesNotContain(past.Id, ids);
+    }
+
+    [Fact]
+    public async Task Get_KeepsTheAnswersOfPastOnes()
+    {
+        var (memberId, client) = await api.CreateMemberAsync("Martin Jensen", _ct);
+        var (silentId, _) = await api.CreateMemberAsync("Andreas Kahlke", _ct);
+        var past = await CreateEventAsync(client, PastDate());
+        // Answers cannot be given to past ones, so this stands in for one given in time.
+        await api.ExecuteSqlAsync(
+            "INSERT INTO rsvps (evening_id, member_id, coming, updated_at) VALUES (@evening, @member, true, now())",
+            new NpgsqlParameter("evening", past.Id),
+            new NpgsqlParameter("member", memberId));
+
+        Assert.Equal("coming", await StatusAsync(client, past.Id, memberId));
+        Assert.Equal("no_answer", await StatusAsync(client, past.Id, silentId));
     }
 
     [Fact]

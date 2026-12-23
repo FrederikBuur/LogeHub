@@ -5,11 +5,8 @@ namespace LogeHub.Api.Shared.Rsvps;
 
 public sealed class RsvpRepository(AppDbContext db)
 {
-    /// <summary>The answers for evenings and events on the date or later.</summary>
-    public async Task<IReadOnlyList<Rsvp>> GetFromDateAsync(DateOnly date, CancellationToken cancellationToken) =>
-        await db.Rsvps.AsNoTracking()
-            .Where(r => db.Evenings.Any(e => e.Id == r.EveningId && e.Date >= date))
-            .ToListAsync(cancellationToken);
+    public async Task<IReadOnlyList<Rsvp>> GetAllAsync(CancellationToken cancellationToken) =>
+        await db.Rsvps.AsNoTracking().ToListAsync(cancellationToken);
 
     /// <summary>Saves the member's answer, replacing any earlier one. One upsert, so a double tap cannot fail.</summary>
     public Task SetAsync(Rsvp rsvp, CancellationToken cancellationToken) =>

@@ -19,7 +19,10 @@ public sealed record RsvpMember(Guid Id, string Name, string Status);
 
 public sealed record EveningRsvpsResponse(Guid EveningId, IReadOnlyList<RsvpMember> Members);
 
-/// <summary>Every member's status for each evening and event from today onwards, ordered by date. See docs/features/rsvp.md.</summary>
+/// <summary>
+/// Every member's status for each evening and event from today onwards, and for the past ones that someone answered, ordered by date.
+/// See docs/features/rsvp.md.
+/// </summary>
 public static class GetRsvps
 {
     public static async Task<Ok<IReadOnlyList<EveningRsvpsResponse>>> Handle(
@@ -31,10 +34,11 @@ public static class GetRsvps
     {
         var today = DanishTime.Today(timeProvider);
         var named = await members.GetNamedAsync(cancellationToken);
-        var upcoming = (await evenings.GetAllAsync(cancellationToken)).Where(e => e.Date >= today);
-        var answers = (await rsvps.GetFromDateAsync(today, cancellationToken)).ToDictionary(r => (r.EveningId, r.MemberId), r => r.Coming);
+        var answers = (await rsvps.GetAllAsync(cancellationToken)).ToDictionary(r => (r.EveningId, r.MemberId), r => r.Coming);
+        var answered = answers.Keys.Select(key => key.EveningId).ToHashSet();
+        var shown = (await evenings.GetAllAsync(cancellationToken)).Where(e => e.Date >= today || answered.Contains(e.Id));
 
-        return TypedResults.Ok<IReadOnlyList<EveningRsvpsResponse>>(upcoming
+        return TypedResults.Ok<IReadOnlyList<EveningRsvpsResponse>>(shown
             .Select(evening => new EveningRsvpsResponse(
                 evening.Id,
                 named.Select(member => new RsvpMember(member.Id, member.Name!, StatusOf(member, evening))).ToList()))
