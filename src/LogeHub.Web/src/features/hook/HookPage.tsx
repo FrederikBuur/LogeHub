@@ -17,6 +17,7 @@ const game: DistanceGame<Run> = {
   title: 'ThaiTanic',
   help: 'Du har spist chili og vil have is, men her er kun mælk og creme fraiche. Hold for at svinge, slip for at flyve.',
   again: 'Prøv igen',
+  hint: 'Hold her for at svinge',
   newRun,
   step,
   press,

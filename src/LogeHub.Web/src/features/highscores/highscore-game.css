@@ -147,6 +147,65 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* During a run, a finger is a control anywhere on the screen, so nothing scrolls, zooms or is marked. */
+:root:has(.arcade-playing) {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.arcade-thumbs,
+.arcade-thumbs-button {
+  display: none;
+}
+
+/* A phone held upright: the game is at the top, so the thumbs get the bottom of the screen. */
+@media (pointer: coarse) and (orientation: portrait) {
+  .arcade {
+    /* The records can be scrolled clear of the button. */
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  .arcade-overlay .pong-button {
+    display: none;
+  }
+
+  /* Mostly covered by the thumb area. */
+  .arcade-playing :is(.arcade-records, .arcade-unsaved) {
+    visibility: hidden;
+  }
+
+  .arcade-thumbs,
+  .arcade-thumbs-button {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
+  .arcade-thumbs {
+    display: grid;
+    place-items: center;
+    /* Never over the game, which is below the header and as high as 3/4 of the width. */
+    height: min(45svh, 100svh - 9rem - 75vw);
+    border-top: 1px solid var(--line-strong);
+    background: var(--card);
+    font-weight: 600;
+  }
+
+  .arcade-thumbs-button {
+    display: grid;
+    background: linear-gradient(transparent, var(--floor) 1.25rem);
+  }
+
+  .arcade-thumbs-button .pong-button {
+    min-height: 4.25rem;
+    font-size: 1.2rem;
+    touch-action: manipulation;
+  }
+}
+
 @media (min-width: 56rem) {
   .arcade {
     /* The whole game fits below the header. */

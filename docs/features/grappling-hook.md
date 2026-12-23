@@ -16,7 +16,7 @@ The theme is long past, so nothing secret is revealed.
 - As a member, I want my best distance saved, and to see and pass everyone else's.
 
 ## The game
-**The hook** is the only control. Press and hold anywhere on the game, or hold space or arrow up:
+**The hook** is the only control. Press and hold anywhere on the screen (with a mouse, on the game), or hold space or arrow up:
 - **Hold:** the hook flies to the marked anchor, and the passenger swings from it. The rope shortens a little while held, which gives speed.
 - **Let go:** the passenger flies on with the speed and direction of the swing. Letting go on the way up gives the longest flight.
 - **The marked anchor** is the one the hook will take: the nearest within reach that is above and ahead. It is marked before you press, so a press is never a guess. With none in reach, nothing happens until one comes into reach while you hold.
@@ -79,6 +79,7 @@ UI text is in Danish.
 
 - **Start:** the passenger on the rope, "ThaiTanic", the story and the controls in two sentences, and the button "Start". The list "Rekorder" is below.
 - **During a run:** the distance and the heat, and your own record in the corner.
+- **On a phone held upright,** the bottom of the screen is a large thumb area during a run, and the buttons "Start", "Fortsæt" and "Prøv igen" are there too, instead of in the game. A finger works anywhere on the screen, and with two thumbs the last one down is the one that holds.
 - **After a run:** the distance, how it ended, for example "Chilien vandt. Og du fik aldrig din is.", "Ny rekord!" if it is one, the list, and "Prøv igen".
 - **Look:** a bay at night in the site's dark colours, with steep islands, rising paper lanterns, and the sinking ship far out. The passenger wears a life vest and elephant trousers. No sound.
 - **Reduced motion:** the background stands still, and nothing flashes or shakes.

@@ -41,6 +41,8 @@ export type DistanceGame<Run extends AnyRun> = {
   title: string
   help: string
   again: string
+  /** What to do during a run, on the thumb area on phones. */
+  hint: string
   newRun: (seed: number) => Run
   /** Moves the run one `STEP` ahead. */
   step: (run: Run) => void
@@ -63,6 +65,7 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
   const [bestHere, setBestHere] = useState(0)
   const [result, setResult] = useState({ distance: 0, isBest: false, ending: '' })
 
+  const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
   const firstRun = useRef<Run | null>(null)
@@ -103,6 +106,8 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
     if (phase === 'crashed' && performance.now() - crashedAt.current < RESTART_AFTER_MS) return
     run.current = game.newRun(randomSeed())
     setPhase('running')
+    // The records may have been scrolled to.
+    window.scrollTo({ top: 0 })
   }
 
   // The frame loop: moves the game while it runs, and draws it.
@@ -145,7 +150,7 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
     return () => cancelAnimationFrame(frame)
   }, [game, phase, crash])
 
-  // The controls of a run. They work anywhere on the page's keyboard, but only touch and click on the game itself.
+  // The controls of a run. A finger works anywhere on the screen, and a mouse only on the game itself.
   useEffect(() => {
     if (phase !== 'running') return
     const isControl = (event: KeyboardEvent) =>
@@ -156,7 +161,17 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
       if (!event.repeat) game.press(run.current)
     }
     const up = (event: KeyboardEvent) => isControl(event) && game.release(run.current)
-    const letGo = () => game.release(run.current)
+    /** The finger that holds. With two thumbs, the first one is often lifted after the second is down. */
+    let holding: number | null = null
+    const touch = (event: PointerEvent) => {
+      if (event.button !== 0 || !(event.target instanceof Element) || event.target.closest('a, button, dialog')) return
+      if (event.pointerType === 'mouse' && !stage.current?.contains(event.target)) return
+      holding = event.pointerId
+      game.press(run.current)
+    }
+    const letGo = (event: PointerEvent) => {
+      if (event.pointerId === holding) game.release(run.current)
+    }
     const pause = () => {
       if (!document.hidden) return
       if (game.releaseOnPause) game.release(run.current)
@@ -164,12 +179,14 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
     }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
+    window.addEventListener('pointerdown', touch)
     window.addEventListener('pointerup', letGo)
     window.addEventListener('pointercancel', letGo)
     document.addEventListener('visibilitychange', pause)
     return () => {
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
+      window.removeEventListener('pointerdown', touch)
       window.removeEventListener('pointerup', letGo)
       window.removeEventListener('pointercancel', letGo)
       document.removeEventListener('visibilitychange', pause)
@@ -177,18 +194,12 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
   }, [game, phase])
 
   return (
-    <div className="arcade">
+    <div className={phase === 'running' ? 'arcade arcade-playing' : 'arcade'} onContextMenu={(event) => phase === 'running' && event.preventDefault()}>
       <Link className="pong-link" href={paths.play()}>
         ← Spil
       </Link>
 
-      <div
-        className="arcade-stage"
-        onPointerDown={(event) => {
-          if (phase === 'running' && event.button === 0) game.press(run.current)
-        }}
-        onContextMenu={(event) => event.preventDefault()}
-      >
+      <div ref={stage} className="arcade-stage">
         <canvas ref={canvas} className="arcade-canvas" aria-hidden="true" />
         {phase !== 'ready' && (
           <p className="arcade-score">
@@ -223,6 +234,19 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
           </div>
         )}
       </div>
+
+      {/* On phones: within reach of the thumbs, instead of the buttons in the game. */}
+      {phase === 'running' ? (
+        <div className="arcade-thumbs" aria-hidden="true">
+          {game.hint}
+        </div>
+      ) : (
+        <div className="arcade-thumbs-button">
+          <button type="button" className="pong-button" onClick={phase === 'paused' ? () => setPhase('running') : start}>
+            {phase === 'ready' ? 'Start' : phase === 'paused' ? 'Fortsæt' : game.again}
+          </button>
+        </div>
+      )}
 
       {saveFailed && (
         <p className="arcade-unsaved" role="alert">

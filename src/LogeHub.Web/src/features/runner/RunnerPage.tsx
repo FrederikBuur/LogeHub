@@ -8,6 +8,7 @@ const game: DistanceGame<Run> = {
   title: 'Hjem fra Logen',
   help: 'Tryk for at hoppe. Hold for at hoppe højere.',
   again: 'Kør igen',
+  hint: 'Tryk her for at hoppe',
   newRun,
   step,
   press,

@@ -15,7 +15,7 @@ You are the pong ball, rolling home from an evening along an endless row of wood
 
 ## The game
 - **Rolling:** the ball rolls by itself, and the speed never stops rising: 8 metres a second at the start, 11 after 100 m, 16 after 1 km and 20 after 2 km.
-- **Jumping:** the only control. A tap gives a short jump, holding gives a higher one. Tap or click anywhere on the game, or use space or arrow up. No double jump. The ball is heavy: the longest jump is 2.4 m high and lasts two thirds of a second. It bounces a little when it lands, only for show.
+- **Jumping:** the only control. A tap gives a short jump, holding gives a higher one. Tap anywhere on the screen, or click on the game, or use space or arrow up. No double jump. The ball is heavy: the longest jump is 2.4 m high and lasts two thirds of a second. It bounces a little when it lands, only for show.
 - **The score is the distance** in whole metres, and nothing else.
 
 | Obstacle | What it does |
@@ -88,6 +88,7 @@ UI text is in Danish.
 
 - **Start:** the ball on the table, "Hjem fra Logen", "Tryk for at hoppe. Hold for at hoppe højere." and the button "Start". The list "Rekorder" is below.
 - **During a run:** the distance, and your own record in the corner. The page does not scroll or zoom when tapping.
+- **On a phone held upright,** the bottom of the screen is a large thumb area during a run, and the buttons "Start", "Fortsæt" and "Kør igen" are there too, instead of in the game. A finger works anywhere on the screen, and with two thumbs the last one down is the one that holds.
 - **After a crash:** the distance, "Ny rekord!" if it is one, the list with your own row marked, and "Kør igen". The button ignores taps for the first half second, so a late jump does not start a new run.
 - **Look:** the lodge's table in a dark room, with the colours from `PRODUCT.md`, red cups and white dice. No sound.
 - **Reduced motion:** the background stands still and nothing shakes. The course itself still moves, since that is the game.
