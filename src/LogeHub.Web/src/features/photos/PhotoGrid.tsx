@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Photo } from '../../api/photos'
 import { Waiting } from '../../components/Waiting'
 import { ConfirmDelete, EveningDialog } from '../evenings/EveningDialog'
@@ -10,16 +10,26 @@ type Props = {
   photos: Photos
   upload: Upload | null
   onDelete: (name: string) => Promise<void>
+  /** Makes the small versions that are missing. */
+  onShown: (photos: Photo[], signal: AbortSignal) => void
 }
 
 const count = (n: number) => `${n} ${n === 1 ? 'billede' : 'billeder'}`
 
-/** Below the table, under "Minder": all photos, newest first. A photo opens large, with "Slet". */
-export function PhotoGrid({ photos, upload, onDelete }: Props) {
-  const [open, setOpen] = useState<Photo | null>(null)
+/** Below the table, under "Minder": all photos, newest first. A photo opens large, where the others can be browsed, with "Slet". */
+export function PhotoGrid({ photos, upload, onDelete, onShown }: Props) {
+  /** The photos in the popup, and the one it opens at. A copy, so it stays put when photos are added. */
+  const [open, setOpen] = useState<{ photos: Photo[]; index: number } | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteFailed, setDeleteFailed] = useState(false)
+
+  useEffect(() => {
+    if (photos.status !== 'loaded') return
+    const controller = new AbortController()
+    onShown(photos.photos, controller.signal)
+    return () => controller.abort()
+  }, [photos, onShown])
 
   function close() {
     setOpen(null)
@@ -57,22 +67,32 @@ export function PhotoGrid({ photos, upload, onDelete }: Props) {
         <ul className="photo-grid">
           {photos.photos.map((photo, index) => (
             <li key={photo.name}>
-              <button type="button" onClick={() => setOpen(photo)} aria-label={`Vis billede ${index + 1} stort`}>
-                <img src={photo.url} alt="" loading="lazy" decoding="async" />
+              <button type="button" onClick={() => setOpen({ photos: photos.photos, index })} aria-label={`Vis billede ${index + 1} stort`}>
+                <img src={photo.smallUrl ?? photo.url} alt="" loading="lazy" decoding="async" />
               </button>
             </li>
           ))}
         </ul>
       )}
-      {open && !confirming && <PhotoDialog photo={open} onClose={close} onDelete={() => setConfirming(true)} />}
+      {open && !confirming && (
+        <PhotoDialog
+          photos={open.photos}
+          start={open.index}
+          onClose={close}
+          onDelete={(index) => {
+            setOpen({ ...open, index })
+            setConfirming(true)
+          }}
+        />
+      )}
       {open && confirming && (
         <EveningDialog label="Slet billedet" onClose={close}>
-          <img className="photo-confirm" src={open.url} alt="" />
+          <img className="photo-confirm" src={open.photos[open.index].url} alt="" />
           <ConfirmDelete
             title="Slet billedet?"
             subject="Det forsvinder for alle og kan ikke hentes tilbage."
             deleting={deleting}
-            onDelete={() => handleDelete(open)}
+            onDelete={() => handleDelete(open.photos[open.index])}
             onCancel={() => {
               setConfirming(false)
               setDeleteFailed(false)

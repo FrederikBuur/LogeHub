@@ -74,58 +74,157 @@
   }
 }
 
-/* The popup with one photo shown large */
+/* The popup with a large photo, filling the screen. See PhotoDialog.tsx. */
 
 .photo-dialog {
-  max-width: 95vw;
-  max-height: 95vh;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
   padding: 0;
   border: none;
-  border-radius: 0.75rem;
-  background: var(--floor);
+  background: none;
   overflow: hidden;
+  font-family: 'Jost', system-ui, sans-serif;
 }
 
+/* It fills the screen, so it only fades in. */
+@starting-style {
+  .photo-dialog[open] {
+    transform: none;
+  }
+}
+
+/* An element of its own, since it gets lighter while the photo is swiped down. */
 .photo-dialog::backdrop {
-  background: var(--backdrop);
+  background: none;
 }
 
-.photo-dialog img {
-  display: block;
-  max-width: 95vw;
-  max-height: 95vh;
-  object-fit: contain;
-}
-
-.photo-dialog-close {
+.photo-dialog-backdrop {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  inset: 0;
+  background: color-mix(in srgb, var(--backdrop), var(--floor) 60%);
+}
+
+.photo-dialog-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.photo-dialog-row {
+  position: absolute;
+  inset: 0;
+}
+
+.photo-dialog-slide {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* As large as fits, in the photo's own shape (--ratio). */
+.photo-frame {
+  position: relative;
+  width: min(95vw, calc(95dvh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-dialog-button {
+  position: absolute;
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  margin: 0;
   padding: 0;
   border-radius: 999px;
   background: var(--card-ink);
   color: var(--paint);
   font-size: 1.15rem;
   box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.35);
+  transition: transform 0.16s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-dialog-button:active {
+    transform: scale(0.95);
+  }
+}
+
+.photo-dialog-close {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.photo-dialog-previous,
+.photo-dialog-next {
+  top: calc(50% - 1.375rem);
+}
+
+.photo-dialog-previous {
+  left: 0.75rem;
+}
+
+.photo-dialog-previous .icon {
+  rotate: 180deg;
+}
+
+.photo-dialog-next {
+  right: 0.75rem;
+}
+
+/* Fingers swipe instead. Screen readers still find the buttons. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .photo-dialog-previous:not(:focus-visible),
+  .photo-dialog-next:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* "12 af 54", on a dark label so it reads on any photo. */
+.photo-dialog-place {
+  position: absolute;
+  top: 0.95rem;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--card-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* Only from "Billeder" under "Minder". */
 .pong-button.photo-dialog-delete {
   position: absolute;
   right: 0.75rem;
-  bottom: 0.75rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
   margin: 0;
   padding: 0.5rem 1rem;
   box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.35);
 }
 
-/* Keyboard focus is a green cross rather than a ring, as in the other popups. */
-.photo-dialog-close:focus-visible {
+/* Keyboard focus is a green sign rather than a ring, as in the other popups. */
+.photo-dialog-button:focus-visible {
   outline: none;
   color: var(--green-dark);
 }
