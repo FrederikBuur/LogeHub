@@ -75,6 +75,12 @@ Format: **Decision** (date). Reason. Link to details, if any.
 - **The dice and the effects are drawn with CSS and a small canvas engine** (2026-12-22). A 3D or animation library would be a new package for one page. They are left out when the device asks for reduced motion.
 - **Games and their rules share the "Spil" tab** (2026-12-22). A fourth tab is too wide for a phone. The list of rules moved from `/spil` to `/spil/regler`; links to a single game's rules are unchanged.
 
+## Highscores
+
+- **The side-runner runs in the browser, and its scores are trusted** (2026-12-23). The game has to react at once, so its rules are in the frontend, like Meyer's. The API only keeps each member's best score. Checking a score would mean replaying the run on the server, which is not worth it for six friends. See [side-runner.md](features/side-runner.md).
+- **The score is the distance only** (2026-12-23). Points for pick-ups would mean the longest run is not always the best, and the flags on the course would not match the list.
+- **One `highscores` table for all games** (2026-12-23). A `game` column saves a table for each new highscore game.
+
 ## Jokes
 
 - **Jokes and photos share one tab, "Minder", with a switch** (2026-12-22). Both are memories, and a fourth tab does not fit on a phone. They are not mixed per evening, since photos are not linked to evenings. That can still come later. See [jokes.md](features/jokes.md).

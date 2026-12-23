@@ -7,6 +7,7 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 - **Foundation:** project skeleton (API, web, tests), Supabase magic link sign-in, member check and deployment to Azure.
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 - **Photo browsing:** swipe from one large photo to the next, and small versions of the photos so "Billeder" and the cups load faster. Spec: [docs/features/photo-browsing.md](docs/features/photo-browsing.md) Built, waiting for a try on a real phone.
+- **Side-runner:** "Hjem fra Logen", a single-player game where the pong ball rolls home from an evening, with a highscore list shared by all members. Spec: [docs/features/side-runner.md](docs/features/side-runner.md) Built, waiting for a try on a real phone.
 
 ## 📋 Next
 Pick the next feature from the ideas below.
@@ -20,6 +21,7 @@ Pick the next feature from the ideas below.
 - **Photo gallery:** photos for each evening
 - **Multiple hosts per evening:** co-hosted evenings, like Bøye and Kahlke's "tour de loge pt3" in season 8
 - **Notes and joke of the evening:** pick the evening's best joke ("dagens joke") and write funny notes from the evening, like in the old spreadsheet
+- **More for the side-runner:** scenery from past themes, a daily course that is the same for everyone, and pick-ups
 - **Calendar:** .ics invitation for the next evening
 - **Notifications:** email when a new evening is created
 

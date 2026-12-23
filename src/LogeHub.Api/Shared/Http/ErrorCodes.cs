@@ -32,6 +32,7 @@ public static class ValidationCodes
     public const string MaxLength = "max_length";
     public const string NotFound = "not_found";
     public const string Min = "min";
+    public const string Max = "max";
     public const string NotAllowed = "not_allowed";
     public const string InFuture = "in_future";
 }

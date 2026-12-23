@@ -1,0 +1,156 @@
+/* "Hjem fra Logen" on its own page. The game itself is drawn on the canvas, see draw.ts. */
+
+.runner {
+  --ink: var(--card-ink);
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  width: min(100%, 30rem);
+  padding: 0 0.25rem 1rem;
+  color: var(--ink);
+}
+
+.runner p {
+  margin: 0;
+}
+
+.runner-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--floor);
+  /* A tap is a jump: no scrolling, zooming, marked text or menus. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.runner-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.runner-score {
+  position: absolute;
+  inset: 0.5rem 0.75rem auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 0.4rem var(--floor);
+  pointer-events: none;
+}
+
+.runner-distance {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.runner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: var(--backdrop);
+  text-align: center;
+}
+
+.runner-overlay-crashed {
+  background: color-mix(in srgb, var(--backdrop) 75%, transparent);
+  /* The crash is seen first. */
+  animation: runner-overlay-in 0.25s 0.35s var(--ease-out) backwards;
+}
+
+@keyframes runner-overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.runner-overlay .pong-button {
+  min-height: 3rem;
+  touch-action: manipulation;
+}
+
+.runner-overlay .pong-button:focus-visible {
+  outline: 3px solid var(--card-ink);
+  outline-offset: 3px;
+}
+
+.runner-record {
+  color: var(--upcoming);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.runner-unsaved {
+  color: var(--warning);
+}
+
+.runner-records {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.runner-records h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.runner-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.runner-list li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.runner-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.runner-list li[aria-current] {
+  background: var(--card);
+  color: var(--upcoming);
+}
+
+.runner-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.runner-metres {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 56rem) {
+  .runner {
+    /* The whole game fits below the header. */
+    width: min(100%, 60rem, calc((100svh - 11rem) * 1.6));
+    min-width: 30rem;
+  }
+
+  .runner-stage {
+    aspect-ratio: 16 / 10;
+  }
+}

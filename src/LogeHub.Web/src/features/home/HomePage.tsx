@@ -27,6 +27,7 @@ import { MeyerPage } from '../play/MeyerPage'
 import '../play/play.css'
 import { PlayList } from '../play/PlayList'
 import { useMeyer } from '../play/useMeyer'
+import { RunnerPage } from '../runner/RunnerPage'
 import { Link, navigate, paths, useRoute } from '../../lib/router'
 import { CalendarIcon, DiceIcon, LaughIcon, PlusIcon } from '../../components/icons'
 import { SiteHeader } from '../../components/SiteHeader'
@@ -36,10 +37,10 @@ import { PhotoTable } from './PhotoTable'
 /**
  * The signed-in page: a header, the beer pong table with photos and the overview, and a board below
  * with the evening lists, the games to play and their rules, or the memories (jokes and photos).
- * Evenings, rules and jokes open in a popup, and Meyer is played on a page of its own, without the table.
+ * Evenings, rules and jokes open in a popup, and the games are played on pages of their own, without the table.
  * One button, e.g. "Ny aften", floats in the bottom right corner, following what the board shows.
  * The header and table stay mounted between pages.
- * See docs/features/evenings.md, game-rules.md, playable-games.md, photo-upload.md, jokes.md and rsvp.md.
+ * See docs/features/evenings.md, game-rules.md, playable-games.md, side-runner.md, photo-upload.md, jokes.md and rsvp.md.
  */
 export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: (me: Me) => void; onSignOut: () => void }) {
   const [profileOpen, setProfileOpen] = useState(false)
@@ -167,11 +168,11 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
     </EveningDialog>
   )
 
-  if (route.page === 'meyer') {
+  if (route.page === 'meyer' || route.page === 'runner') {
     return (
       <main className="pong-floor pong-floor-page">
         {header}
-        <MeyerPage game={meyer} members={members} onChange={setMeyer} />
+        {route.page === 'meyer' ? <MeyerPage game={meyer} members={members} onChange={setMeyer} /> : <RunnerPage me={me} />}
         {profileDialog}
       </main>
     )
