@@ -56,6 +56,11 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **Events are evenings with a `type`, not a table of their own** (2026-12-22). The lodge also does things outside the seasons, such as a Christmas dinner, with no host, theme or season. They are shown in the same list as the evenings and follow the same rules on dates and deletion, and later features such as RSVP and photos fit both, so one table and one API is simpler than two of each. The cost is that host and season are nullable; a check constraint keeps each type to its own fields. See [events.md](features/events.md).
 
+## RSVP
+
+- **Only "Kommer" and "Kommer ikke", and the host always comes** (2026-12-23). With six members the host needs a clear number, and an answer can be changed at any time. The host is worked out from the evening rather than stored as an answer, so it stays right when the host changes. See [rsvp.md](features/rsvp.md).
+- **Changing the date clears the answers, and answers are hidden once the date has passed** (2026-12-23). A yes to one date is not a yes to another, and answers say what people planned, not who was there.
+
 ## Game rules
 
 - **Game rules are stored in the database and every member can edit them** (2026-12-21). House rules change at the table, so all six should be able to fix them without a commit. One plain list sorted by name, no types or grouping, since there will only be a handful of games. Plain text with line breaks rather than Markdown, to avoid a package. "Last edited by" instead of an edit history. See [game-rules.md](features/game-rules.md).

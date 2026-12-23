@@ -1,6 +1,6 @@
 # Feature: RSVP
 
-**Status:** 📋 Spec awaiting approval
+**Status:** ✅ Done
 
 ## Purpose
 The host needs to know how many to buy food and drinks for, and everyone wants to know who is coming. Each member answers on the site instead of in a chat thread.
@@ -55,7 +55,7 @@ UI text is in Danish.
   - Two buttons, "Kommer" and "Kommer ikke", with your answer marked. The host sees "Du er vært, så du kommer." instead.
   - Below them, the members in up to three groups, each with its number: "Kommer (3)", "Kommer ikke (1)" and "Mangler svar (2)". Empty groups are left out. The host is in the first group, as "{name} (vært)". Names are never shortened.
   - A new answer shows once it is saved. The buttons are disabled meanwhile.
-- **Table:** the next evening or event's card shows "Kommer du?" on its bottom line, next to the arrow, until you have answered. After that, and for the host, it shows the number coming, "{n} kommer". The card keeps its height, so the table keeps its size.
+- **Table:** the next evening or event's card shows "Kommer du?" on its bottom line, next to the arrow, until you have answered. After that, and for the host, it shows the number coming, "{n} kommer". The card keeps its height, so the table keeps its size: a long theme or place ends in "…" on the card, and is shown in full in the popup.
 - **Edit form:** when the date is changed and someone has answered, a note by the date field says "Svarene nulstilles, når datoen ændres."
 - Errors: "Dit svar kunne ikke gemmes. Prøv igen.", "Datoen er gået, så du kan ikke svare længere." and "Svarene kunne ikke hentes." If the answers cannot be fetched, the evenings still show.
 
@@ -68,19 +68,15 @@ UI text is in Danish.
 - Numbers in the list of evenings.
 
 ## Acceptance criteria
-- [ ] A member can answer for an upcoming evening or event, and change the answer.
-- [ ] The popup shows who is coming, who is not and who has not answered.
-- [ ] The card on the table asks for an answer until there is one, then shows how many are coming, without changing the table's size.
-- [ ] The host counts as coming without answering, also after the host is changed.
-- [ ] Past evenings and events show no answers and accept none.
-- [ ] Changing the date clears the answers, and other edits keep them.
-- [ ] An evening or event with answers can be deleted.
-- [ ] Integration tests cover both endpoints, the rules, validation, 401, 403 and 404.
-- [ ] The pages work on mobile.
+- [x] A member can answer for an upcoming evening or event, and change the answer.
+- [x] The popup shows who is coming, who is not and who has not answered.
+- [x] The card on the table asks for an answer until there is one, then shows how many are coming, without changing the table's size.
+- [x] The host counts as coming without answering, also after the host is changed.
+- [x] Past evenings and events show no answers and accept none.
+- [x] Changing the date clears the answers, and other edits keep them.
+- [x] An evening or event with answers can be deleted.
+- [x] Integration tests cover both endpoints, the rules, validation, 401, 403 and 404.
+- [x] The pages work on mobile.
 
-## Build plan
-- **Shared:** `Shared/Rsvps/Rsvp.cs` and `RsvpRepository.cs`, the entity in `AppDbContext`, the migration `AddRsvps`, and the error code `host_is_coming`. Saving is one upsert, so a double tap cannot fail.
-- **API:** `Features/Rsvps/` with `RsvpsEndpoints`, `GetRsvps` and `SetRsvp`. `UpdateEvening` clears the answers when the date changes, in the same transaction as the edit.
-- **Web:** `api/rsvps.ts`, `features/rsvps/useRsvps.ts` and `RsvpSection.tsx`, plus changes to `HomePage`, `EveningPage`, `TableOverview` and `EveningForm`.
-- **Tests:** `RsvpsEndpointsTests.cs`, and the date change and deletion in `EveningsEndpointsTests.cs`.
-- **Docs:** `evenings.md`, `events.md`, `decisions.md` and `BACKLOG.md`.
+## Decided questions
+- "Måske" as a third answer? No, two answers give the host a clear number (decided 2026-12-23).
