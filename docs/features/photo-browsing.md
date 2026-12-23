@@ -1,6 +1,6 @@
 # Feature: Photo browsing
 
-**Status:** 📋 Waiting for approval
+**Status:** 🔨 In progress
 
 ## Purpose
 Looking through the photos should be quick, also on mobile data. Today a large photo can only be closed, so seeing the next one means going back to the grid. And the grid and the cups load every photo at full size to show it in a small square or circle.
@@ -37,9 +37,10 @@ Each photo gets a small version: a JPEG, 400 pixels on its shortest side, so it 
 No database changes and no new packages.
 
 ## Page
-The popup with a large photo, opened from "Billeder" or from a cup:
+The popup with a large photo, opened from "Billeder". It now fills the screen, with the photo in the middle:
 
-- **Order:** all photos, newest first, as in the grid, starting with the one that was opened. Also from a cup.
+- **From a cup:** the photo is shown alone, as before, with the same popup. Everything below about changing photo is only for "Billeder".
+- **Order:** all photos, newest first, as in the grid, starting with the one that was opened.
 - **Swipe left and right:** the photo follows the finger, with the next one coming in beside it. Letting go past 40% of the width, or with a quick flick, changes photo. Otherwise it slides back. At the first and the last photo it gives a little and slides back.
 - **Swipe down:** the photo follows the finger and the background gets lighter. Letting go far enough down, or with a flick, closes the popup.
 - **Zoom:** pinching works as today. While zoomed in, a swipe moves around in the photo instead of changing it.
@@ -64,11 +65,12 @@ The gestures are written for this popup with pointer events and CSS transitions,
 - [ ] Deleting a photo also deletes its small version.
 - [ ] Swiping, flicking, the arrow keys and the arrow buttons change photo, and nothing breaks at the first and the last one.
 - [ ] Swiping down closes the popup.
+- [ ] A photo opened from a cup is shown alone.
 - [ ] Pinch zoom still works, and swiping while zoomed in does not change photo.
 - [ ] A swipe can be caught and turned around before it has finished.
 - [ ] Reduced motion is respected.
 - [ ] Integration tests cover the happy path, validation, 401, 403 and 404; the Supabase Storage client is tested against recorded responses.
 - [ ] Tried on a real iPhone or Android phone.
 
-## Open questions
-- Should a photo opened from a cup also browse through all the photos? Suggested: yes, so the popup works the same everywhere.
+## Decided questions
+- Should a photo opened from a cup also browse through all the photos? No, only from "Billeder" (decided 2026-12-23).
