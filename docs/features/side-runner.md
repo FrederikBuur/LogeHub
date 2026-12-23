@@ -15,18 +15,24 @@ You are the pong ball, rolling home from an evening along an endless row of wood
 
 ## The game
 - **Rolling:** the ball rolls by itself, and the speed never stops rising: 8 metres a second at the start, 11 after 100 m, 16 after 1 km and 20 after 2 km.
-- **Jumping:** the only control. A tap gives a short jump, holding gives a higher one. Tap or click anywhere on the game, or use space or arrow up. No double jump.
+- **Jumping:** the only control. A tap gives a short jump, holding gives a higher one. Tap or click anywhere on the game, or use space or arrow up. No double jump. The ball is heavy: the longest jump is 2.4 m high and lasts two thirds of a second. It bounces a little when it lands, only for show.
 - **The score is the distance** in whole metres, and nothing else.
 
 | Obstacle | What it does |
 |---|---|
-| Red cup, alone or up to three in a row | Ends the run if the ball hits it |
-| Gap between two tables | Ends the run if the ball falls in |
-| Die tumbling towards the ball | Ends the run if the ball hits it. Comes after 200 m |
-| Puddle of beer | The ball gets sticky, so jumps are lower for a second. Comes after 400 m |
+| Red cup, alone or up to three in a row | Jump over |
+| Gap between two tables | Jump over |
+| Beer crate, alone or up to three in a row | Jump up and roll across it. Hitting the front ends the run. From 60 m |
+| Low lamp, alone or up to three in a row | Roll under it. Jumping into it ends the run. From 100 m |
+| Die tumbling towards the ball | Jump over. From 160 m |
+| Orange ball bouncing towards the ball | Roll under it or jump over it, depending on how high it is when they meet. From 230 m |
+| Puddle of beer | The ball gets sticky, so jumps are lower for a second. From 320 m |
+
+Hitting an obstacle or falling into a gap ends the run.
 
 **The course**
 - It is generated during the run from a random seed. The same seed always gives the same course, so a course can be repeated when testing, and a daily course can be added later.
+- The spacing is uneven: some obstacles come right after each other, and others after a long wait. The same kind seldom comes twice in a row.
 - It can always be passed. The distance between obstacles follows the speed, and only a single cup or a small gap comes right after a puddle.
 - It gets harder all the way: the obstacles come closer together, and more of them need a held jump (three cups and wide gaps). Puddles become more common too.
 - The first 30 m are empty.
@@ -105,7 +111,7 @@ Built in this order: the game, then the records and flags.
 ## Acceptance criteria
 - [x] A member can start, jump, jump higher by holding, crash and run again, by touch, mouse and keyboard.
 - [x] Each run has a new course that gets faster and can always be passed.
-- [x] The four obstacles work as described.
+- [x] The obstacles work as described.
 - [x] The view ahead and the speed are the same on a phone and a wide screen, and at 60 and 120 Hz.
 - [x] The best distance is saved, and a worse or equal one never replaces it.
 - [x] The list shows every member's record, and flags show them on the course.
