@@ -1,24 +1,31 @@
 import { STEP } from '../highscores/step'
-import { createCity, droneAt, helicopterSpeedAt, openingAt, type Anchor, type City, type Obstacle } from './city'
+import { createCourse, flyingAt, heatingAt, openingAt, seaAt, type Anchor, type Course, type IceCream, type Obstacle } from './course'
 
 /**
- * The agent's movement, the rope and what ends a run, without drawing. Moves in fixed steps.
+ * The passenger's movement, the rope, the heat and what ends a run, without drawing. Moves in fixed steps.
  * Distances are in metres and times in seconds. See docs/features/grappling-hook.md.
  */
 
-/** Heavier than the real 9.8, so the agent has weight instead of floating. */
+/** Heavier than the real 9.8, so the passenger has weight instead of floating. */
 const GRAVITY = 27
-export const AGENT_RADIUS = 0.45
+export const BODY_RADIUS = 0.45
 /** Slightly smaller than it looks, so a near miss is a miss. */
 const HIT_RADIUS = 0.35
-export const DRONE_RADIUS = 0.6
+const FLYING_RADIUS = 0.6
+const CHILI_WIDTH = 0.3
+/** An iceberg gets this much lower for each metre from its top. */
+export const ICE_SLOPE = 1.8
+/** Generous, so an ice cream that looks taken is taken. */
+const ICE_CREAM_RADIUS = 1.2
+/** How much of the heat an ice cream takes away. */
+const COOLING = 0.65
 
 /** How far the hook can fly. */
 export const REACH = 10.5
-/** How far above the agent an anchor must be. */
+/** How far above the passenger an anchor must be. */
 const ABOVE = 1.2
 const SHORTEST_ROPE = 3
-/** How fast the rope shortens, and how fast when the swing would otherwise touch the street. */
+/** How fast the rope shortens, and how fast when the swing would otherwise touch the sea. */
 const REEL = 1.2
 const REEL_TO_CLEAR = 9
 const CLEARANCE = 1.6
@@ -29,42 +36,42 @@ const swingSpeedAt = (x: number) => 13 + 0.1 * Math.sqrt(Math.max(x, 0))
 const FIRST_ROPE = 5
 const FIRST_ANGLE = 0.85
 
-/** The helicopter is never further behind than this. */
-const FURTHEST_BEHIND = 22
-
-export type End = 'street' | 'laser' | 'drone' | 'helicopter'
+export type End = 'sea' | 'heat' | 'iceberg' | 'chilies' | 'noodles' | 'seagull'
 
 export type Run = {
-  city: City
+  course: Course
   time: number
   x: number
   y: number
   speedX: number
   speedY: number
-  /** What the agent swings from, and how long the rope is. */
+  /** What the passenger swings from, and how long the rope is. */
   rope: { anchor: Anchor; length: number; since: number } | null
   /** The anchor the hook will take when pressing. */
   marked: Anchor | null
   holding: boolean
-  /** Until the first press, the agent hangs on the first rope and the helicopter waits. */
+  /** Until the first press, the passenger hangs on the first rope and the heat does not rise. */
   started: boolean
-  /** The furthest the agent has been. */
+  /** The furthest the passenger has been. */
   furthest: number
-  /** The front of the helicopter. */
-  helicopterX: number
-  helicopterY: number
-  /** What ended the run. The agent keeps falling for a while after it, for show. */
+  /** From the chili: 0 is cool, and 1 ends the run. */
+  heat: number
+  /** The ice creams that are eaten. */
+  eaten: Set<IceCream>
+  /** When the last one was eaten. */
+  cooledAt: number
+  /** What ended the run. The passenger keeps falling for a while after it, for show. */
   crash: { how: End; time: number } | null
 }
 
 export function newRun(seed: number): Run {
-  const city = createCity(seed)
-  city.extendTo(40)
-  const anchor = city.anchors[0]
+  const course = createCourse(seed)
+  course.extendTo(40)
+  const anchor = course.anchors[0]
   const x = anchor.x - Math.sin(FIRST_ANGLE) * FIRST_ROPE
   const y = anchor.y - Math.cos(FIRST_ANGLE) * FIRST_ROPE
   return {
-    city,
+    course,
     time: 0,
     x,
     y,
@@ -75,8 +82,9 @@ export function newRun(seed: number): Run {
     holding: false,
     started: false,
     furthest: 0,
-    helicopterX: x - FURTHEST_BEHIND,
-    helicopterY: 9,
+    heat: 0.25,
+    eaten: new Set(),
+    cooledAt: -10,
     crash: null,
   }
 }
@@ -97,7 +105,7 @@ export function release(run: Run) {
 function findAnchor(run: Run) {
   let nearest: Anchor | null = null
   let shortest = REACH
-  for (const anchor of run.city.anchors) {
+  for (const anchor of run.course.anchors) {
     if (anchor.x < run.x) continue
     if (anchor.x > run.x + REACH) break
     const distance = Math.hypot(anchor.x - run.x, anchor.y - run.y)
@@ -109,23 +117,26 @@ function findAnchor(run: Run) {
   return nearest
 }
 
-function hits(run: Run, obstacle: Obstacle) {
-  if (obstacle.kind === 'drone') {
-    const drone = droneAt(obstacle, run.time)
-    return Math.hypot(run.x - drone.x, run.y - drone.y) < HIT_RADIUS + DRONE_RADIUS
+/** What the passenger hits, if anything. A gate is hit as the iceberg or the chilies it is made of. */
+function hitBy(run: Run, obstacle: Obstacle): End | null {
+  if (obstacle.kind === 'noodles' || obstacle.kind === 'seagull') {
+    const { x, y } = flyingAt(obstacle, run.time)
+    return Math.hypot(run.x - x, run.y - y) < HIT_RADIUS + FLYING_RADIUS ? obstacle.kind : null
   }
-  if (Math.abs(run.x - obstacle.x) > HIT_RADIUS) return false
-  if (obstacle.kind === 'laser-gate') {
-    const { low, high } = openingAt(obstacle, run.time)
-    return run.y - HIT_RADIUS < low || run.y + HIT_RADIUS > high
-  }
-  return obstacle.kind === 'laser-above' ? run.y + HIT_RADIUS > obstacle.y : run.y - HIT_RADIUS < obstacle.y
+  const away = Math.abs(run.x - obstacle.x)
+  const { low, high } =
+    obstacle.kind === 'gate'
+      ? openingAt(obstacle, run.time)
+      : { low: obstacle.kind === 'iceberg' ? obstacle.y : -Infinity, high: obstacle.kind === 'chilies' ? obstacle.y : Infinity }
+  if (run.y - HIT_RADIUS < low - away * ICE_SLOPE) return 'iceberg'
+  if (away < HIT_RADIUS + CHILI_WIDTH / 2 && run.y + HIT_RADIUS > high) return 'chilies'
+  return null
 }
 
-/** Swings on the rope: it never gets longer, so the agent moves around the anchor. */
+/** Swings on the rope: it never gets longer, so the passenger moves around the anchor. */
 function swing(run: Run, rope: NonNullable<Run['rope']>) {
   if (run.started) {
-    const tooLow = rope.anchor.y - rope.length < CLEARANCE
+    const tooLow = rope.anchor.y - rope.length < seaAt(run.x) + CLEARANCE
     rope.length = Math.max(rope.length - (tooLow ? REEL_TO_CLEAR : REEL) * STEP, SHORTEST_ROPE)
     const speed = Math.hypot(run.speedX, run.speedY)
     if (run.speedX > 0 && speed < swingSpeedAt(run.x)) {
@@ -154,15 +165,16 @@ export function step(run: Run) {
   run.time += STEP
 
   if (run.crash) {
-    if (run.crash.how === 'helicopter') return
-    run.speedY -= GRAVITY * STEP
+    // Falls into the sea, and sinks slowly.
+    const inSea = run.y < seaAt(run.furthest)
+    run.speedY = inSea ? -0.8 : run.speedY - GRAVITY * STEP
+    if (inSea) run.speedX *= 0.98
     run.x += run.speedX * STEP * 0.4
-    run.y = Math.max(run.y + run.speedY * STEP, AGENT_RADIUS)
-    if (run.y === AGENT_RADIUS) run.speedX *= 0.9
+    run.y += run.speedY * STEP
     return
   }
 
-  run.city.extendTo(run.x + 40)
+  run.course.extendTo(run.x + 40)
   run.speedY -= GRAVITY * STEP
   run.x += run.speedX * STEP
   run.y += run.speedY * STEP
@@ -176,9 +188,13 @@ export function step(run: Run) {
   }
 
   run.furthest = Math.max(run.furthest, run.x)
-  if (run.started) {
-    run.helicopterX = Math.max(run.helicopterX + helicopterSpeedAt(run.helicopterX) * STEP, run.x - FURTHEST_BEHIND)
-    run.helicopterY += (Math.max(run.y + 1.5, 4) - run.helicopterY) * STEP * 1.5
+  if (run.started) run.heat += heatingAt(run.x) * STEP
+  for (const iceCream of run.course.iceCreams) {
+    if (iceCream.x > run.x + 2) break
+    if (run.eaten.has(iceCream) || Math.hypot(iceCream.x - run.x, iceCream.y - run.y) > ICE_CREAM_RADIUS) continue
+    run.eaten.add(iceCream)
+    run.heat = Math.max(run.heat - COOLING, 0)
+    run.cooledAt = run.time
   }
 
   const how = endOf(run)
@@ -186,16 +202,18 @@ export function step(run: Run) {
     run.crash = { how, time: run.time }
     run.rope = null
     run.marked = null
-    if (how !== 'street') run.speedY = Math.max(run.speedY, 2)
+    if (how !== 'sea') run.speedY = Math.max(run.speedY, 5)
   }
 }
 
 function endOf(run: Run): End | null {
-  if (run.y < AGENT_RADIUS) return 'street'
-  if (run.helicopterX > run.x - AGENT_RADIUS) return 'helicopter'
-  for (const obstacle of run.city.obstacles) {
-    if (obstacle.x > run.x + 3) break
-    if (obstacle.x > run.x - 3 && hits(run, obstacle)) return obstacle.kind === 'drone' ? 'drone' : 'laser'
+  if (run.y < seaAt(run.x) + BODY_RADIUS) return 'sea'
+  if (run.heat >= 1) return 'heat'
+  for (const obstacle of run.course.obstacles) {
+    if (obstacle.x > run.x + 4) break
+    if (obstacle.x < run.x - 4) continue
+    const hit = hitBy(run, obstacle)
+    if (hit) return hit
   }
   return null
 }

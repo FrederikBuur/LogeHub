@@ -10,6 +10,7 @@ const NAMES = {
   card: '--card',
   upcoming: '--upcoming',
   event: '--event',
+  warning: '--warning',
   white: '--on-color',
 }
 
