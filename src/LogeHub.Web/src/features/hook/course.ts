@@ -1,7 +1,7 @@
 import { randomFrom } from '../highscores/random'
 
 /**
- * The course in "ThaiTanic": the anchors, the ice creams and what is in the way, made up as the passenger swings.
+ * The course in "ThaiTanic": the anchors, the milk and creme fraiche, and what is in the way, made up as the passenger swings.
  * Distances are in metres, and heights are above where the sea is at the start. The same seed always gives the
  * same course. See docs/features/grappling-hook.md.
  */
@@ -9,7 +9,8 @@ import { randomFrom } from '../highscores/random'
 /** What the hook takes hold of. Only the looks differ. */
 export type Anchor = { x: number; y: number; looks: 'mast' | 'funnel' | 'temple' | 'lantern' }
 
-export type IceCream = { x: number; y: number; looks: 'cone' | 'lolly' | 'coconut' }
+/** Takes some of the heat away. Only the looks differ. */
+export type Cooler = { x: number; y: number; looks: 'milk' | 'creme-fraiche' }
 
 export type Obstacle =
   /** Stands in the sea, with its top at `y`. */
@@ -24,12 +25,12 @@ export type Obstacle =
   | { kind: 'seagull'; x: number; y: number; phase: number }
 
 const ANCHOR_LOOKS = ['mast', 'funnel', 'temple', 'lantern'] as const
-const ICE_LOOKS = ['cone', 'lolly', 'coconut'] as const
+const COOLER_LOOKS = ['milk', 'creme-fraiche'] as const
 
 /** The passenger hangs here at the start, so the first swing ends at 0 metres. */
 const FIRST_ANCHOR: Anchor = { x: -4, y: 9.5, looks: 'mast' }
 
-const FIRST_ICE_FROM = 40
+const FIRST_COOLER_FROM = 40
 const STILL_FROM = 120
 const FLYING_FROM = 300
 const GATES_FROM = 500
@@ -69,7 +70,7 @@ export function openingAt(gate: Gate, time: number) {
 export type Course = {
   /** All in the order the passenger meets them. Grow with `extendTo`. */
   anchors: Anchor[]
-  iceCreams: IceCream[]
+  coolers: Cooler[]
   obstacles: Obstacle[]
   extendTo: (x: number) => void
 }
@@ -79,9 +80,9 @@ export function createCourse(seed: number): Course {
   const between = (min: number, max: number) => min + (max - min) * random()
   const oneOf = <T>(options: readonly T[]) => options[Math.floor(random() * options.length)]
   const anchors: Anchor[] = [FIRST_ANCHOR]
-  const iceCreams: IceCream[] = []
+  const coolers: Cooler[] = []
   const obstacles: Obstacle[] = []
-  let nextIce = FIRST_ICE_FROM
+  let nextCooler = FIRST_COOLER_FROM
 
   /** What stands between two anchors, if anything. */
   function addObstacle(x: number) {
@@ -111,12 +112,12 @@ export function createCourse(seed: number): Course {
       anchors.push(next)
       if (next.x - last.x < 7) continue
       const spot = last.x + (next.x - last.x) * between(0.35, 0.65)
-      if (spot > nextIce) {
-        iceCreams.push({ x: spot, y: between(4.5, 8.5), looks: oneOf(ICE_LOOKS) })
-        nextIce = spot + between(35, 60)
+      if (spot > nextCooler) {
+        coolers.push({ x: spot, y: between(4.5, 8.5), looks: oneOf(COOLER_LOOKS) })
+        nextCooler = spot + between(35, 60)
       } else addObstacle(spot)
     }
   }
 
-  return { anchors, iceCreams, obstacles, extendTo }
+  return { anchors, coolers, obstacles, extendTo }
 }

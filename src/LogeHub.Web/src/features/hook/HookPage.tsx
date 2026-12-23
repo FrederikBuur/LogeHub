@@ -5,8 +5,8 @@ import { metres, newRun, press, release, step, type End, type Run } from './hook
 
 const ENDINGS: Record<End, string> = {
   sea: 'Du røg i havet.',
-  heat: 'Chilien vandt. Du nåede ikke en is i tide.',
-  iceberg: 'Du ramte et isbjerg. Det var ikke den slags is!',
+  heat: 'Chilien vandt. Og du fik aldrig din is.',
+  iceberg: 'Du ramte et isbjerg. Endelig is, men ikke den slags!',
   chilies: 'Du ramte en stribe chili. Mere chili hjalp ikke.',
   noodles: 'Du ramte en skål nudler.',
   seagull: 'Du ramte en måge.',
@@ -15,7 +15,7 @@ const ENDINGS: Record<End, string> = {
 const game: DistanceGame<Run> = {
   key: 'hook',
   title: 'ThaiTanic',
-  help: 'Du har spist chili og skal finde is, før det brænder helt på. Hold for at svinge, slip for at flyve.',
+  help: 'Du har spist chili og vil have is, men her er kun mælk og creme fraiche. Hold for at svinge, slip for at flyve.',
   again: 'Prøv igen',
   newRun,
   step,
@@ -28,5 +28,5 @@ const game: DistanceGame<Run> = {
   draw,
 }
 
-/** "ThaiTanic": a passenger full of chili swings over a sinking ship to find ice cream, for one player. See docs/features/grappling-hook.md. */
+/** "ThaiTanic": a passenger full of chili swings over a sinking ship looking for ice cream, but finds only milk and creme fraiche, for one player. See docs/features/grappling-hook.md. */
 export const HookPage = ({ me }: { me: Me }) => <HighscoreGamePage game={game} me={me} />

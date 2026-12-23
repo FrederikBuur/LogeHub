@@ -1,5 +1,5 @@
 import { STEP } from '../highscores/step'
-import { createCourse, flyingAt, heatingAt, openingAt, seaAt, type Anchor, type Course, type IceCream, type Obstacle } from './course'
+import { createCourse, flyingAt, heatingAt, openingAt, seaAt, type Anchor, type Course, type Cooler, type Obstacle } from './course'
 
 /**
  * The passenger's movement, the rope, the heat and what ends a run, without drawing. Moves in fixed steps.
@@ -15,9 +15,9 @@ const FLYING_RADIUS = 0.6
 const CHILI_WIDTH = 0.3
 /** An iceberg gets this much lower for each metre from its top. */
 export const ICE_SLOPE = 1.8
-/** Generous, so an ice cream that looks taken is taken. */
-const ICE_CREAM_RADIUS = 1.2
-/** How much of the heat an ice cream takes away. */
+/** Generous, so one that looks taken is taken. */
+const COOLER_RADIUS = 1.2
+/** How much of the heat one takes away. */
 const COOLING = 0.65
 
 /** How far the hook can fly. */
@@ -56,9 +56,9 @@ export type Run = {
   furthest: number
   /** From the chili: 0 is cool, and 1 ends the run. */
   heat: number
-  /** The ice creams that are eaten. */
-  eaten: Set<IceCream>
-  /** When the last one was eaten. */
+  /** The milk and creme fraiche already taken. */
+  taken: Set<Cooler>
+  /** When the last one was taken. */
   cooledAt: number
   /** What ended the run. The passenger keeps falling for a while after it, for show. */
   crash: { how: End; time: number } | null
@@ -83,7 +83,7 @@ export function newRun(seed: number): Run {
     started: false,
     furthest: 0,
     heat: 0.25,
-    eaten: new Set(),
+    taken: new Set(),
     cooledAt: -10,
     crash: null,
   }
@@ -189,10 +189,10 @@ export function step(run: Run) {
 
   run.furthest = Math.max(run.furthest, run.x)
   if (run.started) run.heat += heatingAt(run.x) * STEP
-  for (const iceCream of run.course.iceCreams) {
-    if (iceCream.x > run.x + 2) break
-    if (run.eaten.has(iceCream) || Math.hypot(iceCream.x - run.x, iceCream.y - run.y) > ICE_CREAM_RADIUS) continue
-    run.eaten.add(iceCream)
+  for (const cooler of run.course.coolers) {
+    if (cooler.x > run.x + 2) break
+    if (run.taken.has(cooler) || Math.hypot(cooler.x - run.x, cooler.y - run.y) > COOLER_RADIUS) continue
+    run.taken.add(cooler)
     run.heat = Math.max(run.heat - COOLING, 0)
     run.cooledAt = run.time
   }

@@ -3,7 +3,7 @@ import { drawFlags } from '../highscores/flags'
 import type { Scene } from '../highscores/HighscoreGamePage'
 import type { Palette } from '../highscores/palette'
 import { variation } from '../highscores/random'
-import { flyingAt, openingAt, seaAt, type Anchor, type IceCream } from './course'
+import { flyingAt, openingAt, seaAt, type Anchor, type Cooler } from './course'
 import { ICE_SLOPE, type Run } from './hook'
 
 /** The drawing always shows this many metres across, so everyone sees equally far ahead on any screen. */
@@ -21,7 +21,7 @@ const FLAG_SCALE = VIEW_WIDTH / 14
 const HOOK_SECONDS = 0.07
 /** From this much heat, the passenger breathes fire and the edges glow. */
 const HOT = 0.6
-/** How long the relief is seen after an ice cream. */
+/** How long the relief is seen after milk or creme fraiche. */
 const RELIEF_SECONDS = 0.6
 
 /** Colours of real things, which are not in the palette. */
@@ -36,7 +36,7 @@ const FUNNEL = '#c98a3c'
 /** Darker, for what stands behind the passenger. */
 const TEMPLE = '#6e5a2c'
 const FUNNEL_DARK = '#7a5730'
-const PINK = '#f0a3b4'
+const MILK_BLUE = '#2f6fb5'
 
 type Ctx = CanvasRenderingContext2D
 type Point = [number, number]
@@ -84,8 +84,8 @@ export function draw(ctx: Ctx, width: number, height: number, scene: Scene<Run>)
   ctx.restore()
 
   for (const anchor of anchors) drawAnchor(ctx, anchor, anchor === run.marked, x, y, palette)
-  for (const iceCream of run.course.iceCreams) {
-    if (iceCream.x > left - 2 && iceCream.x < right + 2 && !run.eaten.has(iceCream)) drawIceCream(ctx, iceCream, time, palette)
+  for (const cooler of run.course.coolers) {
+    if (cooler.x > left - 2 && cooler.x < right + 2 && !run.taken.has(cooler)) drawCooler(ctx, cooler, time, palette)
   }
   for (const obstacle of run.course.obstacles) {
     if (obstacle.x < left - 4 || obstacle.x > right + 4) continue
@@ -313,7 +313,7 @@ function drawAnchor(ctx: Ctx, anchor: Anchor, marked: boolean, fromX: number, fr
 }
 
 /** A cold glow around it tells it from everything that hurts. */
-function drawIceCream(ctx: Ctx, { x, y, looks }: IceCream, time: number, palette: Palette) {
+function drawCooler(ctx: Ctx, { x, y, looks }: Cooler, time: number, palette: Palette) {
   ctx.save()
   ctx.translate(x, -y + 0.12 * Math.sin(time * 2.5 + x))
   ctx.fillStyle = ICE
@@ -321,38 +321,39 @@ function drawIceCream(ctx: Ctx, { x, y, looks }: IceCream, time: number, palette
   circle(ctx, 0, 0, 1.25)
   circle(ctx, 0, 0, 0.95)
   ctx.globalAlpha = 1
-  if (looks === 'cone') {
-    ctx.fillStyle = palette.wood
-    shape(ctx, [-0.38, 0], [0.38, 0], [0, 0.95])
-    ctx.fillStyle = PINK
-    circle(ctx, -0.2, -0.12, 0.3)
-    ctx.fillStyle = palette.cream
-    circle(ctx, 0.2, -0.12, 0.3)
-    ctx.fillStyle = palette.upcoming
-    circle(ctx, 0, -0.48, 0.3)
-  } else if (looks === 'lolly') {
-    ctx.fillStyle = palette.woodLight
-    ctx.fillRect(-0.07, 0.4, 0.14, 0.5)
-    for (const [i, color] of [PINK, palette.cream, palette.event].entries()) {
-      ctx.fillStyle = color
-      ctx.beginPath()
-      ctx.roundRect(-0.33, -0.7 + i * 0.38, 0.66, 0.39, i === 0 ? [0.33, 0.33, 0, 0] : 0)
-      ctx.fill()
-    }
-  } else {
-    // Coconut ice cream in the shell, as on a Thai beach.
+  if (looks === 'milk') {
+    // A carton with a folded top.
     ctx.fillStyle = palette.white
-    for (const [px, py] of [[-0.28, -0.12], [0.28, -0.12], [0, -0.36]]) circle(ctx, px, py, 0.29)
-    ctx.fillStyle = '#6b4526'
-    ctx.beginPath()
-    ctx.arc(0, 0, 0.62, 0, Math.PI)
-    ctx.fill()
+    ctx.fillRect(-0.4, -0.35, 0.8, 1.1)
+    shape(ctx, [-0.4, -0.35], [0.4, -0.35], [0.22, -0.72], [-0.22, -0.72])
+    ctx.fillRect(-0.24, -0.9, 0.48, 0.2)
+    ctx.fillStyle = MILK_BLUE
+    ctx.fillRect(-0.4, -0.38, 0.8, 0.08)
+    ctx.fillRect(-0.4, 0.45, 0.8, 0.3)
+    label(ctx, 'MÆLK', 0.12, 0.23, MILK_BLUE)
+  } else {
+    // A tub with a lid, and a dollop that is almost an ice cream.
+    ctx.fillStyle = palette.white
+    circle(ctx, 0, -0.42, 0.26)
+    circle(ctx, 0.05, -0.64, 0.15)
     ctx.fillStyle = palette.cream
-    ctx.fillRect(-0.62, -0.05, 1.24, 0.12)
-    ctx.fillStyle = palette.cupRed
-    circle(ctx, 0.05, -0.66, 0.1)
+    shape(ctx, [-0.62, -0.2], [0.62, -0.2], [0.48, 0.65], [-0.48, 0.65])
+    ctx.fillStyle = palette.green
+    ctx.beginPath()
+    ctx.roundRect(-0.68, -0.34, 1.36, 0.2, 0.06)
+    ctx.fill()
+    label(ctx, 'CREME', 0.08, 0.27, palette.greenDark)
+    label(ctx, 'FRAICHE', 0.37, 0.22, palette.greenDark)
   }
   ctx.restore()
+}
+
+function label(ctx: Ctx, text: string, y: number, size: number, color: string) {
+  ctx.fillStyle = color
+  ctx.font = `800 ${size}px Jost, system-ui, sans-serif`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(text, 0, y)
 }
 
 function drawIceberg(ctx: Ctx, x: number, y: number) {
@@ -550,7 +551,7 @@ function drawPassenger(ctx: Ctx, run: Run, x: number, y: number, palette: Palett
   ctx.lineJoin = 'miter'
   ctx.restore()
 
-  // A cold ring spreads after an ice cream.
+  // A cold ring spreads after milk or creme fraiche.
   const relief = (run.time - run.cooledAt) / RELIEF_SECONDS
   if (relief < 1) {
     ctx.strokeStyle = ICE

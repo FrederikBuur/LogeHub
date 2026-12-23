@@ -5,7 +5,7 @@
 ## Purpose
 A second highscore game to play alone, next to "Hjem fra Logen". It is based on one of the lodge's past themes: **ThaiTanic** (season 3), the Titanic mixed with Thailand.
 
-You have just eaten a chili, and your mouth is on fire. The ship is going down in a Thai bay, and you swing across what still sticks up from the sea with a grappling hook, looking for ice cream to cool down.
+You have just eaten a chili, and your mouth is on fire. The ship is going down in a Thai bay, and you swing across what still sticks up from the sea with a grappling hook, looking for ice cream to cool down. But all there is to find is milk and creme fraiche.
 
 The theme is long past, so nothing secret is revealed.
 
@@ -21,20 +21,20 @@ The theme is long past, so nothing secret is revealed.
 - **Let go:** the passenger flies on with the speed and direction of the swing. Letting go on the way up gives the longest flight.
 - **The marked anchor** is the one the hook will take: the nearest within reach that is above and ahead. It is marked before you press, so a press is never a guess. With none in reach, nothing happens until one comes into reach while you hold.
 
-**The heat** from the chili rises all the time, and faster and faster. The bar below the distance shows it, the passenger's head turns red, and from 60 % they breathe fire and the edges of the screen glow. **An ice cream** takes 65 % of the heat away. They mostly hang 35 to 75 metres apart, at different heights.
+**The heat** from the chili rises all the time, and faster and faster. The bar below the distance shows it, the passenger's head turns red, and from 60 % they breathe fire and the edges of the screen glow. **Milk and creme fraiche** each take 65 % of the heat away. They mostly hang 35 to 75 metres apart, at different heights.
 
 **A run ends** when the passenger
 - falls into the sea,
-- burns up before finding an ice cream, or
+- burns up before finding something to cool down with, or
 - hits something in the way.
 
-**The score is the distance** in whole metres, the furthest the passenger has been. Swinging back does not lower it, and ice creams give no points: they are only needed to get further.
+**The score is the distance** in whole metres, the furthest the passenger has been. Swinging back does not lower it, and milk and creme fraiche give no points: they are only needed to get further.
 
 | On the course | What it does |
 |---|---|
 | Anchor (ship's mast, funnel, temple or lanterns) | What the hook takes hold of. Only the looks differ, and it is safe to touch |
-| Ice cream (cone, lolly or in a coconut) | Cools you down. Only the looks differ |
-| Iceberg | Stands in the sea: fly over it. "Not that kind of ice". Comes after 120 m |
+| Milk carton or tub of creme fraiche | Cools you down. Only the looks differ. There is no ice cream anywhere |
+| Iceberg | Stands in the sea: fly over it. The only ice there is. Comes after 120 m |
 | String of chilies | Hangs from the sky: swing under it. Comes after 120 m |
 | Flying bowl of noodles | Moves up and down. Comes after 300 m |
 | Seagull | Flies in a circle. Comes after 300 m |
@@ -79,7 +79,7 @@ UI text is in Danish.
 
 - **Start:** the passenger on the rope, "ThaiTanic", the story and the controls in two sentences, and the button "Start". The list "Rekorder" is below.
 - **During a run:** the distance and the heat, and your own record in the corner.
-- **After a run:** the distance, how it ended, for example "Chilien vandt. Du nåede ikke en is i tide.", "Ny rekord!" if it is one, the list, and "Prøv igen".
+- **After a run:** the distance, how it ended, for example "Chilien vandt. Og du fik aldrig din is.", "Ny rekord!" if it is one, the list, and "Prøv igen".
 - **Look:** a bay at night in the site's dark colours, with steep islands, rising paper lanterns, and the sinking ship far out. The passenger wears a life vest and elephant trousers. No sound.
 - **Reduced motion:** the background stands still, and nothing flashes or shakes.
 - Slow or missing API: as in the side-runner.
@@ -97,7 +97,7 @@ UI text is in Danish.
 - [x] A member can start, swing, let go, fail and try again, by touch, mouse and keyboard.
 - [x] The marked anchor is always the one the hook takes.
 - [x] Each run has a new course that keeps getting harder, and it can always be passed.
-- [x] The heat, the ice creams and everything in the way work as described, and the page says how the run ended.
+- [x] The heat, the milk and creme fraiche, and everything in the way work as described, and the page says how the run ended.
 - [x] The view ahead and the speed are the same on a phone and a wide screen, and at 60 and 120 Hz.
 - [x] The best distance is saved per game, and the list and the flags show every member's.
 - [x] The side-runner works as before.

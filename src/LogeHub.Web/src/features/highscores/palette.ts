@@ -2,6 +2,7 @@ const NAMES = {
   wood: '--wood',
   woodLight: '--wood-light',
   green: '--green',
+  greenDark: '--green-dark',
   cupRed: '--cup-red',
   cupRedDark: '--cup-red-dark',
   paint: '--paint',
