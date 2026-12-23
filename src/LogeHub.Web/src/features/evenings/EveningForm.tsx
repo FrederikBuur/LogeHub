@@ -1,13 +1,14 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
 import { createEvening, updateEvening, type Evening, type EveningInput, type EveningType } from '../../api/evenings'
-import { getMembers, type Member } from '../../api/members'
+import type { Member } from '../../api/members'
 import { ChevronIcon, WarningIcon } from '../../components/icons'
 import { Waiting } from '../../components/Waiting'
 import { todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
 import { DialogHeader } from './EveningDialog'
 import { membersFor, type Rsvps } from '../rsvps/useRsvps'
+import type { Members } from './useMembers'
 import type { Overview } from './useOverview'
 
 type Field = 'date' | 'name' | 'place' | 'hostMemberId' | 'theme' | 'season'
@@ -27,24 +28,12 @@ const fieldErrors: Record<Field, Record<string, string>> = {
   season: { required: 'Skriv en sæson.', min: 'Sæsonen skal være 1 eller mere.' },
 }
 
-type Props = { id?: string; meId: string; overview: Overview; rsvps: Rsvps; onChanged: () => void }
+type Props = { id?: string; meId: string; members: Members; overview: Overview; rsvps: Rsvps; onChanged: () => void }
 
 /** In the popup: create an evening or an event, or edit one when `id` is given. The type is only chosen on create. */
-export function EveningForm({ id, meId, overview, rsvps, onChanged }: Props) {
-  const [members, setMembers] = useState<Member[] | 'error' | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    getMembers()
-      .then((m) => !cancelled && setMembers(m))
-      .catch(() => !cancelled && setMembers('error'))
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  if (overview.status === 'loading' || members === null) return <Waiting />
-  if (overview.status === 'error' || members === 'error') {
+export function EveningForm({ id, meId, members, overview, rsvps, onChanged }: Props) {
+  if (overview.status === 'loading' || members.status === 'loading') return <Waiting />
+  if (overview.status === 'error' || members.status === 'error') {
     return (
       <>
         <h1 className="pong-title">Noget gik galt. Prøv igen.</h1>
@@ -61,7 +50,7 @@ export function EveningForm({ id, meId, overview, rsvps, onChanged }: Props) {
     <Fields
       evening={evening}
       meId={meId}
-      members={members}
+      members={members.members}
       evenings={overview.evenings}
       hasAnswers={id !== undefined && (membersFor(rsvps, id)?.some((m) => m.status === 'coming' || m.status === 'not_coming') ?? false)}
       defaultSeason={overview.rotation.nextEveningSeason}
