@@ -216,6 +216,31 @@ namespace LogeHub.Api.Shared.Data.Migrations
                     b.ToTable("members", (string)null);
                 });
 
+            modelBuilder.Entity("LogeHub.Api.Shared.Rsvps.Rsvp", b =>
+                {
+                    b.Property<Guid>("EveningId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("evening_id");
+
+                    b.Property<Guid>("MemberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("member_id");
+
+                    b.Property<bool>("Coming")
+                        .HasColumnType("boolean")
+                        .HasColumnName("coming");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("EveningId", "MemberId");
+
+                    b.HasIndex("MemberId");
+
+                    b.ToTable("rsvps", (string)null);
+                });
+
             modelBuilder.Entity("LogeHub.Api.Shared.Evenings.Evening", b =>
                 {
                     b.HasOne("LogeHub.Api.Shared.Members.Member", null)
@@ -269,6 +294,21 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("SaidBy");
+                });
+
+            modelBuilder.Entity("LogeHub.Api.Shared.Rsvps.Rsvp", b =>
+                {
+                    b.HasOne("LogeHub.Api.Shared.Evenings.Evening", null)
+                        .WithMany()
+                        .HasForeignKey("EveningId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LogeHub.Api.Shared.Members.Member", null)
+                        .WithMany()
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

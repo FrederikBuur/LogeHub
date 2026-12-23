@@ -13,6 +13,7 @@ public static class ErrorCodes
     public const string DateTaken = "date_taken";
     public const string EveningInPast = "evening_in_past";
     public const string EveningHasJokes = "evening_has_jokes";
+    public const string HostIsComing = "host_is_coming";
     public const string NameTaken = "name_taken";
     public const string PhotoInvalid = "photo_invalid";
     public const string PhotoTooLarge = "photo_too_large";
