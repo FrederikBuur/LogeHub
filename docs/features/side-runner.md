@@ -1,6 +1,6 @@
 # Feature: Side-runner ("Hjem fra Logen")
 
-**Status:** 📝 Waiting for approval
+**Status:** 🔨 Built, waiting for a try on a real phone
 
 ## Purpose
 A small game a member can play alone at any time, with a highscore list shared by all six. It gives a reason to open the site between evenings.
@@ -14,7 +14,7 @@ You are the pong ball, rolling home from an evening along an endless row of wood
 - As a member, I want to see during the run when I pass another member's record.
 
 ## The game
-- **Rolling:** the ball rolls by itself, and the speed rises slowly up to a maximum.
+- **Rolling:** the ball rolls by itself, and the speed rises slowly from 8 to 16 metres a second, which it reaches after 2 km.
 - **Jumping:** the only control. A tap gives a short jump, holding gives a higher one. Tap or click anywhere on the game, or use space or arrow up. No double jump.
 - **The score is the distance** in whole metres, and nothing else.
 
@@ -27,7 +27,7 @@ You are the pong ball, rolling home from an evening along an endless row of wood
 
 **The course**
 - It is generated during the run from a random seed. The same seed always gives the same course, so a course can be repeated when testing, and a daily course can be added later.
-- It can always be passed. The distance between obstacles follows the speed, and nothing that needs a high jump comes right after a puddle.
+- It can always be passed. The distance between obstacles follows the speed, and only a single cup or a small gap comes right after a puddle.
 - The first 30 m are empty.
 
 **Fair on every device**
@@ -102,16 +102,16 @@ UI text is in Danish.
 Built in this order: the game, then the records and flags.
 
 ## Acceptance criteria
-- [ ] A member can start, jump, jump higher by holding, crash and run again, by touch, mouse and keyboard.
-- [ ] Each run has a new course that gets faster and can always be passed.
-- [ ] The four obstacles work as described.
-- [ ] The view ahead and the speed are the same on a phone and a wide screen, and at 60 and 120 Hz.
-- [ ] The best distance is saved, and a worse or equal one never replaces it.
-- [ ] The list shows every member's record, and flags show them on the course.
-- [ ] The game works while the API starts, and a record that could not be saved is sent later.
-- [ ] A hidden page pauses the run.
-- [ ] Integration tests cover both endpoints, the rules, validation, 401, 403 and 404.
-- [ ] The page works on mobile.
+- [x] A member can start, jump, jump higher by holding, crash and run again, by touch, mouse and keyboard.
+- [x] Each run has a new course that gets faster and can always be passed.
+- [x] The four obstacles work as described.
+- [x] The view ahead and the speed are the same on a phone and a wide screen, and at 60 and 120 Hz.
+- [x] The best distance is saved, and a worse or equal one never replaces it.
+- [x] The list shows every member's record, and flags show them on the course.
+- [x] The game works while the API starts, and a record that could not be saved is sent later.
+- [x] A hidden page pauses the run.
+- [x] Integration tests cover both endpoints, the rules, validation, 401, 403 and 404.
+- [ ] The page works on mobile (checked in a phone-sized browser, not yet on a real phone).
 
 The frontend has no test setup (see `docs/decisions.md`). The game is checked in a browser with fixed seeds, and a throwaway script checks that many generated courses can be passed.
 
