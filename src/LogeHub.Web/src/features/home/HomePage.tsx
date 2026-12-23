@@ -20,6 +20,7 @@ import { useJokes } from '../jokes/useJokes'
 import { AddPhotosButton } from '../photos/AddPhotosButton'
 import { PhotoGrid } from '../photos/PhotoGrid'
 import { usePhotos } from '../photos/usePhotos'
+import { RsvpReminder } from '../rsvps/RsvpReminder'
 import { useRsvps } from '../rsvps/useRsvps'
 import { MeyerPage } from '../play/MeyerPage'
 import '../play/play.css'
@@ -171,7 +172,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
       nearEnd={<TableOverview overview={overview} rsvps={rsvps} meId={me.id} />}
       below={
         <section className="pong-board" aria-label={onPlay || onGames ? 'Spil' : onMemories ? 'Minder' : 'Aftener'}>
-          <PasskeyOffer />
+          <RsvpReminder meId={me.id} overview={overview} rsvps={rsvps} onChanged={reload} otherwise={<PasskeyOffer />} />
           {route.page !== 'not-found' && (
             <div className="board-tabs">
               <nav className="board-tabs-links" aria-label="Sider">

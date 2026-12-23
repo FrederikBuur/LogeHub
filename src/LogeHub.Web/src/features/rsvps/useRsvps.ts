@@ -3,7 +3,7 @@ import { getRsvps, type EveningRsvps, type RsvpMember } from '../../api/rsvps'
 
 export type Rsvps = { status: 'loading' } | { status: 'error' } | { status: 'loaded'; evenings: EveningRsvps[] }
 
-/** Who is coming to the evenings and events ahead. `reload` fetches again after a change and keeps showing the old answers meanwhile. */
+/** Who is coming to the evenings and events ahead, and the answers to past ones. `reload` fetches again after a change and keeps showing the old answers meanwhile. */
 export function useRsvps() {
   const [rsvps, setRsvps] = useState<Rsvps>({ status: 'loading' })
   const [version, setVersion] = useState(0)

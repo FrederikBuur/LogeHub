@@ -81,9 +81,14 @@ export function EveningPage({ id, meId, overview, jokes, rsvps, onChanged, onAns
       {evening.type === 'evening' && evening.themeHidden && (
         <p className="dialog-note">Temaet afsløres dagen efter aftenen.</p>
       )}
-      {evening.date >= today && (
-        <RsvpSection eveningId={id} meId={meId} rsvps={rsvps} onAnswered={onAnswered} onOutdated={onChanged} />
-      )}
+      <RsvpSection
+        eveningId={id}
+        past={evening.date < today}
+        meId={meId}
+        rsvps={rsvps}
+        onAnswered={onAnswered}
+        onOutdated={onChanged}
+      />
       {evening.date <= today && (
         <section className="evening-jokes">
           <div className="evening-jokes-top">

@@ -1,49 +1,180 @@
-/* Who is coming, in the popup of an evening or event. Shares the evening styles. */
+/* Who is coming: one card in the popup of an evening or event, with your answer on top and the others below. */
 
 .rsvp {
-  display: grid;
-  gap: 0.75rem;
   width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--green);
+  border-radius: 0.8rem;
+  background: var(--floor);
+}
+
+/* Nothing to celebrate: you are not coming, or the date has passed. */
+.rsvp:has(.rsvp-head-quiet) {
+  border-color: var(--line-strong);
+}
+
+.rsvp-head {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  background: var(--green-dark);
+  color: var(--on-color);
+}
+
+.rsvp-head-quiet {
+  background: var(--line);
+  color: var(--card-ink);
 }
 
 .rsvp h2 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rsvp-head-top,
+.rsvp-head-answered {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.rsvp-head-top h2 {
+  font-size: 1.55rem;
+}
+
+.rsvp-head-answered div {
+  flex: 1;
+}
+
+.rsvp-head-answered {
+  margin-block: -0.2rem;
+  line-height: 1.3;
+}
+
+.rsvp-answers {
+  display: grid;
+  grid-template-columns: 1fr minmax(4.75rem, auto);
+  gap: 0.6rem;
+}
+
+.rsvp-answers button {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--cream);
+  border-radius: 0.6rem;
   font-weight: 600;
 }
 
-.rsvp .type-choice-option {
-  border: none;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-}
-
-.rsvp .type-choice-option[aria-pressed='true'] {
-  background: var(--card-ink);
+.rsvp-yes {
+  background: var(--cream);
   color: var(--paint);
 }
 
-.rsvp .type-choice-option:disabled {
+.rsvp-no {
+  background: none;
+  color: inherit;
+}
+
+.rsvp-answers button:disabled {
   opacity: 0.6;
-  cursor: default;
 }
 
-.rsvp-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  gap: 0.75rem 1rem;
+.rsvp-change {
+  margin-right: -0.5rem;
+  padding: 0.5rem;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.rsvp button:focus-visible {
+  outline: 3px solid var(--on-color);
+  outline-offset: 2px;
+}
+
+.rsvp ul {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.rsvp-groups dt {
-  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
-  font-size: 0.9rem;
-  font-weight: 600;
+.rsvp li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1rem;
+  line-height: 1.25;
 }
 
-.rsvp-groups dd {
-  margin: 0.15rem 0 0;
+.rsvp li + li {
+  border-top: 1px solid var(--line);
+}
+
+.rsvp-name {
+  flex: 1;
+  min-width: 0;
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+
+.rsvp small {
+  color: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.rsvp-mark {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: color-mix(in srgb, var(--card-ink) 75%, transparent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rsvp-mark-no_answer circle {
+  stroke-dasharray: 3 2.4;
+}
+
+.rsvp-mark-host,
+.rsvp-mark-coming {
+  stroke: var(--on-color);
+}
+
+.rsvp-mark-host circle,
+.rsvp-mark-coming circle {
+  fill: var(--green);
+  stroke: var(--green);
+}
+
+.rsvp-mark-not_coming circle {
+  fill: var(--cup-red-dark);
+  stroke: var(--cup-red-dark);
+}
+
+.rsvp-mark-not_coming {
+  stroke: var(--on-color);
+}
+
+/* On the green, the mark is turned inside out. */
+.rsvp-head:not(.rsvp-head-quiet) .rsvp-mark {
+  width: 1.7rem;
+  height: 1.7rem;
+  stroke: var(--green-dark);
+}
+
+.rsvp-head:not(.rsvp-head-quiet) .rsvp-mark circle {
+  fill: var(--on-color);
+  stroke: var(--on-color);
+}
+
+.rsvp-reminder-link {
+  color: var(--card-ink);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
 }

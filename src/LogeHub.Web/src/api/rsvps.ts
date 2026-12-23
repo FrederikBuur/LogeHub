@@ -8,7 +8,7 @@ export type RsvpMember = { id: string; name: string; status: RsvpStatus }
 /** Every member's status for one evening or event. */
 export type EveningRsvps = { eveningId: string; members: RsvpMember[] }
 
-/** For the evenings and events from today onwards. */
+/** For the evenings and events from today onwards, and the past ones that someone answered. */
 export const getRsvps = () => apiFetch<EveningRsvps[]>('/api/rsvps')
 
 /** Sets your own answer. */

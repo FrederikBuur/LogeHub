@@ -225,12 +225,12 @@ a.pong-link {
   padding: 0.8rem 1.25rem;
   box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.5);
   /* Above the passkey offer, while it shows (PasskeyOffer sets its height). */
-  translate: 0 calc(var(--passkey-offer-height, 0px) * -1);
+  translate: 0 calc(var(--bottom-bar-height, 0px) * -1);
 }
 
 /* Room below the board, so the button and the passkey offer never cover the last row. */
-.pong-floor-page:has(.board-add, .passkey-offer) {
-  padding-bottom: calc(5.5rem + var(--passkey-offer-height, 0px));
+.pong-floor-page:has(.board-add, .bottom-bar) {
+  padding-bottom: calc(5.5rem + var(--bottom-bar-height, 0px));
 }
 
 @media (min-width: 56rem) {
