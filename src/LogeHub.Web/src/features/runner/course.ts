@@ -22,12 +22,11 @@ const EMPTY_START = 30
 const DICE_FROM = 200
 const PUDDLES_FROM = 400
 
-const START_SPEED = 8
-const MAX_SPEED = 16
-const MAX_SPEED_AT = 2000
+/** Metres per second after rolling this far. Never stops rising: 8 at the start, 11 after 100 m, 16 after 1 km, 20 after 2 km. */
+export const speedAt = (x: number) => 8 + 0.26 * Math.sqrt(x)
 
-/** Metres per second after rolling this far. */
-export const speedAt = (x: number) => START_SPEED + (MAX_SPEED - START_SPEED) * Math.min(1, x / MAX_SPEED_AT)
+/** From 0 at the start towards 1, which it never reaches: about a half after 700 m. */
+const difficultyAt = (x: number) => 1 - Math.exp(-x / 1000)
 
 /** How far a die rolls for each metre the ball has left to where they meet. */
 const DIE_PACE = 0.35
@@ -69,12 +68,14 @@ export function createCourse(seed: number): Course {
   const easy = (x: number) => (random() < 0.6 ? cups(x, 1) : gap(x, between(0.28, 0.38)))
 
   function any(x: number): Obstacle {
+    const difficulty = difficultyAt(x)
     const roll = random()
-    if (x > PUDDLES_FROM && roll < 0.15) return { kind: 'puddle', x, width: PUDDLE_WIDTH }
+    if (x > PUDDLES_FROM && roll < 0.1 + 0.1 * difficulty) return { kind: 'puddle', x, width: PUDDLE_WIDTH }
     if (x > DICE_FROM && roll < 0.35) return { kind: 'die', x, width: DIE_SIZE }
-    if (roll < 0.5) return gap(x, between(0.28, 0.38))
-    if (roll < 0.65) return gap(x, between(0.5, 0.7))
-    return cups(x, 1 + Math.floor(random() * 3))
+    // The rest are gaps and cups, more and more often the ones that need a held jump.
+    const hard = random() < 0.1 + 0.7 * difficulty
+    if (roll < 0.65) return hard ? gap(x, between(0.5, 0.7)) : gap(x, between(0.28, 0.38))
+    return cups(x, hard ? 3 : 1 + Math.floor(random() * 2))
   }
 
   function extendTo(x: number) {
@@ -86,8 +87,9 @@ export function createCourse(seed: number): Course {
 
       const end = obstacle.x + obstacle.width
       const speed = speedAt(end)
-      // The pause is in seconds too: time to land from the longest jump, and to see what comes next.
-      const pause = obstacle.kind === 'puddle' ? between(0.4, 0.7) : between(1.3 - 0.25 * Math.min(1, x / 2000), 2.1)
+      const difficulty = difficultyAt(end)
+      // The pause is in seconds too, and gets shorter. There is always time to land from the longest jump.
+      const pause = obstacle.kind === 'puddle' ? between(0.4, 0.7) : between(1.3 - 0.35 * difficulty, 2.2 - 1.05 * difficulty)
       nextX = Math.max(end + pause * speed, obstacle.kind === 'die' ? end + DIE_PATH : 0)
     }
   }

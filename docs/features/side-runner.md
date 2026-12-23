@@ -14,7 +14,7 @@ You are the pong ball, rolling home from an evening along an endless row of wood
 - As a member, I want to see during the run when I pass another member's record.
 
 ## The game
-- **Rolling:** the ball rolls by itself, and the speed rises slowly from 8 to 16 metres a second, which it reaches after 2 km.
+- **Rolling:** the ball rolls by itself, and the speed never stops rising: 8 metres a second at the start, 11 after 100 m, 16 after 1 km and 20 after 2 km.
 - **Jumping:** the only control. A tap gives a short jump, holding gives a higher one. Tap or click anywhere on the game, or use space or arrow up. No double jump.
 - **The score is the distance** in whole metres, and nothing else.
 
@@ -28,6 +28,7 @@ You are the pong ball, rolling home from an evening along an endless row of wood
 **The course**
 - It is generated during the run from a random seed. The same seed always gives the same course, so a course can be repeated when testing, and a daily course can be added later.
 - It can always be passed. The distance between obstacles follows the speed, and only a single cup or a small gap comes right after a puddle.
+- It gets harder all the way: the obstacles come closer together, and more of them need a held jump (three cups and wide gaps). Puddles become more common too.
 - The first 30 m are empty.
 
 **Fair on every device**
