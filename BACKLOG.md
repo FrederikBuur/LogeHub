@@ -6,7 +6,7 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 ## 🔨 In progress
 - **Foundation:** project skeleton (API, web, tests), Supabase magic link sign-in, member check and deployment to Azure.
   Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
-- **Photo browsing:** swipe from one large photo to the next, and small versions of the photos so "Billeder" and the cups load faster. Spec: [docs/features/photo-browsing.md](docs/features/photo-browsing.md)
+- **Photo browsing:** swipe from one large photo to the next, and small versions of the photos so "Billeder" and the cups load faster. Spec: [docs/features/photo-browsing.md](docs/features/photo-browsing.md) Built, waiting for a try on a real phone.
 
 ## 📋 Next
 Pick the next feature from the ideas below.

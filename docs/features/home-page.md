@@ -43,8 +43,8 @@ Replaces the placeholder home page shown after sign-in. UI text is in Danish. Th
 ## Out of scope
 - Captioning photos. Uploading and deleting came later, see [photo-upload.md](photo-upload.md).
 - Photos per evening (that is the "Photo gallery" idea in `BACKLOG.md`).
-- Image resizing or thumbnails (Supabase's image transformations need a paid plan; ~50 photos of a few hundred KB each are fine).
-- Browsing between photos in the popup.
+- Image resizing or thumbnails (Supabase's image transformations need a paid plan; ~50 photos of a few hundred KB each are fine). The cups now use small versions made in the browser: [photo-browsing.md](photo-browsing.md).
+- Browsing between photos in the popup. Added later, but only from "Billeder": [photo-browsing.md](photo-browsing.md).
 
 ## Acceptance criteria
 - [x] A signed-in member with a name sees the home page with heading, greeting, "Log ud" and the cups with photos.
