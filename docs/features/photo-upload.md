@@ -42,7 +42,7 @@ UI text is in Danish. The board below the table gets a third tab, "Billeder" (`/
 ## Out of scope
 - Captions, and showing who added a photo.
 - Photos per evening ("Photo gallery" in `BACKLOG.md`).
-- Browsing between photos in the popup.
+- Browsing between photos in the popup. Added later, with small versions of the photos: [photo-browsing.md](photo-browsing.md).
 - Restoring a deleted photo.
 - Videos.
 

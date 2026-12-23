@@ -131,6 +131,20 @@ public sealed class FakePhotoStorage : IPhotoStorage
         return Task.FromResult(new Photo(name, $"http://supabase.test/{name}?token=new"));
     }
 
+    /// <summary>The small versions that were saved, by the photo's name.</summary>
+    public ConcurrentDictionary<string, byte[]> Small { get; } = new();
+
+    public Task<string?> SaveSmallPhotoAsync(string name, byte[] jpeg, TimeSpan urlLifetime, CancellationToken cancellationToken)
+    {
+        if (!Added.ContainsKey(name))
+        {
+            return Task.FromResult<string?>(null);
+        }
+
+        Small[name] = jpeg;
+        return Task.FromResult<string?>($"http://supabase.test/small/{name}?token=new");
+    }
+
     public Task<bool> DeletePhotoAsync(string name, CancellationToken cancellationToken) =>
         Task.FromResult(Added.TryRemove(name, out _));
 }

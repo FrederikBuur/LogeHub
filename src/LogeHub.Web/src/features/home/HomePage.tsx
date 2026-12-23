@@ -54,7 +54,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
   }
   const { games, reload: reloadGames } = useGames()
   const { jokes, reload: reloadJokes } = useJokes()
-  const { photos, upload, add: addPhotos, remove: removePhoto } = usePhotos()
+  const { photos, upload, add: addPhotos, remove: removePhoto, addMissingSmall } = usePhotos()
   const { game: meyer, setGame: setMeyer } = useMeyer()
   const onPlay = route.page === 'play'
   const onGames = route.page === 'games' || route.page === 'new-game' || route.page === 'game' || route.page === 'edit-game'
@@ -79,7 +79,7 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
     ) : onJokes ? (
       <JokeList jokes={jokes} overview={overview} />
     ) : onPhotos ? (
-      <PhotoGrid photos={photos} upload={upload} onDelete={removePhoto} />
+      <PhotoGrid photos={photos} upload={upload} onDelete={removePhoto} onShown={addMissingSmall} />
     ) : (
       <EveningLists overview={overview} />
     )

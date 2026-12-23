@@ -11,6 +11,7 @@ public static class PhotosEndpoints
 
         group.MapGet("/", GetPhotos.Handle);
         group.MapPost("/", AddPhoto.Handle);
+        group.MapPut("/{name}/small", SaveSmallPhoto.Handle);
         group.MapDelete("/{name}", DeletePhoto.Handle);
 
         return app;

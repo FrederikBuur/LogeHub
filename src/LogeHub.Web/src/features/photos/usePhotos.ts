@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApiError } from '../../api/client'
-import { addPhoto, deletePhoto, getPhotos, type Photo } from '../../api/photos'
-import { shrinkPhoto } from '../../lib/shrinkPhoto'
+import { addPhoto, deletePhoto, getPhotos, saveSmallPhoto, type Photo } from '../../api/photos'
+import { makeSmallPhoto, shrinkPhoto } from '../../lib/shrinkPhoto'
 
 /** Signed URLs are valid for 1 hour; fetch new ones well before that. */
 const REFRESH_INTERVAL_MS = 45 * 60 * 1000
@@ -55,8 +55,13 @@ export function usePhotos() {
           continue
         }
         try {
-          const photo = await addPhoto(jpeg)
+          const added = await addPhoto(jpeg)
           result.added++
+          // Without a small version the full photo is shown, and "Billeder" tries again later.
+          const smallUrl = await makeSmallPhoto(jpeg)
+            .then((small) => saveSmallPhoto(added.name, small))
+            .catch(() => null)
+          const photo = { ...added, smallUrl }
           change((list) => [photo, ...list.filter((p) => p.name !== photo.name)])
         } catch {
           result.failed++
@@ -66,6 +71,26 @@ export function usePhotos() {
     },
     [change],
   )
+
+  // The photos that got, or failed to get, a small version since the page was loaded.
+  const tried = useRef(new Set<string>())
+  /**
+   * Makes the small versions that are missing, one at a time. The list keeps showing the full photos, which are
+   * loaded already; the small ones are used from the next visit. A failure is not shown, since the next visit tries again.
+   */
+  const addMissingSmall = useCallback(async (list: Photo[], signal: AbortSignal) => {
+    for (const photo of list) {
+      if (signal.aborted) return
+      if (photo.smallUrl || tried.current.has(photo.name)) continue
+      tried.current.add(photo.name)
+      try {
+        const response = await fetch(photo.url)
+        if (response.ok) await saveSmallPhoto(photo.name, await makeSmallPhoto(await response.blob()))
+      } catch {
+        // See above.
+      }
+    }
+  }, [])
 
   const remove = useCallback(
     async (name: string) => {
@@ -80,5 +105,5 @@ export function usePhotos() {
     [change],
   )
 
-  return { photos, upload, add, remove }
+  return { photos, upload, add, remove, addMissingSmall }
 }

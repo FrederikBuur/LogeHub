@@ -92,7 +92,7 @@ export function PhotoTable({ photos, nearEnd, header, below }: Props) {
       try {
         // Load the new photo first, so it is ready the moment the ball lands.
         const image = new Image()
-        image.src = next.url
+        image.src = next.smallUrl ?? next.url
         const loaded = await image.decode().then(
           () => true,
           () => false, // A photo that fails to load is skipped rather than shown.
@@ -116,7 +116,7 @@ export function PhotoTable({ photos, nearEnd, header, below }: Props) {
     }
   }, [canSwap, throwBall])
 
-  const urls = new Map(photos.status === 'loaded' ? photos.photos.map((p) => [p.name, p.url]) : [])
+  const byName = new Map(photos.status === 'loaded' ? photos.photos.map((p) => [p.name, p]) : [])
 
   let message: string | null = null
   if (photos.status === 'error') message = 'Billederne kunne ikke hentes.'
@@ -129,18 +129,18 @@ export function PhotoTable({ photos, nearEnd, header, below }: Props) {
       rackMessage={message && <p className="pong-message">{message}</p>}
       renderCup={(index, ref) => {
         const name = cups[index]
-        const url = name ? urls.get(name) : undefined
+        const photo = name ? byName.get(name) : undefined
         return (
           <button
             type="button"
             className="pong-cup"
             ref={ref}
-            disabled={!url}
-            aria-label={url ? 'Vis billedet stort' : undefined}
-            onClick={() => url && setOpenPhoto({ name, url })}
+            disabled={!photo}
+            aria-label={photo ? 'Vis billedet stort' : undefined}
+            onClick={() => photo && setOpenPhoto(photo)}
           >
             <Beer />
-            {url && <CupPhoto key={name} url={url} />}
+            {photo && <CupPhoto key={name} url={photo.smallUrl ?? photo.url} />}
           </button>
         )
       }}
@@ -148,7 +148,7 @@ export function PhotoTable({ photos, nearEnd, header, below }: Props) {
       header={header}
       below={below}
     >
-      {openPhoto && <PhotoDialog photo={openPhoto} onClose={() => setOpenPhoto(null)} />}
+      {openPhoto && <PhotoDialog photos={[openPhoto]} onClose={() => setOpenPhoto(null)} />}
     </PongTable>
   )
 }
