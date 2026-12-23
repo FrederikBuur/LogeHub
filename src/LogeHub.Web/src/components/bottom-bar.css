@@ -12,6 +12,26 @@
   box-shadow: 0 -0.6rem 1.5rem rgb(0 0 0 / 0.45);
 }
 
+/* Fades in, and slides up unless the device asks for reduced motion. */
+.bottom-bar {
+  transition: opacity 0.3s var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bottom-bar {
+    transition: transform 0.3s var(--ease-out);
+
+    @starting-style {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+  }
+}
+
 .bottom-bar h2,
 .bottom-bar p {
   margin: 0;

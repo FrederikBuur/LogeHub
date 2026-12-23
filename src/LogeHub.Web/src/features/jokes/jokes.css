@@ -39,6 +39,10 @@
   }
 }
 
+.joke-link:active {
+  background: var(--line);
+}
+
 /* Jokes keep their line breaks, as they were typed. */
 .joke-text {
   font-weight: 500;
