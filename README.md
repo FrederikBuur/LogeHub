@@ -60,7 +60,7 @@ npm run dev
 Open http://localhost:5173. Calls to `/api` are forwarded to the API.
 
 ### 4. Sign in
-1. Open the invite in Mailpit and click "Accept invitation". The first time, you are asked for your name.
+1. Open the invite in Mailpit and click "Tag imod invitationen". The first time, you are asked for your name.
 2. Later sign-ins: enter your email on the sign-in page and click the link in the new email in Mailpit, or use a passkey if you added one on the home page. Passkeys only work on `http://localhost:5173`, not `127.0.0.1`.
 
 ### Tests
@@ -119,6 +119,7 @@ Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
 - Authentication → URL Configuration: Site URL and redirect URL set to the web URL.
 - Authentication → Passkeys: enabled, with display name `Logen`, relying party ID set to the web URL without `https://`, and origin set to the web URL. Changing the relying party ID makes every existing passkey unusable.
 - Authentication → Emails → SMTP Settings: Gmail SMTP (`smtp.gmail.com`, port 587, the Gmail address as user and sender, a Google app password).
+- Authentication → Emails → Templates: paste the subject from `supabase/config.jsonc` and the HTML from `supabase/templates/` into "Invite user" (`invite.html`) and "Magic link or OTP" (`magic_link.html`). Repeat this when a template changes; it is not deployed automatically. The emails say the link works for one hour, which is Supabase's default email link expiry.
 - Authentication → Users → Invite user: invite the members.
 - Storage → New bucket: `photos`, **not** public. Members add the photos on the site.
 

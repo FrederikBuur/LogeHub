@@ -22,7 +22,7 @@ The users are always the same 6 people. Build for that scale: simple over scalab
 
 ## Language
 - **Everything in the repository is in English**: code, identifiers, comments, commit messages, API routes, documentation and specs.
-- **Only text displayed in the frontend is Danish**: labels, buttons, headings, error messages, dates.
+- **Only text displayed in the frontend is Danish**: labels, buttons, headings, error messages, dates. The sign-in emails in `supabase/templates/` are Danish too.
 - Keep Danish UI strings in the frontend; the API returns data and machine-readable errors, not Danish sentences.
 
 ## Tech stack
