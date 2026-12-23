@@ -138,6 +138,32 @@ namespace LogeHub.Api.Shared.Data.Migrations
                     b.ToTable("games", (string)null);
                 });
 
+            modelBuilder.Entity("LogeHub.Api.Shared.Highscores.Highscore", b =>
+                {
+                    b.Property<string>("Game")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("game");
+
+                    b.Property<Guid>("MemberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("member_id");
+
+                    b.Property<DateTimeOffset>("AchievedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("achieved_at");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("integer")
+                        .HasColumnName("score");
+
+                    b.HasKey("Game", "MemberId");
+
+                    b.HasIndex("MemberId");
+
+                    b.ToTable("highscores", (string)null);
+                });
+
             modelBuilder.Entity("LogeHub.Api.Shared.Jokes.Joke", b =>
                 {
                     b.Property<Guid>("Id")
@@ -272,6 +298,17 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("UpdatedBy");
+                });
+
+            modelBuilder.Entity("LogeHub.Api.Shared.Highscores.Highscore", b =>
+                {
+                    b.HasOne("LogeHub.Api.Shared.Members.Member", "Member")
+                        .WithMany()
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Member");
                 });
 
             modelBuilder.Entity("LogeHub.Api.Shared.Jokes.Joke", b =>
