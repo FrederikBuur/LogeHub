@@ -88,7 +88,7 @@ public sealed class EveningsEndpointsTests(ApiFactory api)
         var expected = new EveningResponse(created.Id, "evening", newDate, null, null, null, true, 1, new MemberResponse(newHostId, "Frederik Bøye"));
         Assert.Equal(expected, await response.Content.ReadFromJsonAsync<EveningResponse>(_ct));
         Assert.Equal(expected, await client.GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct));
-        var newHostView = await (await api.ClientForAsync(newHostId, _ct)).GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct);
+        var newHostView = await api.ClientFor(newHostId).GetFromJsonAsync<EveningResponse>($"/api/evenings/{created.Id}", _ct);
         Assert.Equal((null, false), (newHostView!.Theme, newHostView.ThemeHidden));
     }
 

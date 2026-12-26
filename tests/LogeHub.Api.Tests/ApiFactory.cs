@@ -76,8 +76,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     }
 
     /// <summary>A client signed in as an existing member.</summary>
-    public Task<HttpClient> ClientForAsync(Guid memberId, CancellationToken cancellationToken) =>
-        Task.FromResult(CreateClient().WithToken(TestTokens.For(memberId)));
+    public HttpClient ClientFor(Guid memberId) => CreateClient().WithToken(TestTokens.For(memberId));
 
     public async Task ExecuteSqlAsync(string sql, params NpgsqlParameter[] parameters)
     {
