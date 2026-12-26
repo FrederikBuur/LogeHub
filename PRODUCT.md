@@ -66,4 +66,4 @@ About 54 photos and memes from previous evenings, uploaded to the `photos` bucke
 - The members' own content leads; the interface stays out of its way.
 - Built for six people: simple over scalable, personal over generic.
 - Phone first.
-- Names as the members chose them, never shortened. The one exception is the season card, where a name that does not fit on one line ends in "…".
+- Names as the members chose them, never shortened. The two exceptions are the season card and the menu in the header, where a name that does not fit on one line ends in "…".
