@@ -4,7 +4,7 @@ import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 
  * A small router on the History API: enough for a handful of pages, without a package.
  * See docs/decisions.md.
  */
-export type Route =
+type Route =
   | { page: 'evenings' }
   | { page: 'new-evening' }
   | { page: 'evening'; id: string }
@@ -43,7 +43,7 @@ export const paths = {
   photos: () => '/billeder',
 }
 
-export function parseRoute(pathname: string): Route {
+function parseRoute(pathname: string): Route {
   const parts = pathname.split('/').filter(Boolean)
   if (parts.length === 0) return { page: 'evenings' }
   if (parts[0] === 'aftener') {

@@ -11,7 +11,7 @@ export type Joke = {
   saidBy: Member | null
 }
 
-export type JokeInput = {
+type JokeInput = {
   eveningId: string | null
   text: string
   saidByMemberId: string | null

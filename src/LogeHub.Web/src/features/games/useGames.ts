@@ -1,28 +1,18 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { getGame, getGames, type Game, type GameSummary } from '../../api/games'
+import { useFetched, type Fetched } from '../../lib/useFetched'
 
-export type Games = { status: 'loading' } | { status: 'error' } | { status: 'loaded'; games: GameSummary[] }
+export type Games = Fetched<{ games: GameSummary[] }>
+
+const fetchGames = async () => ({ games: await getGames() })
 
 /** All games for the list. `reload` fetches again after a change and keeps showing the old list meanwhile. */
 export function useGames() {
-  const [games, setGames] = useState<Games>({ status: 'loading' })
-  const [version, setVersion] = useState(0)
-
-  useEffect(() => {
-    let cancelled = false
-    getGames()
-      .then((list) => !cancelled && setGames({ status: 'loaded', games: list }))
-      .catch(() => !cancelled && setGames((previous) => (previous.status === 'loaded' ? previous : { status: 'error' })))
-    return () => {
-      cancelled = true
-    }
-  }, [version])
-
-  const reload = useCallback(() => setVersion((v) => v + 1), [])
+  const { state: games, reload } = useFetched(fetchGames)
   return { games, reload }
 }
 
-export type GameState = { status: 'loading' } | { status: 'error' } | { status: 'not-found' } | { status: 'loaded'; game: Game }
+type GameState = { status: 'loading' } | { status: 'error' } | { status: 'not-found' } | { status: 'loaded'; game: Game }
 
 /** One game with its rules. The list leaves the rules out, so the popup fetches the game itself. */
 export function useGame(id: string) {

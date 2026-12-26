@@ -9,7 +9,7 @@ import { createCourse, flyingAt, heatingAt, openingAt, seaAt, type Anchor, type 
 
 /** Heavier than the real 9.8, so the passenger has weight instead of floating. */
 const GRAVITY = 27
-export const BODY_RADIUS = 0.45
+const BODY_RADIUS = 0.45
 /** Slightly smaller than it looks, so a near miss is a miss. */
 const HIT_RADIUS = 0.35
 const FLYING_RADIUS = 0.6
@@ -22,7 +22,7 @@ const COOLER_RADIUS = 1.2
 const COOLING = 0.65
 
 /** How far the hook can fly. */
-export const REACH = 10.5
+const REACH = 10.5
 /** How far above the passenger an anchor must be. */
 const ABOVE = 1.2
 const SHORTEST_ROPE = 3

@@ -19,7 +19,7 @@ param supabaseUrl string
 param dbConnectionString string
 
 @secure()
-@description('Supabase secret key (sb_secret_...). The API uses it to sign photo URLs in Supabase Storage.')
+@description('Supabase secret key (sb_secret_...). The API uses it for the photos in Supabase Storage: signing URLs, adding and deleting.')
 param supabaseSecretKey string
 
 var names = {

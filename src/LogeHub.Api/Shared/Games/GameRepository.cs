@@ -6,8 +6,9 @@ namespace LogeHub.Api.Shared.Games;
 
 public sealed class GameRepository(AppDbContext db)
 {
+    /// <summary>All games, sorted by name, without who last changed them.</summary>
     public async Task<IReadOnlyList<Game>> GetAllAsync(CancellationToken cancellationToken) =>
-        await db.Games.AsNoTracking().Include(g => g.UpdatedBy).OrderBy(g => g.Name.ToLower()).ToListAsync(cancellationToken);
+        await db.Games.AsNoTracking().OrderBy(g => g.Name.ToLower()).ToListAsync(cancellationToken);
 
     public Task<Game?> GetByIdAsync(Guid id, CancellationToken cancellationToken) =>
         db.Games.Include(g => g.UpdatedBy).SingleOrDefaultAsync(g => g.Id == id, cancellationToken);

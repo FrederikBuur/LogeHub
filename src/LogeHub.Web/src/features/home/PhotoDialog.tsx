@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
 import type { Photo } from '../../api/photos'
 import { ChevronIcon, CrossIcon } from '../../components/icons'
+import { prefersReducedMotion } from '../../lib/reducedMotion'
 import { useModal } from '../../lib/useModal'
 
 /** The space between two photos while one replaces the other, in pixels. */
@@ -10,8 +11,6 @@ const SWIPE_START = 8
 /** A swipe this fast, in pixels per millisecond, counts however short it is. */
 const FLICK = 0.11
 const MAX_SLIDE_MS = 320
-
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type Swipe = {
   pointerId: number
@@ -65,7 +64,7 @@ export function PhotoDialog({ photos, start = 0, onClose, onDelete }: Props) {
   function show(to: number, ms = 0) {
     const next = Math.max(0, Math.min(last, to))
     setIndex(next)
-    move(next, 0, 0, reducedMotion() ? 0 : ms)
+    move(next, 0, 0, prefersReducedMotion() ? 0 : ms)
   }
 
   // The keys change photo at once: they are often pressed many times in a row.

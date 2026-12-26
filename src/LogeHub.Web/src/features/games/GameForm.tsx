@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
 import { createGame, updateGame, type Game } from '../../api/games'
+import { FieldError, fieldErrorsFrom, type FieldErrors } from '../../components/FieldError'
 import { Waiting } from '../../components/Waiting'
 import { Link, navigate, paths } from '../../lib/router'
 import { DialogHeader } from '../evenings/EveningDialog'
@@ -33,7 +34,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
   const [name, setName] = useState(game?.name ?? '')
   const [players, setPlayers] = useState(game?.players ?? '')
   const [rules, setRules] = useState(game?.rules ?? '')
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
+  const [errors, setErrors] = useState<FieldErrors<Field>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
@@ -64,11 +65,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
         setFormError('Spillet findes ikke længere.')
         return
       }
-      const next: Partial<Record<Field, string>> = {}
-      for (const field of Object.keys(fieldErrors) as Field[]) {
-        const code = e.errors[field]?.[0]
-        if (code) next[field] = fieldErrors[field][code] ?? 'Ugyldig værdi.'
-      }
+      const next = fieldErrorsFrom(e, fieldErrors)
       if (Object.keys(next).length > 0) setErrors(next)
       else setFormError('Noget gik galt. Prøv igen.')
     }
@@ -79,12 +76,6 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
     'aria-invalid': errors[field] !== undefined,
     'aria-describedby': errors[field] ? `${field}-error` : undefined,
   })
-  const fieldError = (field: Field) =>
-    errors[field] && (
-      <p id={`${field}-error`} className="pong-error" role="alert">
-        {errors[field]}
-      </p>
-    )
 
   return (
     <>
@@ -101,7 +92,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        {fieldError('name')}
+        <FieldError field="name" errors={errors} />
 
         <label className="pong-label" htmlFor="players">
           Antal spillere
@@ -114,7 +105,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
           value={players}
           onChange={(e) => setPlayers(e.target.value)}
         />
-        {fieldError('players')}
+        <FieldError field="players" errors={errors} />
 
         <label className="pong-label" htmlFor="rules">
           Regler
@@ -127,7 +118,7 @@ export function GameForm({ game, onChanged }: { game?: Game; onChanged: () => vo
           value={rules}
           onChange={(e) => setRules(e.target.value)}
         />
-        {fieldError('rules')}
+        <FieldError field="rules" errors={errors} />
 
         {formError && (
           <p className="pong-error" role="alert">
