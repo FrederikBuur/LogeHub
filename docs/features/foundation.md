@@ -13,7 +13,7 @@ The work is split in two parts. **Part 1** is built first; **Part 2** follows on
 - `global.json` pins the .NET 10 SDK.
 - `LogeHub.slnx` with `src/LogeHub.Api` and `tests/LogeHub.Api.Tests`.
 - `src/LogeHub.Web`: Vite + React + TypeScript.
-- `supabase/`: Supabase CLI config for running Postgres + Auth locally. No Supabase migrations.
+- `supabase/`: Supabase CLI config for running Postgres, Auth and Storage locally. No Supabase migrations.
 - Backend structure follows "Backend design: pragmatic vertical slice" in `CLAUDE.md`.
 
 ### Data model
@@ -30,7 +30,7 @@ The work is split in two parts. **Part 1** is built first; **Part 2** follows on
 - The repository is public, so member emails are **never committed**.
 
 ### Membership: invite only (same flow everywhere)
-- **Being invited in Supabase is what makes someone a member.** Public sign-up is disabled in Supabase, both locally (`supabase/config.toml`) and in the hosted project.
+- **Being invited in Supabase is what makes someone a member.** Public sign-up is disabled in Supabase, both locally (`supabase/config.jsonc`) and in the hosted project.
 - **Production:** members are invited from the Supabase dashboard.
 - **Locally:** the emails to invite are kept in user-secrets. In the Development environment only, the API invites any of them that do not exist yet in local Supabase on startup (Supabase admin API). The invite emails land in the local mail viewer.
 - The frontend requests magic links without creating users, so an email that was not invited gets no link.
@@ -65,7 +65,7 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 - The look and the exact copy of these pages are in [sign-in-page.md](sign-in-page.md).
 
 ### Local development
-- The Supabase CLI runs Postgres + Auth in Docker. Magic link and invite emails are caught by its local mail viewer, so no real emails are sent.
+- The Supabase CLI runs Postgres, Auth and Storage in Docker. Magic link and invite emails are caught by its local mail viewer, so no real emails are sent.
 - The API applies EF Core migrations to the local database.
 - `README.md` describes how to start everything locally, including which user-secrets to set.
 - Secrets and keys live in user-secrets / `.env.local`, never in the repository.
@@ -108,11 +108,12 @@ LogeHub runs in production on free tiers only, and every push to `main` that pas
 - **Dockerfile** for the API (multi-stage, .NET 10 runtime image, listens on port 8080).
 - **CORS:** the web app and the API are on different origins in production. The API allows the origins in `Cors:AllowedOrigins` (configuration); none in Development, where Vite proxies `/api`.
 - **API base URL in the web app:** `VITE_API_URL` (empty locally, so calls stay relative and go through the Vite proxy; the API's URL in production).
-- **Health endpoint:** `GET /health` without authentication. It checks that the database answers and returns `200`. Used by Container Apps probes and by the keep-alive workflow.
+- **Health endpoint:** `GET /health` without authentication. It checks that the database answers and returns `200`, or `503` if it does not. Used by the deploy and keep-alive workflows. The Container Apps probes only check the port (TCP), so they do not query the database every few seconds.
 - **Migrations** keep running at API startup, as locally. Max 1 replica means no parallel migrations.
 - **Configuration in production** (Container App environment variables and secrets):
   - `ConnectionStrings__Database`: the Supavisor connection string (secret).
   - `Supabase__Url`: the Supabase project URL.
+  - `Supabase__SecretKey`: the Supabase secret key, for the photos (secret). Added with the [home page](home-page.md).
   - `Cors__AllowedOrigins__0`: the Static Web App URL.
 
 ### Supabase project (one-time, in the Supabase dashboard)
@@ -130,7 +131,7 @@ LogeHub uses Frederik Buur's personal Azure subscription. `infra/bootstrap.bicep
 After that, `infra/main.bicep` (Container Apps environment, Container App, Static Web App) is deployed by the pipeline.
 
 ### GitHub Actions
-- **`ci.yml`**, on every push and pull request: `dotnet test` (Testcontainers runs on the GitHub runner's Docker) and `npm run build` for the web app.
+- **`ci.yml`**, on every push to `main` and every pull request: `dotnet test` (Testcontainers runs on the GitHub runner's Docker) and `npm run build` for the web app.
 - **`deploy.yml`**, on push to `main` after CI passes:
   1. Build the API image and push it to `ghcr.io`, tagged with the commit SHA.
   2. Sign in to Azure with OIDC.
@@ -138,7 +139,7 @@ After that, `infra/main.bicep` (Container Apps environment, Container App, Stati
   4. Build the web app with the production `VITE_*` values and upload it to the Static Web App.
 - **`keep-alive.yml`**, scheduled once a day: calls `GET /health`, which queries the database, so the free Supabase project is not paused for inactivity (Supabase measures database activity over a rolling 7 days and recommends a few requests a day).
 - **Configuration in GitHub:**
-  - Secrets: the Supavisor connection string.
+  - Secrets: the Supavisor connection string and the Supabase secret key.
   - Variables (not secret): Azure subscription id, tenant id and identity client id; Supabase URL and publishable key.
 
 ### Acceptance criteria
