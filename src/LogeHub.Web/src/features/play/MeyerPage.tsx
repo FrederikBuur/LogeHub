@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { Member } from '../../api/members'
 import { Waiting } from '../../components/Waiting'
+import { prefersReducedMotion } from '../../lib/reducedMotion'
 import { Link, paths } from '../../lib/router'
 import { EveningDialog } from '../evenings/EveningDialog'
 import type { Members } from '../evenings/useMembers'
@@ -53,8 +54,6 @@ const pourTexts: Record<RollKind, string | null> = {
 }
 
 const lastRoll = (rolls: Roll[]): Roll | undefined => rolls[rolls.length - 1]
-
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function effectOf(roll: Roll): EffectKind | null {
   if (isLowestRoll(roll)) return 'boo-hoo'
@@ -167,14 +166,14 @@ function Round({ game, onChange, onEnd }: { game: MeyerGame; onChange: (game: Me
 
   function land(roll: Roll) {
     setThrown(null)
-    if (!reducedMotion()) setEffect(effectOf(roll))
+    if (!prefersReducedMotion()) setEffect(effectOf(roll))
     onChange(addRoll(game, roll))
   }
 
   function roll() {
     setEffect(null)
     const result = rollDice()
-    if (reducedMotion()) land(result)
+    if (prefersReducedMotion()) land(result)
     else setThrown(result)
   }
 

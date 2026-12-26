@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { HighscoreGame } from '../../api/highscores'
 import type { Me } from '../../api/me'
 import { Waiting } from '../../components/Waiting'
+import { prefersReducedMotion } from '../../lib/reducedMotion'
 import { Link, paths } from '../../lib/router'
 import type { Flag } from './flags'
 import './highscore-game.css'
@@ -116,7 +117,7 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
     const ctx = element?.getContext('2d')
     if (!element || !ctx) return
     const palette = readPalette(element)
-    const movingBackground = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const movingBackground = !prefersReducedMotion()
     let frame = 0
     let last: number | null = null
     let ahead = 0
