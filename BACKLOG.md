@@ -4,8 +4,6 @@ One feature per branch and pull request. The top item under "Next" is what we wo
 Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 
 ## 🔨 In progress
-- **Foundation:** project skeleton (API, web, tests), Supabase magic link sign-in, member check and deployment to Azure.
-  Part 1 (local skeleton, sign-in, member check) ✅ done. Part 2 (deployment to Azure) is deployed and working; waiting for one week of 0 cost (check around 26 December 2026). Completed together with Evenings. Spec: [docs/features/foundation.md](docs/features/foundation.md)
 - **Photo browsing:** swipe from one large photo to the next, and small versions of the photos so "Billeder" and the cups load faster. Spec: [docs/features/photo-browsing.md](docs/features/photo-browsing.md) Built, waiting for a try on a real phone.
 - **Side-runner:** "Hjem fra Logen", a single-player game where the pong ball rolls home from an evening, with a highscore list shared by all members. Spec: [docs/features/side-runner.md](docs/features/side-runner.md) Built, waiting for a try on a real phone.
 - **Grappling hook game:** "ThaiTanic", a single-player game based on the past theme, where a passenger full of chili swings over a sinking ship looking for ice cream but finds only milk and creme fraiche, with the shared highscores. Spec: [docs/features/grappling-hook.md](docs/features/grappling-hook.md) Built, waiting for a try on a real phone.
@@ -39,3 +37,4 @@ Pick the next feature from the ideas below.
 - **Evenings:** overview, evening page, create, edit and delete evenings (date, host, theme) at the near end of the beer pong table. One evening per date, and past evenings cannot be deleted. Spec: [docs/features/evenings.md](docs/features/evenings.md)
 - **Sign-in page:** sign-in, "check your mail", name and error pages on the beer pong table, with clearer errors and states. Spec: [docs/features/sign-in-page.md](docs/features/sign-in-page.md)
 - **Home page:** temporary "under construction" home page styled as the lodge's own beer pong table, with photos from a private Supabase Storage bucket in the cups. Spec: [docs/features/home-page.md](docs/features/home-page.md)
+- **Foundation:** project skeleton (API, web, tests), Supabase magic link sign-in, member check and deployment to Azure on free tiers. Spec: [docs/features/foundation.md](docs/features/foundation.md)
