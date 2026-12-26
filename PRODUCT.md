@@ -12,7 +12,7 @@ The six members of Logen ("the lodge"), a fixed group of friends: Frederik Buur,
 ## Product Purpose
 LogeHub is the lodge's shared hub for its evenings. A few times a year a member hosts an evening with food, drinks and games around a theme they pick in advance. The site keeps track of who hosts, when, and the theme, and holds the rules of the games the lodge plays. Members answer there whether they are coming. It will grow features such as voting and a leaderboard (see `BACKLOG.md`).
 
-Members can sign in, see and edit evenings and events, follow the host rotation, and look up and edit game rules, and add and delete photos. Success for the home page: members see at a glance what is coming and who hosts, and enjoy the photos from previous evenings.
+Members can sign in, see and edit evenings and events, answer whether they are coming, follow the host rotation, look up and edit game rules, play games with shared highscores, write down jokes, and add and delete photos. Success for the home page: members see at a glance what is coming and who hosts, and enjoy the photos from previous evenings.
 
 ## Positioning
 It is made by and for six specific friends. Its content is their own: their photos, their inside jokes, their themes, their names. No other product could carry it.
@@ -24,7 +24,7 @@ The evenings revolve around competitive drinking games, funny themes and a lot o
 - Invite-only sign-in with a magic link, or a passkey added after the first sign-in; members enter their name on first sign-in.
 - Members choose the name the others see, which can be a nickname, and can change it. Four are called Frederik, so the form asks for a name the others can recognise.
 - All UI text is Danish; code and documentation are English.
-- Home page: the lodge's beer pong table with a changing selection of its photos, each opens large in a popup, the next evening or event, and the host rotation. Below the table are the lists of evenings (with events) and games, and all the photos. "Profilindstillinger" and "Log ud" are in a menu under the member's name in the header.
+- Home page: the lodge's beer pong table with a changing selection of its photos, each opens large in a popup, the next evening or event, and the host rotation. Below the table are three tabs: "Aftener" (evenings and events), "Spil" (games to play, and the rules) and "Minder" (jokes and all the photos). "Profilindstillinger" and "Log ud" are in a menu under the member's name in the header.
 - An evening's theme is secret to everyone but the host until the day after.
 - Photos live in a private Supabase Storage bucket and are served through signed URLs. Members add and delete them on the site. The repository is public, so photos are never committed.
 - Stack: React + TypeScript (Vite) frontend, no UI library. New packages need approval.
@@ -35,7 +35,7 @@ The name "Logen". There is no logo, motto or other brand asset. The colours belo
 ## Colours
 Defined once, as CSS variables in `src/LogeHub.Web/src/index.css`. Component CSS uses the variables, never hex values. The exceptions are shadows (black with transparency) and the beer and ball gradients in `pong.css` and the effects in Meyer (`features/play/`), and the ball and the beer in the side-runner (`features/runner/draw.ts`), and the sea, the ice and the like in the grappling hook game (`features/hook/draw.ts`), which are drawings of real things.
 
-Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a destructive action adds `.pong-button-danger` (`--cup-red-dark`), a second choice in a popup or the passkey bar adds `.pong-button-secondary` (outlined), and a quiet second choice on the table is `.pong-link` (underlined `--ink`).
+Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a destructive action adds `.pong-button-danger` (`--cup-red-dark`), a second choice in a popup or in a bar at the bottom of the screen adds `.pong-button-secondary` (outlined), and a quiet second choice on the table is `.pong-link` (underlined `--ink`).
 
 | Variable | Value | Use |
 |---|---|---|
