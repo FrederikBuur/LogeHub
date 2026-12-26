@@ -34,17 +34,18 @@ The users are always the same 6 people. Build for that scale: simple over scalab
 | Auth | Supabase Auth, magic link (email) and passkeys |
 | Testing | xUnit + Testcontainers (PostgreSQL) for the backend |
 | Infra | Docker, Azure Bicep |
-| Hosting | Supabase (auth + db), Azure (API as a container, frontend as a Static Web App) |
-| Local dev | Supabase CLI runs Postgres + Auth locally in Docker |
+| Hosting | Supabase (auth, db and photo storage), Azure (API as a container, frontend as a Static Web App) |
+| Local dev | Supabase CLI runs Postgres, Auth and Storage locally in Docker |
 
 ## Architecture
 - The frontend signs in through `supabase-js` (magic link or passkey) and calls the backend API with the Supabase JWT as `Authorization: Bearer <token>`.
 - **Membership is invite only.** Public sign-up is disabled in Supabase; being invited is what makes someone a member. Same flow locally and in production.
 - The backend validates the JWT (Supabase JWKS/issuer) and looks the user up in the `members` table by Supabase user id, creating the row on first use if the user was invited. A valid Supabase user who was not invited gets `403`.
 - All business logic and data access go through the backend. The frontend talks to Supabase only for sign-in, never for data. The one exception is photos: the API hands out signed URLs, and the browser loads the images straight from Supabase Storage.
+- The games under "Spil" are an exception for business logic: their rules run in the browser, and the API only keeps the highscores. See `docs/decisions.md`.
 - The database schema is managed by EF Core migrations from the backend. Do not make manual changes in the Supabase dashboard, and do not use Supabase CLI migrations (`supabase/migrations`); the CLI is only used to run Supabase locally.
 
-## Folder structure (planned)
+## Folder structure
 ```
 src/
   LogeHub.Api/              # Minimal API, endpoints grouped by feature
@@ -55,6 +56,7 @@ supabase/                   # Supabase CLI config for local dev (no migrations)
 infra/                      # Bicep files
 docs/
   features/                 # One spec per feature
+  decisions.md              # Decisions, with the reason for each
 ```
 ## Backend design: pragmatic vertical slice
 - **Organize by feature, not by technical layer.** Each feature lives in its own folder (e.g. `Features/Evenings/`) with everything it needs: endpoints, request/response records and validation.

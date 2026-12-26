@@ -40,7 +40,8 @@ Format: **Decision** (date). Reason. Link to details, if any.
 
 - **The home page is the lodge's beer pong table** (2026-12-20). Picked from directions the Impeccable skill rolled (`PRODUCT.md`, `.impeccable/surfaces/`). It copies the lodge's own table (wood, green edge, black band and triangle, a curved green banner) with "LOGEN" instead of "CAMP PONG". Cups crop photos to circles; the popup shows the whole photo. The geometric font Jost (SIL Open Font License), close to the table's lettering, is self-hosted as font files in `src/LogeHub.Web/src/assets/fonts/`, not installed as a package. The wood grain is an SVG noise filter in CSS, not an image. The banner was removed on 2026-12-22, see below.
 - **No "LOGEN" banner on the table** (2026-12-22). With the two cards on the table it looked cluttered, and the logo is already in the header. On phones the cups use the room. This replaces the banner in the entry above.
-- **Names on the season card end in "…" when they are too long** (2026-12-22). The card stays the same height whatever nicknames members choose. Everywhere else names are never shortened.
+- **Names on the season card end in "…" when they are too long** (2026-12-22). The card stays the same height whatever nicknames members choose. Everywhere else names are never shortened, except in the header, see below.
+- **Your own name in the header menu also ends in "…" when it is too long** (2026-12-26). The header has little room on a phone.
 
 ## Evenings
 

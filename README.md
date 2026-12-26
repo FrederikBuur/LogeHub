@@ -129,5 +129,7 @@ Deploy and keep-alive are skipped until `AZURE_CLIENT_ID` is set.
 
 ## Documentation
 - `CLAUDE.md`: instructions for AI-driven development of the project
+- `PRODUCT.md`: who the site is for, what it does and its colours
 - `BACKLOG.md`: upcoming features and their status
 - `docs/features/`: one specification per feature
+- `docs/decisions.md`: the decisions behind the project, and why

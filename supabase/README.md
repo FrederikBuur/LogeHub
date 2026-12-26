@@ -1,7 +1,8 @@
 # Supabase
 
-This directory holds the local configuration for your Supabase project, along with the migrations, functions, and seed data you add over time. Commit it to version control, but leave out local CLI state such as `.temp/` and any file with secrets, like `functions/.env`.
+Configuration for running Supabase locally with the Supabase CLI. How to start it: [README.md](../README.md), "Getting started locally".
 
-Run `supabase --help` to see what the CLI can do, or read the [local development guide](https://supabase.com/docs/guides/local-development).
+- `config.jsonc`: the local setup, such as sign-in, passkeys and the private `photos` bucket. Production is set up by hand in the Supabase dashboard.
+- `templates/`: the invite and login emails. Local Supabase reads them directly; for production they are pasted into the dashboard.
 
-[Supabase](https://supabase.com) is an open source Postgres development platform.
+There are no migrations, functions or seed data here. The database schema is managed by EF Core migrations in `src/LogeHub.Api`.

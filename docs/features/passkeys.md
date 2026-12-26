@@ -68,7 +68,7 @@ Production must be configured **before** the code is deployed; until then the ne
 - [x] The offer is hidden after adding, after "Ikke nu" and after a passkey sign-in, and returns after requesting a new login link.
 - [x] In a browser without passkey support, the sign-in page only offers the login link, and the home page has no bar.
 - [x] The sign-in page fits a phone without scrolling (checked from 360 × 640 and 375 × 553).
-- [ ] Works locally against local Supabase.
+- [x] Works locally against local Supabase (confirmed 2026-12-26).
 - [x] Works for a member (confirmed 2026-12-22; the devices were not recorded).
-- [ ] `dotnet test` and `npm run build` pass.
+- [x] `dotnet test` and `npm run build` pass.
 - [x] `README.md` describes the production setup.
