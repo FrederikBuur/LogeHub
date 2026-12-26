@@ -1,24 +1,13 @@
-import { useCallback, useEffect, useState } from 'react'
 import { getRsvps, type EveningRsvps, type RsvpMember } from '../../api/rsvps'
+import { useFetched, type Fetched } from '../../lib/useFetched'
 
-export type Rsvps = { status: 'loading' } | { status: 'error' } | { status: 'loaded'; evenings: EveningRsvps[] }
+export type Rsvps = Fetched<{ evenings: EveningRsvps[] }>
+
+const fetchRsvps = async () => ({ evenings: await getRsvps() })
 
 /** Who is coming to the evenings and events ahead, and the answers to past ones. `reload` fetches again after a change and keeps showing the old answers meanwhile. */
 export function useRsvps() {
-  const [rsvps, setRsvps] = useState<Rsvps>({ status: 'loading' })
-  const [version, setVersion] = useState(0)
-
-  useEffect(() => {
-    let cancelled = false
-    getRsvps()
-      .then((evenings) => !cancelled && setRsvps({ status: 'loaded', evenings }))
-      .catch(() => !cancelled && setRsvps((previous) => (previous.status === 'loaded' ? previous : { status: 'error' })))
-    return () => {
-      cancelled = true
-    }
-  }, [version])
-
-  const reload = useCallback(() => setVersion((v) => v + 1), [])
+  const { state: rsvps, reload } = useFetched(fetchRsvps)
   return { rsvps, reload }
 }
 
