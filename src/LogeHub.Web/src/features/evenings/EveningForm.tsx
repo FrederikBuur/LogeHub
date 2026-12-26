@@ -3,6 +3,7 @@ import { ApiError } from '../../api/client'
 import { createEvening, updateEvening, type Evening, type EveningInput, type EveningType } from '../../api/evenings'
 import type { Member } from '../../api/members'
 import { ChevronIcon, WarningIcon } from '../../components/icons'
+import { FieldError, fieldErrorsFrom, type FieldErrors } from '../../components/FieldError'
 import { Waiting } from '../../components/Waiting'
 import { todayInDenmark } from '../../lib/dates'
 import { Link, navigate, paths } from '../../lib/router'
@@ -80,7 +81,7 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
   const [hostMemberId, setHostMemberId] = useState(lodgeEvening?.host.id ?? '')
   const [theme, setTheme] = useState(lodgeEvening?.theme ?? '')
   const [season, setSeason] = useState(String(lodgeEvening?.season ?? defaultSeason))
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
+  const [errors, setErrors] = useState<FieldErrors<Field>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
@@ -136,11 +137,7 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
         setFormError(type === 'event' ? 'Arrangementet findes ikke længere.' : 'Aftenen findes ikke længere.')
         return
       }
-      const next: Partial<Record<Field, string>> = {}
-      for (const field of Object.keys(fieldErrors) as Field[]) {
-        const code = e.errors[field]?.[0]
-        if (code) next[field] = fieldErrors[field][code] ?? 'Ugyldig værdi.'
-      }
+      const next = fieldErrorsFrom(e, fieldErrors)
       if (Object.keys(next).length > 0) setErrors(next)
       else setFormError('Noget gik galt. Prøv igen.')
     }
@@ -148,12 +145,6 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
 
   const describedBy = (field: Field, extra?: string) =>
     [errors[field] ? `${field}-error` : undefined, extra].filter(Boolean).join(' ') || undefined
-  const fieldError = (field: Field) =>
-    errors[field] && (
-      <p id={`${field}-error`} className="pong-error" role="alert">
-        {errors[field]}
-      </p>
-    )
 
   return (
     <>
@@ -197,7 +188,7 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
               aria-invalid={errors.name !== undefined}
               aria-describedby={describedBy('name')}
             />
-            {fieldError('name')}
+            <FieldError field="name" errors={errors} />
           </>
         )}
 
@@ -213,7 +204,7 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
           aria-invalid={errors.date !== undefined}
           aria-describedby={describedBy('date', resetsAnswers ? 'date-warning' : undefined)}
         />
-        {fieldError('date')}
+        <FieldError field="date" errors={errors} />
         {resetsAnswers && (
           <p id="date-warning" className="pong-warning">
             <WarningIcon /> Svarene nulstilles, når datoen ændres.
@@ -235,7 +226,7 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
               aria-invalid={errors.place !== undefined}
               aria-describedby={describedBy('place')}
             />
-            {fieldError('place')}
+            <FieldError field="place" errors={errors} />
           </>
         ) : (
           <>
@@ -260,7 +251,7 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
               </select>
               <ChevronIcon />
             </span>
-            {fieldError('hostMemberId')}
+            <FieldError field="hostMemberId" errors={errors} />
             {hostsTwice && (
               <p id="host-warning" className="pong-warning">
                 <WarningIcon /> {hostName} er allerede vært i sæson {seasonNumber}.
@@ -281,7 +272,7 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
               aria-invalid={errors.season !== undefined}
               aria-describedby={describedBy('season')}
             />
-            {fieldError('season')}
+            <FieldError field="season" errors={errors} />
 
             {canSetTheme ? (
               <>
@@ -306,7 +297,7 @@ function Fields({ evening, meId, members, evenings, hasAnswers, defaultSeason, o
                   : 'Temaet er hemmeligt, indtil aftenen er holdt.'}
               </p>
             )}
-            {fieldError('theme')}
+            <FieldError field="theme" errors={errors} />
           </>
         )}
 

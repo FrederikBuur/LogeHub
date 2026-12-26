@@ -4,6 +4,7 @@ import { themeLabel, type Evening } from '../../api/evenings'
 import { createJoke, deleteJoke, updateJoke, type Joke } from '../../api/jokes'
 import type { Member } from '../../api/members'
 import { ChevronIcon } from '../../components/icons'
+import { FieldError, fieldErrorsFrom, type FieldErrors } from '../../components/FieldError'
 import { Waiting } from '../../components/Waiting'
 import { formatShortDanishDate, todayInDenmark } from '../../lib/dates'
 import { Link, navigate } from '../../lib/router'
@@ -82,7 +83,7 @@ function Fields({ joke, eveningId: initialEveningId, evenings, members, backHref
     () => evenings.find((e) => e.id === (joke?.eveningId ?? initialEveningId))?.id ?? evenings[0]?.id ?? '',
   )
   const [saidByMemberId, setSaidByMemberId] = useState(joke?.saidBy?.id ?? '')
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
+  const [errors, setErrors] = useState<FieldErrors<Field>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [confirming, setConfirming] = useState(false)
@@ -110,13 +111,7 @@ function Fields({ joke, eveningId: initialEveningId, evenings, members, backHref
         setFormError('Joken findes ikke længere.')
         return
       }
-      const next: Partial<Record<Field, string>> = {}
-      if (e instanceof ApiError) {
-        for (const field of Object.keys(fieldErrors) as Field[]) {
-          const code = e.errors[field]?.[0]
-          if (code) next[field] = fieldErrors[field][code] ?? 'Ugyldig værdi.'
-        }
-      }
+      const next = e instanceof ApiError ? fieldErrorsFrom(e, fieldErrors) : {}
       if (Object.keys(next).length > 0) setErrors(next)
       else setFormError('Noget gik galt. Prøv igen.')
     }
@@ -152,12 +147,6 @@ function Fields({ joke, eveningId: initialEveningId, evenings, members, backHref
     'aria-invalid': errors[field] !== undefined,
     'aria-describedby': errors[field] ? `${field}-error` : undefined,
   })
-  const fieldError = (field: Field) =>
-    errors[field] && (
-      <p id={`${field}-error`} className="pong-error" role="alert">
-        {errors[field]}
-      </p>
-    )
 
   return (
     <>
@@ -174,7 +163,7 @@ function Fields({ joke, eveningId: initialEveningId, evenings, members, backHref
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
-        {fieldError('text')}
+        <FieldError field="text" errors={errors} />
 
         <label className="pong-label" htmlFor="eveningId">
           Aften eller arrangement
@@ -190,7 +179,7 @@ function Fields({ joke, eveningId: initialEveningId, evenings, members, backHref
           </select>
           <ChevronIcon />
         </span>
-        {fieldError('eveningId')}
+        <FieldError field="eveningId" errors={errors} />
 
         <label className="pong-label" htmlFor="saidByMemberId">
           Sagt af (valgfrit)
@@ -211,7 +200,7 @@ function Fields({ joke, eveningId: initialEveningId, evenings, members, backHref
           </select>
           <ChevronIcon />
         </span>
-        {fieldError('saidByMemberId')}
+        <FieldError field="saidByMemberId" errors={errors} />
 
         {formError && (
           <p className="pong-error" role="alert">
