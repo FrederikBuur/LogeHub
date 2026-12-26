@@ -1,6 +1,6 @@
 # Feature: Foundation
 
-**Status:** 🔨 In progress
+**Status:** ✅ Done
 
 ## Purpose
 The base that every other feature builds on: a running solution (API, web, tests), magic link sign-in and a member check so that only the 6 members get in. Evenings is the first feature built on top of it.
@@ -83,7 +83,7 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 - [x] No member emails are committed to the repository.
 - [x] `README.md` explains how to run it locally.
 
-## Part 2: Deployment to Azure
+## Part 2: Deployment to Azure ✅
 
 ### Goal
 LogeHub runs in production on free tiers only, and every push to `main` that passes the tests is deployed automatically.
@@ -148,7 +148,7 @@ After that, `infra/main.bicep` (Container Apps environment, Container App, Stati
 - [x] An invited member can sign in on the production URL, enter their name and see "Hej <name>".
 - [x] `GET /health` on the production API returns `200`.
 - [x] The keep-alive workflow runs on schedule and succeeds.
-- [ ] Azure Cost Management shows 0 cost after a week, and the budget alert is in place.
+- [x] Azure Cost Management shows 0 cost after a week, and the budget alert is in place.
 - [x] No secrets in the repository. `README.md` documents the one-time bootstrap and the GitHub secrets and variables.
 
 ### Known limitations
