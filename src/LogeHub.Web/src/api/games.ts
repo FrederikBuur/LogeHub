@@ -17,7 +17,7 @@ export type Game = GameSummary & {
   updatedBy: Member
 }
 
-export type GameInput = {
+type GameInput = {
   name: string
   players: string
   rules: string

@@ -22,7 +22,7 @@ export function useGames() {
   return { games, reload }
 }
 
-export type GameState = { status: 'loading' } | { status: 'error' } | { status: 'not-found' } | { status: 'loaded'; game: Game }
+type GameState = { status: 'loading' } | { status: 'error' } | { status: 'not-found' } | { status: 'loaded'; game: Game }
 
 /** One game with its rules. The list leaves the rules out, so the popup fetches the game itself. */
 export function useGame(id: string) {

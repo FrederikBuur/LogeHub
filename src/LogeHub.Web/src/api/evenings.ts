@@ -19,7 +19,7 @@ export type LodgeEvening = EveningBase & {
 }
 
 /** Something the lodge does outside the seasons, e.g. a Christmas dinner. */
-export type LodgeEvent = EveningBase & {
+type LodgeEvent = EveningBase & {
   type: 'event'
   name: string
   place: string | null
@@ -30,7 +30,7 @@ export type Evening = LodgeEvening | LodgeEvent
 
 export type EveningType = Evening['type']
 
-export type LodgeEveningInput = {
+type LodgeEveningInput = {
   type: 'evening'
   date: string | null
   hostMemberId: string | null
@@ -39,7 +39,7 @@ export type LodgeEveningInput = {
   season: number | null
 }
 
-export type LodgeEventInput = {
+type LodgeEventInput = {
   type: 'event'
   date: string | null
   name: string

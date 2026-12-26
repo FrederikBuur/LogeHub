@@ -277,7 +277,7 @@ function Records({ highscores, meId, nameOf }: RecordsProps) {
     <ol className="arcade-list board-box">
       {highscores.list.map(({ member, score }, i) => (
         <li key={member.id} aria-current={member.id === meId ? 'true' : undefined}>
-          <span className="arcade-place">{i + 1}</span>
+          <span>{i + 1}</span>
           <span className="arcade-name">{nameOf(member)}</span>
           <span className="arcade-metres">{formatMetres(score)}</span>
         </li>

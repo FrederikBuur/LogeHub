@@ -215,7 +215,7 @@ function Round({ game, onChange, onEnd }: { game: MeyerGame; onChange: (game: Me
                 {latest ? (
                   <>
                     <strong>{rollName(latest)}</strong>
-                    {pour && <span className="meyer-pour">{pour}</span>}
+                    {pour && <span>{pour}</span>}
                     {panic && <span className="meyer-alarm">Panik! Du taber lige nu</span>}
                   </>
                 ) : (
