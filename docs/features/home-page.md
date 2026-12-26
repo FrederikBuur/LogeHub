@@ -1,6 +1,6 @@
 # Feature: Home page
 
-**Status:** 🔨 In progress
+**Status:** ✅ Done
 
 ## Purpose
 A temporary, signed-in home page while the real features are being built. It says the site is under construction and shows the lodge's photos on a beer pong table, so there is something fun to look at from day one. Evenings will later take over the home page.
@@ -24,7 +24,7 @@ Sign-in, the member check and the name requirement from [foundation.md](foundati
 |---|---|---|
 | GET | `/api/photos` | All photos in the bucket, newest first, each with a signed URL valid for 1 hour |
 
-Response: `{ "photos": [{ "name": "a.jpg", "url": "https://<project>.supabase.co/storage/v1/object/sign/photos/a.jpg?token=..." }] }`.
+Response: `{ "photos": [{ "name": "a.jpg", "url": "https://<project>.supabase.co/storage/v1/object/sign/photos/a.jpg?token=..." }] }`. Each photo also has a `smallUrl` since [photo-browsing.md](photo-browsing.md).
 
 Requires a signed-in member who has entered a name (401 / 403 `not_invited` / 403 `name_required`).
 

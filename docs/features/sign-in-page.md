@@ -24,7 +24,7 @@ The lodge's beer pong table from [home-page.md](home-page.md), before the game: 
 ## Out of scope
 - Changes to the sign-in flow, Supabase settings or the API.
 - Resending the link (Supabase rate-limits magic links; "Brug en anden mail" and sending again covers it).
-- A loading screen while the session and member are checked.
+- A loading screen while the session and member are checked. Added later, see "Loading" in [evenings.md](evenings.md).
 - Frontend tests (see foundation.md).
 
 ## Acceptance criteria

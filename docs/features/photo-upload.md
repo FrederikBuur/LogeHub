@@ -21,7 +21,7 @@ The private `photos` bucket, the cups and `GET /api/photos` from [home-page.md](
 | DELETE | `/api/photos/{name}` | Delete a photo for good |
 
 - All require a signed-in member with a name (401 / 403 `not_invited` / 403 `name_required`). Any member can delete any photo.
-- `POST` returns `201` with the new photo, `{ "name": "…", "url": "…" }`, with a signed URL valid for 1 hour. Max 5 MB, otherwise `413` with `code: photo_too_large`. A body that does not start with the JPEG signature gives `400` with `code: photo_invalid`.
+- `POST` returns `201` with the new photo, `{ "name": "…", "url": "…" }`, with a signed URL valid for 1 hour (and a `smallUrl` since [photo-browsing.md](photo-browsing.md)). Max 5 MB, otherwise `413` with `code: photo_too_large`. A body that does not start with the JPEG signature gives `400` with `code: photo_invalid`.
 - `DELETE` returns `204`, or `404` if there is no such photo.
 - The API picks the file name (`{UTC time}-{random}.jpg`), so the name from the member's device is never used and nothing is overwritten.
 - The API changes the bucket with the Supabase secret key. The browser never writes to Supabase itself.

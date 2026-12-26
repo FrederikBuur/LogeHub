@@ -107,7 +107,7 @@ UI text is in Danish.
 | Game | `src/features/runner/`: `course.ts` (generating), `runner.ts` (movement and collisions), `draw.ts` (canvas), `RunnerPage.tsx`, `useHighscores.ts`, `runner.css` |
 | Around it | `api/highscores.ts`, a route in `lib/router.tsx`, a row in `PlayList.tsx`, the page in `HomePage.tsx` |
 
-Built in this order: the game, then the records and flags.
+Built in this order: the game, then the records and flags. `useHighscores.ts`, the styles and the page around the game have since moved to `src/features/highscores/`, shared with [grappling-hook.md](grappling-hook.md).
 
 ## Acceptance criteria
 - [x] A member can start, jump, jump higher by holding, crash and run again, by touch, mouse and keyboard.

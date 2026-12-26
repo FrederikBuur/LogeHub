@@ -52,7 +52,7 @@ UI text is in Danish. The "Spilleregler" tab becomes "Spil", with a choice betwe
 
 | Route | Page |
 |---|---|
-| `/spil` | Games to play, for now only Meyer, which is called "Psyko Majer" on the site |
+| `/spil` | Games to play: Meyer, which is called "Psyko Majer" on the site, and since then "Hjem fra Logen" ([side-runner.md](side-runner.md)) and "ThaiTanic" ([grappling-hook.md](grappling-hook.md)) |
 | `/spil/meyer` | Meyer, on a page of its own without the beer pong table and the tabs |
 | `/spil/regler` | The list of rules, which was at `/spil` before |
 
@@ -103,4 +103,4 @@ There is no new API, so there are no new integration tests. The frontend has no 
 - Playing from separate phones.
 - Guests who are not members.
 - Saved results and a leaderboard (see "Games and activities" and "Leaderboard" in the backlog).
-- Other games than Meyer.
+- Other games than Meyer. Two came later: [side-runner.md](side-runner.md) and [grappling-hook.md](grappling-hook.md).

@@ -70,5 +70,5 @@ Production must be configured **before** the code is deployed; until then the ne
 - [x] The sign-in page fits a phone without scrolling (checked from 360 × 640 and 375 × 553).
 - [ ] Works locally against local Supabase.
 - [x] Works for a member (confirmed 2026-12-22; the devices were not recorded).
-- [ ] `dotnet test` and `npm run build` pass.
+- [x] `dotnet test` and `npm run build` pass.
 - [x] `README.md` describes the production setup.
