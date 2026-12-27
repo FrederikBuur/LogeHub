@@ -15,7 +15,7 @@
 
 .rsvp-head {
   display: grid;
-  gap: 0.9rem;
+  gap: 0.75rem;
   padding: 1rem;
   background: var(--green-dark);
   color: var(--on-color);
@@ -28,8 +28,8 @@
 
 .rsvp h2 {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: var(--text-lg);
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -38,11 +38,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 .rsvp-head-top h2 {
-  font-size: 1.55rem;
+  font-size: var(--text-2xl);
 }
 
 .rsvp-head-answered div {
@@ -50,21 +50,21 @@
 }
 
 .rsvp-head-answered {
-  margin-block: -0.2rem;
+  margin-block: -0.25rem;
   line-height: 1.3;
 }
 
 .rsvp-answers {
   display: grid;
   grid-template-columns: 1fr minmax(4.75rem, auto);
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .rsvp-answers button {
-  padding: 0.65rem 1rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--cream);
   border-radius: 0.6rem;
-  font-weight: 600;
+  font-weight: 500;
   transition: transform 0.16s var(--ease-out);
 }
 
@@ -111,8 +111,8 @@
 .rsvp li {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.55rem 1rem;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
   line-height: 1.25;
 }
 
@@ -123,13 +123,13 @@
 .rsvp-name {
   flex: 1;
   min-width: 0;
-  font-weight: 500;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 
 .rsvp small {
   color: color-mix(in srgb, var(--card-ink) 75%, transparent);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 
@@ -182,6 +182,6 @@
 
 .rsvp-reminder-link {
   color: var(--card-ink);
-  font-weight: 600;
+  font-weight: 500;
   text-underline-offset: 0.2em;
 }

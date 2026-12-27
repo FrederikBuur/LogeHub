@@ -52,10 +52,7 @@ export function PhotoGrid({ photos, upload, onDelete, onShown }: Props) {
 
   return (
     <>
-      <div className="board-heading">
-        <h2>Billeder</h2>
-        {photos.status === 'loaded' && <span>{count(photos.photos.length)}</span>}
-      </div>
+      <h2 className="visually-hidden">Billeder</h2>
       <UploadStatus upload={upload} />
       {photos.status === 'loading' ? (
         <Waiting text="Henter billeder…" />

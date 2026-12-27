@@ -7,10 +7,7 @@ import type { Games } from './useGames'
 export function GameList({ games }: { games: Games }) {
   return (
     <>
-      <div className="board-heading">
-        <h2>Spilleregler</h2>
-        {games.status === 'loaded' && <span>{games.games.length} spil</span>}
-      </div>
+      <h2 className="visually-hidden">Spilleregler</h2>
       {games.status === 'loading' ? (
         <Waiting text="Henter spil…" />
       ) : games.status === 'error' ? (

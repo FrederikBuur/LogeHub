@@ -31,7 +31,7 @@ No database changes and no new packages.
 ## Page
 UI text is in Danish. The board below the table gets a third tab, "Billeder" (`/billeder`), next to "Aftener" and "Spilleregler". The tab is now called "Minder" and shares its room with the jokes, see [jokes.md](jokes.md) (changed 2026-12-22).
 
-- **Tab:** the heading "Billeder", the number of photos ("{n} billeder") and all photos in a grid of squares, newest first. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
+- **Tab:** all photos in a grid of squares, newest first. No photos: "Ingen billeder endnu." Error: "Billederne kunne ikke hentes."
 - **Large photo:** clicking a photo opens it in the same popup as the cups use, with a "Slet" button. Deleting asks first ("Slet billedet?", "Ja, slet" / "Fortryd"), since it cannot be undone. The popup from the cups has no "Slet".
 - **Adding:** the floating button in the bottom right corner is "Tilføj billeder" on this tab. It opens the device's own photo picker, where several photos can be chosen.
   - The browser shrinks each photo to at most 3000 pixels on the longest side and saves it as a JPEG before sending it. This keeps uploads quick on mobile data, saves room in the free 1 GB of storage, and removes the location and other details a phone stores in the file.

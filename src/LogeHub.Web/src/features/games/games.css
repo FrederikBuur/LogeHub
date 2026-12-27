@@ -8,7 +8,7 @@
 .games-list .evening-row {
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 1rem;
-  padding: 0.95rem 1rem;
+  padding: 1rem;
 }
 
 .games-list .evening-row > .icon {

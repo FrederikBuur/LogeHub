@@ -5,9 +5,7 @@ import { Link, paths } from '../../lib/router'
 export function PlayList({ meyerInProgress }: { meyerInProgress: boolean }) {
   return (
     <>
-      <div className="board-heading">
-        <h2>Spil</h2>
-      </div>
+      <h2 className="visually-hidden">Spil</h2>
       <ul className="evening-list board-box games-list">
         <li>
           <Link className="evening-row" href={paths.meyer()}>
