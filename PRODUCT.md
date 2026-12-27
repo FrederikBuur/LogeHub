@@ -59,6 +59,13 @@ Buttons: the main action is `.pong-button` (`--green-dark` with `--on-color`), a
 | `--upcoming` | #7fd394 | "Kommende", the selected tab and icons on the dark cards |
 | `--event` | #f2ab5c | Events ("Arrangement" and the name) on the dark cards |
 
+## Text and spacing
+Text uses the seven sizes in `src/LogeHub.Web/src/index.css`, `--text-xs` (12px) to `--text-3xl` (36px), and three weights: 400 for text, 500 for labels, buttons and names in lists, 600 for headings. The logo and the effects in Meyer are heavier, and the effects have their own sizes.
+
+Padding, margins and gaps follow a 4px grid (0.25rem steps), with 2px (0.125rem) for the smallest nudges. The drawing of the table has its own measures.
+
+A list has no visible heading when its tab already names it, only the number of items. Screen readers still get the heading.
+
 ## Evidence on Hand
 About 54 photos and memes from previous evenings, uploaded to the `photos` bucket (not in the repository). Portrait and landscape, phone photos, a scanned instant photo, screenshots and memes with Danish captions.
 

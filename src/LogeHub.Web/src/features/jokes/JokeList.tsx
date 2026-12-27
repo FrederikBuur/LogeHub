@@ -11,14 +11,12 @@ import type { Jokes } from './useJokes'
 export function JokeList({ jokes, overview }: { jokes: Jokes; overview: Overview }) {
   return (
     <>
-      <div className="board-heading">
-        <h2>Jokes</h2>
-        {jokes.status === 'loaded' && (
-          <span>
-            {jokes.jokes.length} {jokes.jokes.length === 1 ? 'joke' : 'jokes'}
-          </span>
-        )}
-      </div>
+      <h2 className="visually-hidden">Jokes</h2>
+      {jokes.status === 'loaded' && jokes.jokes.length > 0 && (
+        <p className="board-count">
+          {jokes.jokes.length} {jokes.jokes.length === 1 ? 'joke' : 'jokes'}
+        </p>
+      )}
       {jokes.status === 'error' || overview.status === 'error' ? (
         <p className="pong-lead">Jokes kunne ikke hentes.</p>
       ) : jokes.status === 'loading' || overview.status === 'loading' ? (

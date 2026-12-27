@@ -55,11 +55,11 @@
   width: max-content;
   max-width: 16rem;
   margin: 0;
-  padding: 0.4rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
   background: var(--paint);
   text-align: center;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--on-color);
 }
 
@@ -154,7 +154,7 @@
   border-radius: 999px;
   background: var(--card-ink);
   color: var(--paint);
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.35);
   transition: transform 0.16s var(--ease-out);
 }
@@ -203,11 +203,11 @@
   left: 50%;
   translate: -50% 0;
   margin: 0;
-  padding: 0.3rem 0.8rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   background: var(--card);
   color: var(--card-ink);
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   pointer-events: none;

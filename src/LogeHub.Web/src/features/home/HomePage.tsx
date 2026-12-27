@@ -225,15 +225,16 @@ export function HomePage({ me, onMeChanged, onSignOut }: { me: Me; onMeChanged: 
             </nav>
           )}
           {board}
-          {onPhotos ? (
-            <AddPhotosButton upload={upload} onAdd={addPhotos} />
-          ) : (
-            route.page !== 'not-found' &&
-            !onPlay && (
-              <Link className="pong-button board-add" href={addHref}>
-                <PlusIcon /> {addLabel}
-              </Link>
-            )
+          {route.page !== 'not-found' && !onPlay && (
+            <div className="board-add-track">
+              {onPhotos ? (
+                <AddPhotosButton upload={upload} onAdd={addPhotos} />
+              ) : (
+                <Link className="pong-button board-add" href={addHref}>
+                  <PlusIcon /> {addLabel}
+                </Link>
+              )}
+            </div>
           )}
           {dialog && (
             <EveningDialog
