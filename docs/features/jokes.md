@@ -54,7 +54,7 @@ No new packages.
 UI text is in Danish.
 
 - **Tab:** "Billeder" is renamed "Minder". At the top is a choice between "Jokes" (`/jokes`) and "Billeder" (`/billeder`, unchanged). The tab opens on "Jokes".
-- **Jokes:** "{n} jokes", then one box per evening or event that has jokes, newest first, with its theme or name and its date. Each joke shows its text and, if set, who said it. No jokes: "Ingen jokes endnu." Error: "Jokes kunne ikke hentes."
+- **Jokes:** one box per evening or event that has jokes, newest first, with its theme or name and its date. Each joke shows its text and, if set, who said it. No jokes: "Ingen jokes endnu." Error: "Jokes kunne ikke hentes."
 - **Floating button:** "Ny joke" on "Jokes", "Tilføj billeder" on "Billeder".
 - **Form** (`/jokes/ny`, `/jokes/ny/{eveningId}` from an evening's popup, `/jokes/{id}/rediger`), in the usual popup: "Joke", "Aften eller arrangement" (the latest held is selected), "Sagt af (valgfrit)", "Gem" and "Fortryd".
 - **Edit and delete:** clicking a joke opens the form, which also has "Slet". Deleting asks first ("Slet joken?").

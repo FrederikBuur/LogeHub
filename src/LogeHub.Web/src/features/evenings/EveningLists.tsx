@@ -22,9 +22,6 @@ export function EveningLists({ overview }: { overview: Overview }) {
   return (
     <div className="evening-lists">
       <h2 className="visually-hidden">Aftener</h2>
-      <p className="board-count">
-        {newestFirst.length} {newestFirst.length === 1 ? 'sæson' : 'sæsoner'}
-      </p>
       {newestFirst.map(([season, evenings]) => {
         const count = evenings.filter((e) => e.type === 'evening').length
         return (

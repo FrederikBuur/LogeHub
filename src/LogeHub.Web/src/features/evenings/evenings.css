@@ -466,12 +466,6 @@ a.pong-link {
   outline-offset: -3px;
 }
 
-/* How many there are. The tab or the choice above already names the list. */
-.board-count {
-  margin: 0;
-}
-
-.board-count,
 .evening-season-count,
 .evening-row-small {
   color: color-mix(in srgb, var(--card-ink) 75%, transparent);

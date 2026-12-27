@@ -64,7 +64,7 @@ Text uses the seven sizes in `src/LogeHub.Web/src/index.css`, `--text-xs` (12px)
 
 Padding, margins and gaps follow a 4px grid (0.25rem steps), with 2px (0.125rem) for the smallest nudges. The drawing of the table has its own measures.
 
-A list has no visible heading when its tab already names it, only the number of items. Screen readers still get the heading.
+A list has no visible heading when its tab already names it, and no count of its items. Screen readers still get the heading.
 
 ## Evidence on Hand
 About 54 photos and memes from previous evenings, uploaded to the `photos` bucket (not in the repository). Portrait and landscape, phone photos, a scanned instant photo, screenshots and memes with Danish captions.

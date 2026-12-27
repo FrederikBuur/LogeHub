@@ -8,7 +8,6 @@ export function GameList({ games }: { games: Games }) {
   return (
     <>
       <h2 className="visually-hidden">Spilleregler</h2>
-      {games.status === 'loaded' && games.games.length > 0 && <p className="board-count">{games.games.length} spil</p>}
       {games.status === 'loading' ? (
         <Waiting text="Henter spil…" />
       ) : games.status === 'error' ? (
