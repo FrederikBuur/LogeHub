@@ -7,7 +7,7 @@ import { isComing, membersFor, type Rsvps } from '../rsvps/useRsvps'
 import { RotationStatus } from './RotationStatus'
 import type { Overview } from './useOverview'
 
-/** The near end of the table: the next evening or event with who is coming, and the current season's rotation. "Ny aften" floats over the page (see HomePage). */
+/** The near end of the table: the next evening or event with who is coming, and the current season's rotation. "Ny aften" is on the board below (see HomePage). */
 export function TableOverview({ overview, rsvps, meId }: { overview: Overview; rsvps: Rsvps; meId: string }) {
   if (overview.status === 'loading') return <Waiting text="Henter aftener…" />
   if (overview.status === 'error') {
@@ -32,7 +32,7 @@ export function TableOverview({ overview, rsvps, meId }: { overview: Overview; r
             {next.type === 'evening' && <span>Sæson {next.season}</span>}
           </span>
           <span className="evening-next-date">{formatNextDanishDate(next.date)}</span>
-          <span className="evening-host">{next.type === 'event' ? next.name : `Vært: ${next.host.name}`}</span>
+          <span>{next.type === 'event' ? next.name : `Vært: ${next.host.name}`}</span>
           <span className="evening-next-bottom">
             {next.type === 'event' ? (
               <span className="evening-next-detail">{next.place && `Sted: ${next.place}`}</span>
