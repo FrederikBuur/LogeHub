@@ -43,7 +43,7 @@ This feature requires the following to be in place (see [foundation.md](foundati
 | PUT | `/api/evenings/{id}` | Update an evening |
 | DELETE | `/api/evenings/{id}` | Delete an evening |
 
-All endpoints require a signed-in member who has entered a name. Validation: date, host and season are required. The host must be an existing member with a name. The theme is optional (empty means none) and may be at most 100 characters. Invalid input returns 400 with errors per field (validation problem details, e.g. `errors: { "theme": ["required"] }`; codes `required`, `max_length`, `not_found`). An unknown evening returns 404.
+All endpoints require a signed-in member who has entered a name. Validation: date, host and season are required. The host must be an existing member with a name. The theme is optional (empty means none) and may be at most 100 characters. Invalid input returns 400 with errors per field (validation problem details, e.g. `errors: { "date": ["required"] }`; codes `required`, `max_length`, `not_found`, `min` and `not_allowed`). An unknown evening returns 404.
 
 Rules:
 - **One evening per date.** Creating or moving an evening to a date that already has one returns `409` with `code: date_taken`. Saving an evening without changing its date is fine. A unique index on `date` backs this up.
@@ -66,7 +66,7 @@ UI text is in Danish; the Danish strings to use are shown in quotes.
 
 The page has three parts on a very dark green-grey background, never pure black (changed 2026-12-21):
 - **Header:** "Logen" on the left (links home), the member's name on the right. Clicking the name opens a menu with "Profilindstillinger" (see [foundation.md](foundation.md)) and "Log ud" (changed 2026-12-22; "Log ud" was next to the name before). Until the member has entered a name, "Log ud" is there on its own.
-- **The beer pong table:** the photos in the cups, and at the near end two cards: the next evening ("Næste aften") with season, date, host and theme ("Hemmeligt tema" with a lock while it is secret) and who is coming (see [rsvp.md](rsvp.md)), and the current season's host rotation (see [host-rotation.md](host-rotation.md)) (changed 2026-12-22). "Ny aften" is a floating button in the bottom right corner while the "Aftener" tab is selected (changed 2026-12-21).
+- **The beer pong table:** the photos in the cups, and at the near end two cards: the next evening ("Næste aften") with season, date, host and theme ("Hemmeligt tema" with a lock while it is secret) and who is coming (see [rsvp.md](rsvp.md)), and the current season's host rotation (see [host-rotation.md](host-rotation.md)) (changed 2026-12-22). While the "Aftener" tab is selected, "Ny aften" is a floating button in the bottom right corner (changed 2026-12-21). On phones it stays within the card below the table, so it comes into view with the list and never covers the table (changed 2026-12-27).
 - **Below the table:** a plain dark card with light text, with the tabs across the top and the evenings grouped by season.
 - **Popup:** clicking an evening (the "Næste aften" card or a row) opens it in a popup (a plain dark card), and editing happens in the same popup. "Ny aften" opens the create form in a popup too. It has "Aftener" and the heading above a line, and closes with a cross in the corner (named "Luk" for screen readers), Escape or a click outside it, and the lists stay behind it. Once something is typed in a form, a click outside no longer closes it, so the text is not lost.
 
