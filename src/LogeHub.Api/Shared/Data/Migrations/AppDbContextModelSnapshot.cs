@@ -90,6 +90,28 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LogeHub.Api.Shared.GamePlays.GamePlayCount", b =>
+                {
+                    b.Property<string>("Game")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("game");
+
+                    b.Property<Guid>("MemberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("member_id");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("integer")
+                        .HasColumnName("count");
+
+                    b.HasKey("Game", "MemberId");
+
+                    b.HasIndex("MemberId");
+
+                    b.ToTable("game_plays", (string)null);
+                });
+
             modelBuilder.Entity("LogeHub.Api.Shared.Games.Game", b =>
                 {
                     b.Property<Guid>("Id")
@@ -281,6 +303,15 @@ namespace LogeHub.Api.Shared.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Host");
+                });
+
+            modelBuilder.Entity("LogeHub.Api.Shared.GamePlays.GamePlayCount", b =>
+                {
+                    b.HasOne("LogeHub.Api.Shared.Members.Member", null)
+                        .WithMany()
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("LogeHub.Api.Shared.Games.Game", b =>
