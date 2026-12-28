@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { countGamePlay } from '../../api/gamePlays'
 import type { Member } from '../../api/members'
 import { Waiting } from '../../components/Waiting'
 import { prefersReducedMotion } from '../../lib/reducedMotion'
@@ -69,11 +70,19 @@ type Props = { game: MeyerGame | null; members: Members; onChange: (game: MeyerG
 export function MeyerPage({ game, members, onChange }: Props) {
   const [ending, setEnding] = useState(false)
 
-  if (!game) return <PlayerPicker members={members} onStart={(players) => onChange(newGame(players))} />
+  function startRound(round: MeyerGame) {
+    onChange(round)
+    countGamePlay(
+      'meyer',
+      round.players.map((player) => player.id),
+    )
+  }
+
+  if (!game) return <PlayerPicker members={members} onStart={(players) => startRound(newGame(players))} />
 
   return (
     <>
-      <Round game={game} onChange={onChange} onEnd={() => setEnding(true)} />
+      <Round game={game} onChange={onChange} onNextRound={() => startRound(nextRound(game))} onEnd={() => setEnding(true)} />
       {ending && (
         <EveningDialog label="Afslut spillet" onClose={() => setEnding(false)}>
           <div className="dialog-confirm" role="group" aria-labelledby="confirm-end">
@@ -147,7 +156,9 @@ function PlayerPicker({ members, onStart }: { members: Members; onStart: (player
   )
 }
 
-function Round({ game, onChange, onEnd }: { game: MeyerGame; onChange: (game: MeyerGame) => void; onEnd: () => void }) {
+type RoundProps = { game: MeyerGame; onChange: (game: MeyerGame) => void; onNextRound: () => void; onEnd: () => void }
+
+function Round({ game, onChange, onNextRound, onEnd }: RoundProps) {
   /** The roll in the air. It joins the game when it lands. */
   const [thrown, setThrown] = useState<Roll | null>(null)
   /** The effect of the roll that just landed. Not kept, so a reload does not play it again. */
@@ -227,7 +238,7 @@ function Round({ game, onChange, onEnd }: { game: MeyerGame; onChange: (game: Me
 
         <div className="meyer-actions">
           {over ? (
-            <button type="button" className="pong-button" onClick={() => onChange(nextRound(game))}>
+            <button type="button" className="pong-button" onClick={onNextRound}>
               Næste runde
             </button>
           ) : !game.poured ? (
