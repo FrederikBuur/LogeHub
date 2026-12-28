@@ -123,7 +123,6 @@
 .rsvp-name {
   flex: 1;
   min-width: 0;
-  font-weight: 400;
   overflow-wrap: anywhere;
 }
 

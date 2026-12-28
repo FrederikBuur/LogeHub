@@ -36,10 +36,6 @@ a.pong-link {
   gap: 0.5rem;
 }
 
-.evening-host {
-  font-weight: 400;
-}
-
 .evening-list {
   margin: 0;
   padding: 0;
@@ -100,7 +96,6 @@ a.pong-link {
   gap: 0.25rem;
   min-width: 0;
   font-size: var(--text-sm);
-  font-weight: 400;
 }
 
 /* One line per member; a name that is too long ends in "…". */
@@ -221,7 +216,7 @@ a.pong-link {
   outline-offset: 3px;
 }
 
-/* "Ny aften" / "Nye regler" / "Ny joke" / "Tilføj billeder": floats in the bottom right corner, lined up with the board's right edge on wide screens. */
+/* "Ny aften" / "Nye regler" / "Ny joke" / "Tilføj billeder". On wide screens it floats in the bottom right corner, lined up with the board's right edge. */
 .pong-button.board-add {
   position: fixed;
   right: 1.25rem;
@@ -630,11 +625,6 @@ a.pong-link {
   .rotation-list {
     column-gap: 0.5rem;
   }
-
-  .rotation-member {
-    gap: 0.25rem;
-    font-size: var(--text-sm);
-  }
 }
 
 /* The popups for evenings, games and the name: a plain dark card. */
@@ -750,7 +740,6 @@ a.pong-link {
 
 /* Each label sits close to its field, with more room between the fields. */
 .evening-dialog .pong-form {
-  gap: 0.5rem;
   max-width: none;
 }
 

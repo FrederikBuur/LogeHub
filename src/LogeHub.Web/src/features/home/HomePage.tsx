@@ -39,7 +39,8 @@ import { PhotoTable } from './PhotoTable'
  * The signed-in page: a header, the beer pong table with photos and the overview, and a board below
  * with the evening lists, the games to play and their rules, or the memories (jokes and photos).
  * Evenings, rules and jokes open in a popup, and the games are played on pages of their own, without the table.
- * One button, e.g. "Ny aften", floats in the bottom right corner, following what the board shows.
+ * One button, e.g. "Ny aften", follows what the board shows. It floats in the bottom right corner on wide screens,
+ * and stays within the board on phones.
  * The header and table stay mounted between pages.
  * See docs/features/evenings.md, game-rules.md, playable-games.md, side-runner.md, grappling-hook.md, photo-upload.md, jokes.md and rsvp.md.
  */

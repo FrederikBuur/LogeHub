@@ -22,7 +22,6 @@
   align-items: center;
   gap: 0.75rem;
   margin: 0;
-  font-weight: 400;
   line-height: 1;
 }
 
@@ -39,10 +38,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.5rem;
-}
-
-.sign-in-mail .pong-input {
-  padding-block: 0.75rem;
 }
 
 .sign-in-mail .pong-input::placeholder {
