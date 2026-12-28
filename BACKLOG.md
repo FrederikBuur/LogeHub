@@ -9,7 +9,7 @@ Status: 💡 idea · 📋 next · 🔨 in progress · ✅ done
 - **Grappling hook game:** "ThaiTanic", a single-player game based on the past theme, where a passenger full of chili swings over a sinking ship looking for ice cream but finds only milk and creme fraiche, with the shared highscores. Spec: [docs/features/grappling-hook.md](docs/features/grappling-hook.md) Built, waiting for a try on a real phone.
 
 ## 📋 Next
-Pick the next feature from the ideas below.
+- **Game plays:** count how many times each member has played each game on the site, playing again included. Spec: [docs/features/game-plays.md](docs/features/game-plays.md) Waiting for approval.
 
 ## 💡 Ideas
 - **Voting:** best evening, food and game of the year
