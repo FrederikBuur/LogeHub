@@ -1,6 +1,6 @@
 # Feature: Game plays
 
-**Status:** 📋 Waiting for approval
+**Status:** ✅ Done
 
 ## Purpose
 Keep count of how many times each member has played each game on the site.
@@ -20,7 +20,7 @@ A play is counted when it starts, whether or not it is finished.
 - **The game never waits for the count.** It is sent in the background. If that fails, that play is not counted, and no error is shown.
 
 ## Data model
-**GamePlays** (new table `game_plays`, with row level security on and no policies, like the other tables)
+**GamePlayCount** (new table `game_plays`, with row level security on and no policies, like the other tables)
 
 | Field | Type | Notes |
 |---|---|---|
@@ -44,7 +44,7 @@ There is no endpoint to read the counts, since no page shows them yet.
 ## Plan
 | Part | Files |
 |---|---|
-| Data | `Shared/GamePlays/GamePlays.cs` and `GamePlaysRepository.cs` (one upsert, so two devices at once both count), `AppDbContext`, migration `AddGamePlays` |
+| Data | `Shared/GamePlays/GamePlayCount.cs` and `GamePlayRepository.cs` (one upsert, so two devices at once both count), `AppDbContext`, migration `AddGamePlays` |
 | API | `Features/GamePlays/`: `GamePlaysEndpoints.cs`, `CountGamePlay.cs`, and registration in `Program.cs` |
 | Tests | `tests/LogeHub.Api.Tests/Features/GamePlays/` |
 | Web | `api/gamePlays.ts`, called when a run starts in `HighscoreGamePage.tsx` and when a round starts in `MeyerPage.tsx` |
@@ -52,12 +52,12 @@ There is no endpoint to read the counts, since no page shows them yet.
 No new packages.
 
 ## Acceptance criteria
-- [ ] Starting a game and playing again each add one to the member's count for that game.
-- [ ] A round of Psyko Majer adds one for every player in it.
-- [ ] Continuing after a pause or a reload adds nothing.
-- [ ] Plays sent at the same time are all counted.
-- [ ] The games work as before when the API is slow or away.
-- [ ] Integration tests cover counting, validation, 401, 403 and 404.
+- [x] Starting a game and playing again each add one to the member's count for that game.
+- [x] A round of Psyko Majer adds one for every player in it.
+- [x] Continuing after a pause or a reload adds nothing.
+- [x] Plays sent at the same time are all counted.
+- [x] The games work as before when the API is slow or away.
+- [x] Integration tests cover counting, validation, 401, 403 and 404.
 
 ## Out of scope
 - Showing the counts on the site.
