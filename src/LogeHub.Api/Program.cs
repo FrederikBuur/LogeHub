@@ -1,4 +1,5 @@
 using LogeHub.Api.Features.Evenings;
+using LogeHub.Api.Features.GamePlays;
 using LogeHub.Api.Features.Games;
 using LogeHub.Api.Features.Health;
 using LogeHub.Api.Features.Highscores;
@@ -13,6 +14,7 @@ using LogeHub.Api.Shared.Auth;
 using LogeHub.Api.Shared.Data;
 using LogeHub.Api.Shared.DevInvites;
 using LogeHub.Api.Shared.Evenings;
+using LogeHub.Api.Shared.GamePlays;
 using LogeHub.Api.Shared.Games;
 using LogeHub.Api.Shared.Highscores;
 using LogeHub.Api.Shared.Jokes;
@@ -36,6 +38,7 @@ builder.Services.AddScoped<GameRepository>();
 builder.Services.AddScoped<JokeRepository>();
 builder.Services.AddScoped<RsvpRepository>();
 builder.Services.AddScoped<HighscoreRepository>();
+builder.Services.AddScoped<GamePlayRepository>();
 builder.Services.AddHttpClient<IPhotoStorage, SupabasePhotoStorage>();
 
 if (builder.Environment.IsDevelopment())
@@ -63,5 +66,6 @@ app.MapGamesEndpoints();
 app.MapJokesEndpoints();
 app.MapRsvpsEndpoints();
 app.MapHighscoresEndpoints();
+app.MapGamePlaysEndpoints();
 
 app.Run();

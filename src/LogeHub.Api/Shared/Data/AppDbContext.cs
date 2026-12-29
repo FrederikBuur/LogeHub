@@ -1,4 +1,5 @@
 using LogeHub.Api.Shared.Evenings;
+using LogeHub.Api.Shared.GamePlays;
 using LogeHub.Api.Shared.Games;
 using LogeHub.Api.Shared.Highscores;
 using LogeHub.Api.Shared.Jokes;
@@ -21,6 +22,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Rsvp> Rsvps => Set<Rsvp>();
 
     public DbSet<Highscore> Highscores => Set<Highscore>();
+
+    public DbSet<GamePlayCount> GamePlays => Set<GamePlayCount>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -117,6 +120,16 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             highscore.HasOne(h => h.Member).WithMany().HasForeignKey(h => h.MemberId).OnDelete(DeleteBehavior.Restrict);
             highscore.Property(h => h.Score).HasColumnName("score");
             highscore.Property(h => h.AchievedAt).HasColumnName("achieved_at");
+        });
+
+        modelBuilder.Entity<GamePlayCount>(plays =>
+        {
+            plays.ToTable("game_plays");
+            plays.HasKey(p => new { p.Game, p.MemberId });
+            plays.Property(p => p.Game).HasColumnName("game").HasMaxLength(GamePlayCount.GameMaxLength);
+            plays.Property(p => p.MemberId).HasColumnName("member_id");
+            plays.HasOne<Member>().WithMany().HasForeignKey(p => p.MemberId).OnDelete(DeleteBehavior.Restrict);
+            plays.Property(p => p.Count).HasColumnName("count");
         });
     }
 }

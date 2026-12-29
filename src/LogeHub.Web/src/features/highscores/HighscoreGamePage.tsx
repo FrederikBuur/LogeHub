@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { countGamePlay } from '../../api/gamePlays'
 import type { HighscoreGame } from '../../api/highscores'
 import type { Me } from '../../api/me'
 import { Waiting } from '../../components/Waiting'
@@ -107,6 +108,7 @@ export function HighscoreGamePage<Run extends AnyRun>({ game, me }: { game: Dist
     if (phase === 'crashed' && performance.now() - crashedAt.current < RESTART_AFTER_MS) return
     run.current = game.newRun(randomSeed())
     setPhase('running')
+    countGamePlay(game.key, [me.id])
     // The records may have been scrolled to.
     window.scrollTo({ top: 0 })
   }

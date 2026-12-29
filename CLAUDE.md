@@ -42,7 +42,7 @@ The users are always the same 6 people. Build for that scale: simple over scalab
 - **Membership is invite only.** Public sign-up is disabled in Supabase; being invited is what makes someone a member. Same flow locally and in production.
 - The backend validates the JWT (Supabase JWKS/issuer) and looks the user up in the `members` table by Supabase user id, creating the row on first use if the user was invited. A valid Supabase user who was not invited gets `403`.
 - All business logic and data access go through the backend. The frontend talks to Supabase only for sign-in, never for data. The one exception is photos: the API hands out signed URLs, and the browser loads the images straight from Supabase Storage.
-- The games under "Spil" are an exception for business logic: their rules run in the browser, and the API only keeps the highscores. See `docs/decisions.md`.
+- The games under "Spil" are an exception for business logic: their rules run in the browser, and the API only keeps the highscores and how many times each member has played. See `docs/decisions.md`.
 - The database schema is managed by EF Core migrations from the backend. Do not make manual changes in the Supabase dashboard, and do not use Supabase CLI migrations (`supabase/migrations`); the CLI is only used to run Supabase locally.
 
 ## Folder structure

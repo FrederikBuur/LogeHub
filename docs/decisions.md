@@ -84,6 +84,12 @@ Format: **Decision** (date). Reason. Link to details, if any.
 - **One `highscores` table for all games** (2026-12-23). A `game` column saves a table for each new highscore game.
 - **The two highscore games share one page component** (2026-12-23). The controls, the pause, the frame loop and the records are the same, so a game only brings its own rules and drawing. See [grappling-hook.md](features/grappling-hook.md).
 
+## Game plays
+
+- **One total per member and game, not a row per play** (2026-12-28). The question is only how many times each member has played. The cost is that plays per month or season cannot be worked out later. See [game-plays.md](features/game-plays.md).
+- **A play that cannot be sent is not counted** (2026-12-28). Unlike a record, one missing play does not matter, so nothing is kept in the browser and no error is shown.
+- **One round of Meyer is one play, for every player in it** (2026-12-28). The players share one screen, so the member who is signed in counts for the others too.
+
 ## Jokes
 
 - **Jokes and photos share one tab, "Minder", with a switch** (2026-12-22). Both are memories, and a fourth tab does not fit on a phone. They are not mixed per evening, since photos are not linked to evenings. That can still come later. See [jokes.md](features/jokes.md).

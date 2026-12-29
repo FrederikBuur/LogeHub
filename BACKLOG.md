@@ -25,6 +25,7 @@ Pick the next feature from the ideas below.
 - **Notifications:** email when a new evening is created
 
 ## ✅ Done
+- **Game plays:** count how many times each member has played each game on the site, playing again included. Spec: [docs/features/game-plays.md](docs/features/game-plays.md)
 - **RSVP:** members answer whether they are coming to an upcoming evening or event, and everyone sees who is. Spec: [docs/features/rsvp.md](docs/features/rsvp.md)
 - **Playable games:** a "Spil" tab with games to play on the site, next to the rules. The first is the lodge's Meyer with open dice, on one shared screen. Spec: [docs/features/playable-games.md](docs/features/playable-games.md)
 - **Jokes:** the jokes said during an evening or event, in a "Minder" tab together with the photos and in the evening's popup. Spec: [docs/features/jokes.md](docs/features/jokes.md)
